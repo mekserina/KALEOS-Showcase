@@ -169,8 +169,8 @@ fn token_rejects_100_distinct_forged_tags() {
             forged.tag[bit / 8] ^= 1u8 << (bit % 8);
         } else {
             let mut delta = [0u8; 32];
-            for chunk in delta.chunks_exact_mut(8) {
-                chunk.copy_from_slice(&rng.next().to_le_bytes());
+            for chunk in delta.as_chunks_mut::<8>().0 {
+                *chunk = rng.next().to_le_bytes();
             }
             if delta == [0u8; 32] {
                 delta[0] = 1;

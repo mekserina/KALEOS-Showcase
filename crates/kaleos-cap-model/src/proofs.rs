@@ -9,7 +9,8 @@ use crate::mixer::{constant_time_eq, CapabilityToken};
 /// Harness 1: `derive_child` enforces monotonic rights attenuation, preserves
 /// acyclicity, and leaves the table unchanged on rejection.
 #[kani::proof]
-#[kani::unwind(6)]
+// 16-byte `memcmp` of `slot_generations` in `table == pre`, plus the exit check.
+#[kani::unwind(17)]
 fn verify_derive_child_attenuation_and_acyclicity() {
     let mut table: CdtTable<4> = CdtTable::new();
 
@@ -198,7 +199,8 @@ fn verify_disjoint_subtree_non_interference() {
 
 /// Harness 4: revoking and reusing a slot bumps generation and blocks ABA replay.
 #[kani::proof]
-#[kani::unwind(6)]
+// 32-byte tag loop in `constant_time_eq`, plus the exit check.
+#[kani::unwind(34)]
 fn verify_aba_generation_guard() {
     let mut table: CdtTable<4> = CdtTable::new();
     let rights_mask: u16 = kani::any();
