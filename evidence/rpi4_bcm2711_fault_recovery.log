@@ -1,0 +1,78 @@
+[RECOVERY-META] egse_pid_before=32 egse_pid_after=33 auto_recovered=True oob_respawn_used=False reclaimed_seen=True online_seen=True recovery_time_s=1.06 post_udp_rc=0
+--- KILL REPLY ---
+[1;36m================================================================[0m
+
+[1;32m  KALEOS BAGIMSIZ AG DURUM KURTARMA TERMINALI (RESCUE CONSOLE)[0m
+
+[1;34m  Core 2 (PID 5) Bagimsiz Ag Supervizor Motoru - BCM2711 GENET v5[0m
+
+[1;33m  Normal Ucbirimden & Masaustunden %100 Yalitimli - Acil Teshis[0m
+
+[1;36m================================================================[0m
+
+Komut listesi icin [1;37m'help'[0m veya [1;37m'yardim'[0m yazabilirsiniz.
+
+
+
+[1;32mkaleos-rescue>[0m kill 32
+
+[1;32mBASARILI: Gorev PID 32 cekirdek tarafindan sonlandirildi.[0m
+
+[1;32mkaleos-rescue>[0m 
+
+[1;32mkaleos-rescue>[0m
+--- UART SLICE ---
+[2026-12-27 12:59:48.565] 
+
+[2026-12-27 12:59:48.591] [NetRescue]: Gelen ag kurtarma baglantisi: 192.168.137.1:53843 -> Port 2323 (Core 2, PID 5)
+
+[2026-12-27 12:59:48.592] [NetRescue]: TCP 3-Way Handshake tamamlandi! Karsilama basligi gonderiliyor...
+
+[2026-12-27 12:59:50.065] 
+
+[2026-12-27 12:59:50.067] [NetRescue]: Gelen ag kurtarma baglantisi: 192.168.137.1:53844 -> Port 2323 (Core 2, PID 5)
+
+[2026-12-27 12:59:50.068] [NetRescue]: TCP 3-Way Handshake tamamlandi! Karsilama basligi gonderiliyor...
+
+[2026-12-27 12:59:50.405] [REGISTRY] PID 32 sonlandi, 1 servis kaydi dusuruldu
+
+[2026-12-27 12:59:50.407] [ProcessSyscall] PID 32 zorla sonland[iSruipledriv i(sCiaogni]r aAnu:to-r ePcIoDv eri5ng )P.I
+D
+
+[2026-12-27 12:59:50.408]  32 ('egse_service') [tier=1]...
+
+[2026-12-27 12:59:50.410] [Supervision] Terminating old task PID 32...
+
+[2026-12-27 12:59:50.411] [Supervision] Reloading binary for PID 32 (Zero locks held)...
+
+[2026-12-27 12:59:50.412] [REGISTRY] kaleos.egse -> PID 33 (nesil 13)
+
+[2026-12-27 12:59:50.412] [System] Pure EL0 EGSE Flight Telemetry Service loaded (PID 33, Core 1).
+
+[2026-12-27 12:59:50.413] 
+
+[2026-12-27 12:59:50.413] [Super[vEigssieoSne]r vSiecrev]i:c e PKIADL EOS Aero3s3pa cseu cFcleastsSfautl l/y  ErGeSvEi vFeldi!
+
+[2026-12-27 12:59:50.413] ght Telemetry Stack ONLINE (PID 33)...
+
+[2026-12-27 12:59:50.414] [EgseService]: Standards: CCSDS 133.0-B-1, ECSS-E-ST-70-41C, ASM 0x1ACFFC1D.
+
+[2026-12-27 12:59:50.414] [EGSE-HIL] PASS valid=10000/10000 fault_rejected=1000/1000 (err=750 tm12_nack=250) wdog=3000/3000
+
+[2026-12-27 12:59:50.414] [EGSE-HIL-CSV] valid_ok=10000,valid_total=10000,fault_rejected=1000,fault_err=750,fault_tm12_nack=250,fault_total=1000,wdog_feeds=3000,min_ns=3055,avg_ns=3626,max_ns=6703
+
+[2026-12-27 12:59:50.415] [NetService][UDP] Reclaimed 1 stale socket(s) on port 4010 (dead owner) for PID 33.
+
+[2026-12-27 12:59:50.415] [EgseService]: FlatSat UDP Telemetry/Telecommand Link ONLINE on UDP port 4010.
+
+[2026-12-27 12:59:50.708] [REAPER] PID 32 bellegi geri verildi, bos: 6747388 KB
+--- POST-RECOVERY FLATSAT UDP ---
+[FLATSAT-GS] Target=192.168.137.100:4010 timeout=1.00s
+[FLATSAT-GS] Link confirmed on attempt 1 (warmup RTT=1138 us)
+[FLATSAT-HK0] uptime=56s temp=63.7C wdog=0 err_cnt=0
+[FLATSAT-PING] ok=100/100 lost=0 rtt_us(min=396,p50=493,p95=694,p99=947,max=947)
+[FLATSAT-HK] ok=10/10 uptime=56s temp=63.7C wdog=0 err_cnt=0
+[FLATSAT-WDOG] ok=10/10 wdog_delta=10 (expected 10)
+[FLATSAT-FAULT] silent_dropped=15/15 unexpected_reply=0 err_delta=15 (expected 15) tm12_nack=5/5
+[FLATSAT-UDP] PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5
+[FLATSAT-UDP-CSV] host=192.168.137.100,port=4010,ping_ok=100,ping_lost=0,rtt_min_us=396,rtt_p50_us=493,rtt_p95_us=694,rtt_p99_us=947,rtt_max_us=947,hk_ok=10,wdog_ok=10,wdog_delta=10,fault_drop=15,err_delta=15,tm12_nack=5,soc_temp_c=64.2,uptime_s=57

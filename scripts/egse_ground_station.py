@@ -356,16 +356,118 @@ def run_live(host: str, port: int, out_path: pathlib.Path | None, timeout_s: flo
     return 0 if passed else 1
 
 
+def run_flood(
+    host: str,
+    port: int,
+    duration_s: float,
+    out_path: pathlib.Path | None,
+    timeout_s: float,
+) -> int:
+    lines: list[str] = []
+
+    def emit(msg: str) -> None:
+        print(msg, flush=True)
+        lines.append(msg)
+
+    addr = (host, port)
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sock.settimeout(timeout_s)
+    emit(f"[FLATSAT-FLOOD] Target={host}:{port} duration={duration_s:.2f}s timeout={timeout_s:.2f}s")
+
+    # Warm-up 1 ping (also triggers ARP resolution)
+    warmup_ok = False
+    for attempt in range(1, 6):
+        try:
+            pkt, _ = send_and_recv(sock, addr, encode_tc_frame(APID_OBC_HEALTH, 0, SVC_TEST, SUB_PING, ts_us=attempt))
+            if pkt.pus_service == SVC_TEST and pkt.pus_subtype == SUB_PONG:
+                warmup_ok = True
+                break
+        except (OSError, ValueError):
+            time.sleep(0.2)
+    if not warmup_ok:
+        emit("[FLATSAT-FLOOD] FAIL reason=no_response_on_warmup")
+        sock.close()
+        if out_path:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return 2
+
+    sent = 0
+    ok = 0
+    lost = 0
+    rtts_us: list[float] = []
+    last_hk: HousekeepingReport | None = None
+    t_start = time.perf_counter()
+    deadline = t_start + duration_s
+    seq = 0
+
+    while time.perf_counter() < deadline:
+        seq = (seq + 1) & 0x3FFF
+        sent += 1
+        is_hk = (sent % 20) == 0
+        try:
+            if is_hk:
+                pkt, dt_us = send_and_recv(sock, addr, encode_tc_frame(APID_OBC_HEALTH, seq, SVC_HOUSEKEEPING, SUB_HK_REPORT))
+                if pkt.pus_service == SVC_HOUSEKEEPING and pkt.pus_subtype == SUB_HK_REPORT:
+                    last_hk = HousekeepingReport.decode(pkt.payload)
+                    ok += 1
+                    rtts_us.append(dt_us)
+                else:
+                    lost += 1
+            else:
+                pkt, dt_us = send_and_recv(sock, addr, encode_tc_frame(APID_OBC_HEALTH, seq, SVC_TEST, SUB_PING, ts_us=sent))
+                if pkt.pus_service == SVC_TEST and pkt.pus_subtype == SUB_PONG:
+                    ok += 1
+                    rtts_us.append(dt_us)
+                else:
+                    lost += 1
+        except (OSError, ValueError):
+            lost += 1
+
+    elapsed_s = max(time.perf_counter() - t_start, 1e-6)
+    pps = ok / elapsed_s
+    rtts_us.sort()
+    rtt_min = rtts_us[0] if rtts_us else 0.0
+    rtt_p50 = percentile(rtts_us, 50)
+    rtt_p95 = percentile(rtts_us, 95)
+    rtt_p99 = percentile(rtts_us, 99)
+    rtt_max = rtts_us[-1] if rtts_us else 0.0
+    temp_c = (last_hk.temperature_celsius_x10 / 10.0) if last_hk else 0.0
+    uptime_s = last_hk.uptime_seconds if last_hk else 0
+    loss_ratio = lost / max(sent, 1)
+    verdict = "PASS" if (ok > 0 and loss_ratio < 0.01) else "FAIL"
+
+    emit(
+        f"[FLATSAT-FLOOD] {verdict} sent={sent} ok={ok} lost={lost} elapsed={elapsed_s:.2f}s pps={pps:.1f} "
+        f"rtt_us(min={rtt_min:.0f},p50={rtt_p50:.0f},p95={rtt_p95:.0f},p99={rtt_p99:.0f},max={rtt_max:.0f}) "
+        f"temp={temp_c:.1f}C uptime={uptime_s}s"
+    )
+    emit(
+        f"[FLATSAT-FLOOD-CSV] host={host},port={port},duration_s={elapsed_s:.2f},sent={sent},ok={ok},lost={lost},"
+        f"pps={pps:.1f},rtt_min_us={rtt_min:.0f},rtt_p50_us={rtt_p50:.0f},rtt_p95_us={rtt_p95:.0f},"
+        f"rtt_p99_us={rtt_p99:.0f},rtt_max_us={rtt_max:.0f},soc_temp_c={temp_c:.1f},uptime_s={uptime_s}"
+    )
+
+    sock.close()
+    if out_path:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return 0 if verdict == "PASS" else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="KALEOS FlatSat UDP Ground Station")
     ap.add_argument("--self-test", action="store_true", help="Run offline codec self-test")
     ap.add_argument("--host", default="192.168.137.100", help="Target RPi4 IP address")
     ap.add_argument("--port", type=int, default=4010, help="Target EGSE UDP port")
     ap.add_argument("--timeout", type=float, default=1.0, help="UDP socket timeout (seconds)")
+    ap.add_argument("--flood-sec", type=float, default=0.0, help="Run continuous UDP flood for N seconds")
     ap.add_argument("--out", type=pathlib.Path, default=None, help="Optional output log file")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
+    if args.flood_sec > 0.0:
+        return run_flood(args.host, args.port, args.flood_sec, args.out, args.timeout)
     return run_live(args.host, args.port, args.out, args.timeout)
 
 

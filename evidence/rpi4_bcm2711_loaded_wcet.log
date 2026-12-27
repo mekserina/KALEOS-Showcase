@@ -1,0 +1,251 @@
+=== HOST FLATSAT UDP FLOOD (192.168.137.100:4010) ===
+[FLATSAT-FLOOD] Target=192.168.137.100:4010 duration=6.00s timeout=1.00s
+[FLATSAT-FLOOD] PASS sent=9811 ok=9811 lost=0 elapsed=6.00s pps=1635.1 rtt_us(min=158,p50=522,p95=685,p99=923,max=10773) temp=65.2C uptime=53s
+[FLATSAT-FLOOD-CSV] host=192.168.137.100,port=4010,duration_s=6.00,sent=9811,ok=9811,lost=0,pps=1635.1,rtt_min_us=158,rtt_p50_us=522,rtt_p95_us=685,rtt_p99_us=923,rtt_max_us=10773,soc_temp_c=65.2,uptime_s=53
+
+=== CONCURRENT RPi4 UART CAPTURE (COM58 @ 115200, CORE 3 WCET) ===
+[2026-12-27 12:59:42.555] [THERMAL][FAN] Temp 64'C >= 60'C -> GPIO 18 FAN ENABLED
+
+[2026-12-27 12:59:43.515] 
+
+[2026-12-27 12:59:43.516] [NetRescue]: Gelen ag kurtarma baglantisi: 192.168.137.1:53835 -> Port 2323 (Core 2, PID 5)
+
+[2026-12-27 12:59:43.518] [NetRescue]: TCP 3-Way Handshake tamamlandi! Karsilama basligi gonderiliyor...
+
+[2026-12-27 12:59:43.792] [LOCKLESS] Task 15 assigned to Core 3
+
+[2026-12-27 12:59:43.793] [REGISTRY] kaleos.ipc_bench -> PID 15 (nesil 12)
+
+[2026-12-27 12:59:43.794] [System] IPC Benchmark Client (PID 15, Core 3) initialized.
+
+[2026-12-27 12:59:45.613] 
+
+[2026-12-27 12:59:45.615] ====================================================================================================
+
+[2026-12-27 12:59:45.617]      KALEOS RIGOROUS TWO-PROCESS SYNCHRONOUS IPC RPC BENCHMARK
+
+[2026-12-27 12:59:45.618] ====================================================================================================
+
+[2026-12-27 12:59:45.619] Target Platform   : Raspberry Pi 4 Model B (4x ARM Cortex-A72 @ 1.50 GHz)
+
+[2026-12-27 12:59:45.620] Operating Mode    : Bare-Metal Pure Microkernel (#![no_std], EL1 Rust)
+
+[2026-12-27 12:59:45.621] Communication     : Client (PID 15) <---> Echo Server (PID 14)
+
+[2026-12-27 12:59:45.622] Execution Path    : 2x Syscall (svc #0) + 2x 288B FPU-Free Context Switch + 2x MMU TTBR0 Swap + Fastpath
+
+[2026-12-27 12:59:45.623] Hardware Counters : PMCCNTR_EL0 (1.50 GHz CPU Cycles) | CNTVCT_EL0 (54000000 Hz System Timer)
+
+[2026-12-27 12:59:45.624] Calibration       : PMCCNTR Read Overhead = 9 cycles | Timer Read Overhead = 0 ticks
+
+[2026-12-27 12:59:45.625] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.625] [Bench] PHASE 1: Handshaking with Echo Server (PID 14)...
+
+[2026-12-27 12:59:45.626] [Bench] Handshake ACK confirmed on attempt 1!
+
+[2026-12-27 12:59:45.627] [Bench] PHASE 2: Warming up L1-I/D Cache, TLB, and Branch Predictors (1,000 RPCs)...
+
+[2026-12-27 12:59:45.628] [Bench] Cache warmup complete. Transitioning to timed measurement window...
+
+[2026-12-27 12:59:45.629] [Bench] PHASE 3: Measuring 10000 two-process synchronous round-trips...
+
+[2026-12-27 12:59:45.630] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.631] METRIC             | CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+
+[2026-12-27 12:59:45.632] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.633] Min Round-Trip     | 2992                 | 107                  | 1994           | 1 us
+
+[2026-12-27 12:59:45.635] Median (p50)       | 3276                 | 118                  | 2184           | 2 us
+
+[2026-12-27 12:59:45.637] Average            | 3286                 | 117                  | 2190           | 2 us
+
+[2026-12-27 12:59:45.637] p90 Tail           | 3439                 | 124                  | 2292           | 2 us
+
+[2026-12-27 12:59:45.638] p99 Tail           | 3583                 | 129                  | 2388           | 2 us
+
+[2026-12-27 12:59:45.639] p99.9 WCET         | 3708                 | 134                  | 2472           | 2 us
+
+[2026-12-27 12:59:45.640] Max Peak           | 4602                 | 165                  | 3068           | 3 us
+
+[2026-12-27 12:59:45.640] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.641] One-Way (p50 est)  | 1638                 | 59                   | 1092           | 1 us
+
+[2026-12-27 12:59:45.642] Throughput         | 10000 samples        | -                    | 456621 RPCs/sec
+
+[2026-12-27 12:59:45.643] Integrity          : 10000/10000 packets 100% verified (0 payload corruption detected).
+
+[2026-12-27 12:59:45.643] 
+
+[2026-12-27 12:59:45.644] [Bench] PHASE 3b: Measuring 10000 Combined Call/Reply IPC (seL4-Style 2x Syscall RPC)...
+
+[2026-12-27 12:59:45.645] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.645] COMBINED CALL/REPLY| CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+
+[2026-12-27 12:59:45.646] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.648] Call Min RT        | 2114                 | 75                   | 1409           | 1 us
+
+[2026-12-27 12:59:45.651] Call Median (p50)  | 2264                 | 81                   | 1509           | 1 us
+
+[2026-12-27 12:59:45.653] Call Average       | 2275                 | 81                   | 1516           | 1 us
+
+[2026-12-27 12:59:45.655] Call p90 Tail      | 2371                 | 85                   | 1580           | 1 us
+
+[2026-12-27 12:59:45.657] Call p99 Tail      | 2498                 | 90                   | 1665           | 1 us
+
+[2026-12-27 12:59:45.659] Call p99.9 WCET    | 2889                 | 104                  | 1926           | 1 us
+
+[2026-12-27 12:59:45.661] Call Max Peak      | 4058                 | 145                  | 2705           | 2 us
+
+[2026-12-27 12:59:45.664] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.666] Call One-Way (p50) | 1132                 | 40                   | 754            | 0 us
+
+[2026-12-27 12:59:45.668] Call Throughput    | 10000 samples        | -                    | 659630 RPCs/sec
+
+[2026-12-27 12:59:45.671] Call Integrity     : 10000/10000 packets 100% verified (0 payload corruption detected).
+
+[2026-12-27 12:59:45.673] 
+
+[2026-12-27 12:59:45.957] [Bench] PHASE 3c: Measuring Sovereign Fastpath V3 (Asymmetric Twin-Page RW/RO + Batch-32 Doorbell, 9600 msgs)...
+
+[2026-12-27 12:59:45.958] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.959] FASTPATH V3 (TWIN) | PER-MSG CYCLES       | BATCH-32 TOTAL CYC   | PER-MSG (ns)   | ONE-WAY (ns)
+
+[2026-12-27 12:59:45.960] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.961] V3 Min RT / Msg    | 140                  | 4508                 | 93             | 46 ns (70 cyc)
+
+[2026-12-27 12:59:45.962] V3 Median (p50)    | 145                  | 4663                 | 96             | 48 ns (72 cyc)
+
+[2026-12-27 12:59:45.963] V3 Average / Msg   | 145                  | 4640                 | 96             | 48 ns (72 cyc)
+
+[2026-12-27 12:59:45.964] V3 p99 Tail / Msg  | 155                  | 4964                 | 103            | 51 ns
+
+[2026-12-27 12:59:45.965] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.966] V3 Throughput      | 9600 msgs (300x32) | 0 Torn-Read / 0 SeqCst | 10416666 Msgs/sec
+
+[2026-12-27 12:59:45.968] V3 Security Proof  : Asymmetric Twin-Page (0x7200_0000 RW/RO, 0x7200_1000 RO/RW) + Bijective Seal (0 errors).
+
+[2026-12-27 12:59:45.968] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.969] 
+
+[2026-12-27 12:59:45.970] [Bench] PHASE 4: Measuring 1000 Classic Normal IPC (Queue & Schedule-Based RPC)...
+
+[2026-12-27 12:59:45.970] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.971] CLASSIC NORMAL IPC | CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+
+[2026-12-27 12:59:45.973] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.974] Classic Min RT     | 3673                 | 131                  | 2448           | 2 us
+
+[2026-12-27 12:59:45.976] Classic Median(p50)| 3918                 | 141                  | 2612           | 2 us
+
+[2026-12-27 12:59:45.977] Classic Average    | 3937                 | 141                  | 2624           | 2 us
+
+[2026-12-27 12:59:45.978] Classic One-Way    | 1959                 | 70                   | 1306           | 1 us
+
+[2026-12-27 12:59:45.979] Classic Throughput | 1000 samples         | -                    | 381097 RPCs/sec
+
+[2026-12-27 12:59:45.979] Classic Integrity  : 1000/1000 packets verified (0 errors).
+
+[2026-12-27 12:59:45.980] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.981] 
+
+[2026-12-27 12:59:45.981] [Bench] PHASE 5: Queue Full (EAGAIN) Stress Test (400 bursts)...
+
+[2026-12-27 12:59:45.982] [Bench] Burst Results -> Success: 400, EAGAIN: 0, Other: 0
+
+[2026-12-27 12:59:45.983] 
+
+[2026-12-27 12:59:45.985] [Bench] PHASE 6: Realistic Under-Load IPC Benchmark (Cache Thrashing & Memory Pressure)...
+
+[2026-12-27 12:59:45.986] [Bench] Simulating intense concurrent workload (256 KB continuous L1/L2 cache pollution)...
+
+[2026-12-27 12:59:45.987] [SCHED_STALL] c=3 pid=14 ready_ms=45396 pr=200 inq=1 sleep_dl=0 tick=5906
+
+[2026-12-27 12:59:45.987] [SCHED_DIAG] c=3 cur=15 pend=0 resched=0 quantum=7 q0=2(dup=0:15,14) q1=0 q2=0 q3=0
+
+[2026-12-27 12:59:45.988] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.988] REALISTIC LOADED IPC METRICS (Under 256 KB Continuous Cache Thrashing & Memory Pressure):
+
+[2026-12-27 12:59:45.989] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.990] Loaded Min         | 3295 cycles          | 2196 ns        | 2 us
+
+[2026-12-27 12:59:45.990] Loaded Median(p50) | 3634 cycles          | 2422 ns        | 2 us
+
+[2026-12-27 12:59:45.991] Loaded Average     | 3640 cycles          | 2426 ns        | 2 us
+
+[2026-12-27 12:59:45.991] Loaded p90 Tail    | 3795 cycles          | 2530 ns        | 2 us
+
+[2026-12-27 12:59:45.991] Loaded p99 Tail    | 3961 cycles          | 2640 ns        | 2 us
+
+[2026-12-27 12:59:45.992] Loaded p99.9 WCET  | 4157 cycles          | 2771 ns        | 2 us
+
+[2026-12-27 12:59:45.992] Loaded Max Peak    | 8058 cycles          | 5372 ns        | 5 us
+
+[2026-12-27 12:59:45.994] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:45.997] [Bench] RESILIENCE SUMMARY:
+
+[2026-12-27 12:59:45.999]   - Ideal Unloaded Median (L1 Hot)  : 3276 cycles (2 us)
+
+[2026-12-27 12:59:46.001]   - Realistic Loaded Median (L1 Cold): 3634 cycles (2 us)
+
+[2026-12-27 12:59:46.003]   - Realistic Cache/Memory Penalty   : +10% overhead under continuous memory pressure.
+
+[2026-12-27 12:59:46.004]   - Zero-Deadlock / Zero-Corruption  : 100% SUCCESS across all 2000 loaded round-trips.
+
+[2026-12-27 12:59:46.006] 
+
+[2026-12-27 12:59:46.008] [Bench] PHASE 5: 100,000-Sample Avionics WCET & Jitter Distribution (Combined Call/Reply IPC)...
+
+[2026-12-27 12:59:46.010] [REAPER] PID 15 bellegi geri verildi, bos: 6747388 KB
+
+[2026-12-27 12:59:46.101] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:46.102] AVIONICS WCET (100K)| CPU CYCLES (1.5 GHz) | LATENCY (ns)   | LATENCY (us)
+
+[2026-12-27 12:59:46.103] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:46.103] WCET Min           | 1957                 | 1304           | 1 us
+
+[2026-12-27 12:59:46.104] WCET Average       | 2250                 | 1500           | 1 us
+
+[2026-12-27 12:59:46.105] WCET Median (p50)  | 2268                 | 1512           | 1 us
+
+[2026-12-27 12:59:46.106] WCET p95 Tail      | 2395                 | 1596           | 1 us
+
+[2026-12-27 12:59:46.107] WCET p99 Tail      | 2540                 | 1693           | 1 us
+
+[2026-12-27 12:59:46.108] WCET p99.9 (exact) | 2540                 | 1693           | 1 us
+
+[2026-12-27 12:59:46.109] WCET p99.99 (exact)| 3422                 | 2281           | 2 us
+
+[2026-12-27 12:59:46.109] WCET Max Peak      | 6801                 | 4534           | 4 us
+
+[2026-12-27 12:59:46.110] ----------------------------------------------------------------------------------------------------
+
+[2026-12-27 12:59:46.111] [WCET-CSV] samples=100000,min_cyc=1957,avg_cyc=2250,p50_cyc=2268,p95_cyc=2395,p99_cyc=2540,p999_cyc=2540,p9999_cyc=3422,max_cyc=6801,min_ns=1304,p50_ns=1512,p99_ns=1693,p999_ns=1693,max_ns=4534,errors=0
+
+[2026-12-27 12:59:46.112] [WCET-HIST] b0=<2k:1 b1=<2.2k:25627 b2=<2.4k:71060 b3=<2.6k:3275 b4=<2.8k:16 b5=<3k:0 b6=<3.5k:15 b7=<4k:4 b8=<5k:1 b9=<6k:0 b10=<8k:1 b11=<10k:0 b12=<20k:0 b13=<50k:0 b14=<100k:0 b15>=100k:0
+
+[2026-12-27 12:59:46.113] ====================================================================================================
+
+[2026-12-27 12:59:46.114] 
+
+[2026-12-27 12:59:46.115] [Bench] IPC Benchmark suite completed successfully.
+
+[2026-12-27 12:59:46.115] [REGISTRY] PID 15 sonlandi, 1 servis kaydi dusuruldu

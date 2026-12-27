@@ -84,9 +84,60 @@ Removing the idle `sys_sleep(1)` (8 ms scheduler tick quantization) on Core 2 in
 | `p99` | `31,941 us` | **`2,463 us`** |
 | `max` | `31,941 us` | **`2,463 us`** |
 
+## Sprint 3: Loaded 100k WCET A/B Test & Autonomous Fault Recovery (RPi4 BCM2711)
+
+Both experiments below ran on the **same** live Raspberry Pi 4 `avionics` build:
+
+| Field | Measured Value (Sprint 3) |
+|---|---|
+| Image file | `kernel8_avionics.img` (`5,767,168` bytes / `5.50 MiB`) |
+| Image SHA-256 | `12D8DA5863892428613ED4E511192A6B829CE10C74D2AE3444F229385F665311` |
+| TFTP transfer | `5,767,168` bytes in `2.64 s` (`2.08 MB/s`) |
+| Active EL1 source | `186` files, `44,662` production LOC, `333/335` `unsafe`, `0` `.unwrap()`/`.expect()`/`f32`/`f64`, `0` forbidden ELF symbols |
+| Boot faults / denied IPC | `PANIC=0`, `DataAbort=0`, `InstructionAbort=0`, `TOMBSTONE=0`, `[EXC] SYNC=0`, `Denied legacy SendIpc=0` |
+
+### Idle vs Loaded 100,000-Sample Core 3 IPC WCET
+
+Raw evidence: [`rpi4_bcm2711_loaded_wcet.log`](rpi4_bcm2711_loaded_wcet.log).
+
+During the loaded run, the host ground station drove a continuous 6.00 s FlatSat CCSDS UDP flood (`UDP:4010`) through Core 2 (`network_service`, GENET v5 DMA) and Core 1 (`egse_service`) while Core 3 executed the 100,000-sample synchronous IPC benchmark (`respawn 15`):
+
+- Concurrent FlatSat UDP flood (`--flood-sec 6.0`): **`PASS sent=9,811 ok=9,811 lost=0`** (`1,635.1 pps`), RTT `min=158 us`, `p50=522 us`, `p95=685 us`, `p99=923 us`, `max=10,773 us`, SoC temp `65.2 C`, uptime `53 s`.
+- Zero benchmark errors (`errors=0`), zero kernel faults (`PANIC=0`, `DataAbort=0`, `[EXC] SYNC=0`).
+
+| Metric (`100,000` samples, `1.50 GHz`) | Idle Boot (Core 1/2 standby) | Loaded (Active FlatSat UDP Flood) | Delta |
+|---|---:|---:|---:|
+| `min` | `1,951 cyc` (`1,300 ns`) | `1,957 cyc` (`1,304 ns`) | `+6 cyc` (`+0.3%`) |
+| `avg` | `2,190 cyc` | `2,250 cyc` | `+60 cyc` (`+2.7%`) |
+| `p50` | `2,148 cyc` (`1,432 ns`) | `2,268 cyc` (`1,512 ns`) | `+120 cyc` (`+5.6%`) |
+| `p95` | `2,370 cyc` | `2,395 cyc` | `+25 cyc` (`+1.1%`) |
+| `p99` | `2,394 cyc` (`1,596 ns`) | `2,540 cyc` (`1,693 ns`) | `+146 cyc` (`+6.1%`) |
+| `p99.9` *(exact top-128)* | `2,406 cyc` (`1,604 ns`) | `2,540 cyc` (`1,693 ns`) | `+134 cyc` (`+5.6%`) |
+| `p99.99` *(exact top-128)* | `3,366 cyc` | `3,422 cyc` | `+56 cyc` (`+1.7%`) |
+| `max` *(exact)* | `7,538 cyc` (`5,025 ns`) | `6,801 cyc` (`4,534 ns`) | `−737 cyc` |
+| `errors` | `0` | `0` | `0` |
+
+Loaded histogram (`[WCET-HIST]`):
+`b0 (<2k): 1` | `b1 (<2.2k): 25,627` | `b2 (<2.4k): 71,060` | `b3 (<2.6k): 3,275` | `b4 (<2.8k): 16` | `b6 (<3.5k): 15` | `b7 (<4k): 4` | `b8 (<5k): 1` | `b10 (<8k): 1` | `b11..b15 (>=8k): 0`.
+
+### Fault-Injection & Autonomous Supervision Recovery
+
+Raw evidence: [`rpi4_bcm2711_fault_recovery.log`](rpi4_bcm2711_fault_recovery.log).
+
+`egse_service` (PID 32) was deliberately terminated via OOB Rescue (`kill 32` on Core 2 TCP `2323`):
+
+1. `12:59:50.405` — PID 32 terminated (`[REGISTRY] PID 32 sonlandi, 1 servis kaydi dusuruldu`).
+2. `12:59:50.407` — Kernel supervision automatically initiated recovery (`[Supervision] Auto-recovering PID 32 ('egse_service') [tier=1]...`, no manual respawn command issued).
+3. `12:59:50.412` — Respawned on Core 1 as **`PID 33`** (`kaleos.egse -> PID 33`).
+4. `12:59:50.414` — On-board `EGSE-HIL` self-test passed (`valid=10000/10000 fault_rejected=1000/1000 wdog=3000/3000`, `avg=3,626 ns`).
+5. `12:59:50.415` — `network_service` reclaimed the stale UDP socket owned by dead PID 32 (`[NetService][UDP] Reclaimed 1 stale socket(s) on port 4010 (dead owner) for PID 33.`) and FlatSat UDP `4010` returned ONLINE (**`10 ms` UART elapsed**).
+6. `12:59:50.708` — Kernel `REAPER` freed PID 32's memory (`bos: 6,747,388 KB`).
+7. Post-recovery FlatSat UDP verification: **`PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5`** (`lost=0`, RTT `min=396 us`, `p50=493 us`, `p95=694 us`, `p99=947 us`, `max=947 us`, SoC temp `64.2 C`).
+8. Kernel isolation: `PANIC=0`, `DataAbort=0`, `InstructionAbort=0`, `TOMBSTONE=0`, `[EXC] SYNC=0`; Core 2 OOB Rescue remained responsive throughout.
+
 ## Known Limitations
 
 - SD card was not initialized (`SDHCI Command Flag Error`); `storage_service` ran on RamFS `/` + CitadelCoW `/data`.
-- Ethernet physical link was in standby (cable connected directly to host TFTP interface, no external traffic flood).
+- The loaded WCET test saturated the request-response FlatSat UDP path at `1,635.1 pps` (single host Python sender, `~6 s` window); full 1 Gbps line-rate Ethernet/DMA burst saturation has not been tested.
 - `build.rs` logged `sha=unknown` because the build ran inside a detached git worktree without metadata access.
 - Single hardware unit tested (Raspberry Pi 4 Model B). Not certified for flight/safety-critical deployment.

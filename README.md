@@ -75,6 +75,9 @@ cargo kani --workspace   # requires Kani installed; enforced in CI (continue-on-
   - Result: `PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5` (`lost=0`, live BCM2711 SoC temp `62.7 C -> 63.2 C`)
   - End-to-end RTT (`us`): `min=1,037`, `p50=1,448`, `p95=1,996`, `p99=2,463`, `max=2,463` (down from `p50=15,889 us`, `max=31,941 us` before removing Core 2 idle 8 ms sleep quantization)
   - Ground-station self-test (no hardware required): `python scripts/egse_ground_station.py --self-test`
+- Sprint 3 loaded WCET A/B & autonomous fault recovery (RPi4 BCM2711, `5,767,168` B, SHA-256 `12D8DA5863892428613ED4E511192A6B829CE10C74D2AE3444F229385F665311`, `PANIC=0`):
+  - Loaded 100k Core 3 IPC WCET ([`evidence/rpi4_bcm2711_loaded_wcet.log`](evidence/rpi4_bcm2711_loaded_wcet.log)) under active 6.00 s FlatSat UDP flood (`9,811/9,811` OK, `lost=0`, `1,635.1 pps`, RTT `p50=522 us`, `p99=923 us`): `p50=2,268 cyc` (`1,512 ns`, `+5.6%` vs idle `2,148`), `p99=2,540 cyc` (`1,693 ns`, `+6.1%` vs idle `2,394`), `max=6,801 cyc` (`4,534 ns`), `errors=0`
+  - Autonomous fault recovery ([`evidence/rpi4_bcm2711_fault_recovery.log`](evidence/rpi4_bcm2711_fault_recovery.log)): `kill 32` (`egse_service`) -> kernel supervision auto-respawned `PID 33`, re-passed `10,000/10,000` HIL, reclaimed stale UDP `4010` socket, and brought UDP `4010` back ONLINE in **`10 ms`** UART time (`REAPER` reclaimed PID 32 memory); post-recovery FlatSat UDP `PASS 100/100` (`lost=0`, RTT `min=396 us`, `p50=493 us`, `max=947 us`)
 - [`docs/EXTERNAL_REVIEW_GUIDE.md`](docs/EXTERNAL_REVIEW_GUIDE.md) — reproduction steps, raw-log grep commands, and 5 critical review questions.
 - [`docs/DEMO_RECORDING_CHECKLIST.md`](docs/DEMO_RECORDING_CHECKLIST.md) — 3-minute unedited single-take hardware demo checklist.
 
@@ -94,7 +97,7 @@ Earlier showcase documentation is retained for reference (note: some documents r
 - **Not a full-kernel functional correctness proof:** Kani harnesses perform bounded model checking (CBMC) on standalone invariants and models; this is not equivalent to seL4's Isabelle/HOL full functional correctness proof.
 - **No external security audit or certification:** Not DO-178C, ECSS Category B, or ISO 26262 certified.
 - **Hybrid EL1/EL0 transition:** While the `avionics` profile strips USB/xHCI, video, camera, wireless, framebuffer, and Linux compatibility (`vlinux`), core platform drivers (MMU, GIC, timer, PL011, watchdog, EMMC2/virtio-blk) remain in EL1.
-- **Light background load during WCET run:** The 100,000-sample WCET histogram was collected with Core 1 (`egse_service`, `storage_service`) and Core 2 (`network_service`) running idle/standby loops, not under saturated Ethernet/DMA load.
+- **Single-sender loaded WCET scope:** The loaded 100,000-sample WCET test ran concurrently with a single-host Python FlatSat UDP flood (`1,635.1 pps`, `9,811/9,811` OK, `6.00 s` window), not full 1 Gbps line-rate Ethernet/DMA burst saturation.
 
 ## License
 
