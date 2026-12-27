@@ -68,8 +68,8 @@ To prevent buzzword inflation, KALEOS explicitly documents the scope and conscio
 ### Q6: "What does the Kani verification actually prove?"
 * It proves individual properties of individual functions and models, up to a fixed size. It does not prove the kernel correct as a whole, and it does not prove that the kernel cannot panic.
 * The 20 harnesses of the two open crates pass in CI and can be reproduced from this repository.
-* The closed kernel and services have more harnesses. Most of them pass, a few fail or give no conclusive result, and a large part checks a model of the design instead of the production code.
-* Numbers, open failures and limits are listed in [`VERIFICATION.md`](VERIFICATION.md).
+* The closed kernel and services have more harnesses. Most of them pass, some give no conclusive result, and a large part checks a model of the design instead of the production code.
+* Numbers, open proofs and limits are listed in [`VERIFICATION.md`](VERIFICATION.md).
 
 ---
 

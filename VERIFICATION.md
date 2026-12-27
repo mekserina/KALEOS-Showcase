@@ -24,29 +24,30 @@ These numbers come from runs on 27 December 2026 against the source code of that
 | | Harnesses |
 |---|---:|
 | In the source code | 310 |
-| Verified | 289 |
-| Failed with a counterexample | 3 |
-| No conclusive result | 18 |
+| Verified | 294 |
+| Failed with a counterexample | 0 |
+| No conclusive result | 16 |
 
-"No conclusive result" means that the proof ran out of the time or memory it was given, that its loop bound was too small, or that it did not compile under Kani. It says nothing about the code either way. Two of these harnesses, `verify_deep_hierarchical_revocation` and `verify_lsc_radial_gain_bounds`, had passed on 20 and 21 December.
+"No conclusive result" means that the proof ran out of the time or memory it was given. It says nothing about the code either way. Two of these harnesses, `verify_deep_hierarchical_revocation` and `verify_lsc_radial_gain_bounds`, had passed on 20 and 21 December.
 
 | Area | Harnesses | Verified | Failed | No conclusive result |
 |---|---:|---:|---:|---:|
 | CCSDS, ECSS and ground-test protocols | 22 | 22 | 0 | 0 |
 | Capabilities, entropy and signatures | 15 | 13 | 0 | 2 |
 | Memory, page tables and address spaces | 33 | 33 | 0 | 0 |
-| IPC, ring buffers and scheduling | 33 | 29 | 1 | 3 |
-| File systems and storage | 33 | 32 | 1 | 0 |
+| IPC, ring buffers and scheduling | 33 | 30 | 0 | 3 |
+| File systems and storage | 33 | 33 | 0 | 0 |
 | Network and wireless | 37 | 35 | 0 | 2 |
 | GPIO, I2C, SPI, UART and USB input | 38 | 38 | 0 | 0 |
 | Sound, camera and graphics | 30 | 29 | 0 | 1 |
-| Services, sandboxes and other | 69 | 58 | 1 | 10 |
+| Services, sandboxes and other | 69 | 61 | 0 | 8 |
 
-Open failures:
+The first run on 27 December found three failing harnesses and two that did not compile. All five were corrected the same day and pass now:
 
-- `verify_zero_fpu_fixed_point_division`: a real defect in a design model. When the divisor is the smallest 32-bit integer, the two-digit fraction can come out as 100 instead of at most 99. The production code does not use this function.
-- `verify_message_queue_inductive_safety`: the harness is out of date. Since 20 December the message queue keeps 32 of its 256 slots for system services, so a message from a user process can be refused before the queue is full. The harness still expects the old rule. Its check that the queue never exceeds 256 messages passes.
-- `verify_cow_power_loss_recovery_invariant`: the harness sets no upper limit for a block number, so an addition can overflow in the model of copy-on-write recovery after a power loss.
+- `verify_zero_fpu_fixed_point_division` had found a real defect in a design model: when the divisor is the smallest 32-bit integer, the two-digit fraction came out as 100 instead of at most 99. The production code does not use this function.
+- `verify_message_queue_inductive_safety` was out of date. Since 20 December the message queue keeps 32 of its 256 slots for system services; the harness still expected the old rule.
+- `verify_cow_power_loss_recovery_invariant` set no upper limit for a block number, so an addition could overflow in the model.
+- `verify_registry_lookup_logic` and `verify_no_duplicate_pids_allowed` now compile, and they call the real service registry instead of a copy of its logic.
 
 ## 3. What These Results Do Not Show
 

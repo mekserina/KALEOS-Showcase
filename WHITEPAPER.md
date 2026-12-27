@@ -209,7 +209,7 @@ The intellectual property and engineering originality lie not in the mechanical 
 
 Selected parts of KALEOS are checked with the **Kani Rust Verifier**, a bounded model checker. Passing harnesses cover, among others, capability derivation and revocation, buddy allocator index arithmetic, address-space identifiers, the FAT32 and ext2 parsers and the CCSDS/ECSS protocols.
 
-Coverage is partial. Most harnesses pass, a few fail or give no conclusive result, and a large part of them checks a model of the design instead of the production code. The current numbers and limits are in [`VERIFICATION.md`](VERIFICATION.md).
+Coverage is partial. Most harnesses pass, some give no conclusive result, and a large part of them checks a model of the design instead of the production code. The current numbers and limits are in [`VERIFICATION.md`](VERIFICATION.md).
 
 ---
 
