@@ -1,0 +1,58 @@
+[SOAK] Target=192.168.137.100:4010 duration=180s workers=4 wcet_at=[30.0, 90.0, 150.0]
+[SOAK] Warmup OK (RTT=2165 us)
+[SOAK-RAM-BEFORE] parsed_kb=6895616
+[SOAK-WCET] Triggered `respawn 15` at t=30.0s (target=30s)
+[SOAK-PROG] t=30s sent=233466 ok=233462 lost=0 pps=7769.4 temp=66.1C
+[SOAK-PROG] t=60s sent=460115 ok=460111 lost=0 pps=7662.8 temp=66.1C
+[SOAK-WCET] Triggered `respawn 15` at t=90.1s (target=90s)
+[SOAK-PROG] t=90s sent=696575 ok=696571 lost=0 pps=7731.8 temp=65.6C
+[SOAK-PROG] t=120s sent=923965 ok=923961 lost=0 pps=7693.7 temp=66.1C
+[SOAK-WCET] Triggered `respawn 15` at t=150.1s (target=150s)
+[SOAK-PROG] t=150s sent=1165935 ok=1165931 lost=0 pps=7765.4 temp=66.6C
+[SOAK-PROG] t=180s sent=1390837 ok=1390837 lost=0 pps=7720.6 temp=66.6C
+[SOAK-RAM-AFTER] parsed_kb=6895616 delta_kb=0
+
+--- FREE RAM BEFORE (RAW) ---
+================================================================
+  KALEOS BAGIMSIZ AG DURUM KURTARMA TERMINALI (RESCUE CONSOLE)
+  Core 2 (PID 5) Bagimsiz Ag Supervizor Motoru - BCM2711 GENET v5
+  Normal Ucbirimden & Masaustunden %100 Yalitimli - Acil Teshis
+================================================================
+Komut listesi icin 'help' veya 'yardim' yazabilirsiniz.
+
+kaleos-rescue> free
+RAM Bellek Telemetrisi (Buddy & Slab Havuzu):
+  Toplam RAM : 6895616 KB (~6734 MB)
+  Kullanilan : 148148 KB (~144 MB)
+  Bos RAM    : 6747468 KB (~6589 MB)
+  Tuketim    : [--------------------] 2%
+kaleos-rescue> 
+kaleos-rescue>
+--- FREE RAM AFTER (RAW) ---
+================================================================
+  KALEOS BAGIMSIZ AG DURUM KURTARMA TERMINALI (RESCUE CONSOLE)
+  Core 2 (PID 5) Bagimsiz Ag Supervizor Motoru - BCM2711 GENET v5
+  Normal Ucbirimden & Masaustunden %100 Yalitimli - Acil Teshis
+================================================================
+Komut listesi icin 'help' veya 'yardim' yazabilirsiniz.
+
+kaleos-rescue> free
+RAM Bellek Telemetrisi (Buddy & Slab Havuzu):
+  Toplam RAM : 6895616 KB (~6734 MB)
+  Kullanilan : 148148 KB (~144 MB)
+  Bos RAM    : 6747468 KB (~6589 MB)
+  Tuketim    : [--------------------] 2%
+kaleos-rescue> 
+kaleos-rescue>
+--- PERIODIC CORE 3 WCET RUNS ---
+[2026-12-27 13:58:03.156] [WCET-CSV] samples=100000,min_cyc=2002,avg_cyc=2247,p50_cyc=2265,p95_cyc=2394,p99_cyc=2532,p999_cyc=2532,p9999_cyc=3361,max_cyc=8503,min_ns=1334,p50_ns=1510,p99_ns=1688,p999_ns=1688,max_ns=5668,errors=0
+[2026-12-27 13:59:03.196] [WCET-CSV] samples=100000,min_cyc=2022,avg_cyc=2247,p50_cyc=2264,p95_cyc=2394,p99_cyc=2533,p999_cyc=2538,p9999_cyc=3395,max_cyc=7508,min_ns=1348,p50_ns=1509,p99_ns=1688,p999_ns=1692,max_ns=5005,errors=0
+[2026-12-27 14:00:03.258] [WCET-CSV] samples=100000,min_cyc=1960,avg_cyc=2247,p50_cyc=2265,p95_cyc=2394,p99_cyc=2535,p999_cyc=2535,p9999_cyc=3333,max_cyc=7735,min_ns=1306,p50_ns=1510,p99_ns=1690,p999_ns=1690,max_ns=5156,errors=0
+[2026-12-27 13:58:03.156] [WCET-HIST] b0=<2k:0 b1=<2.2k:27335 b2=<2.4k:69647 b3=<2.6k:2992 b4=<2.8k:8 b5=<3k:0 b6=<3.5k:13 b7=<4k:1 b8=<5k:1 b9=<6k:0 b10=<8k:2 b11=<10k:1 b12=<20k:0 b13=<50k:0 b14=<100k:0 b15>=100k:0
+[2026-12-27 13:59:03.197] [WCET-HIST] b0=<2k:0 b1=<2.2k:27728 b2=<2.4k:69347 b3=<2.6k:2894 b4=<2.8k:10 b5=<3k:0 b6=<3.5k:17 b7=<4k:2 b8=<5k:0 b9=<6k:0 b10=<8k:2 b11=<10k:0 b12=<20k:0 b13=<50k:0 b14=<100k:0 b15>=100k:0
+[2026-12-27 14:00:03.261] [WCET-HIST] b0=<2k:1 b1=<2.2k:27352 b2=<2.4k:69574 b3=<2.6k:3042 b4=<2.8k:11 b5=<3k:0 b6=<3.5k:18 b7=<4k:0 b8=<5k:0 b9=<6k:0 b10=<8k:2 b11=<10k:0 b12=<20k:0 b13=<50k:0 b14=<100k:0 b15>=100k:0
+--- FAULT AUDIT ---
+PANIC=0 DataAbort=0 InstructionAbort=0 TOMBSTONE=0 [EXC] SYNC=0 Denied legacy SendIpc=0
+
+[SOAK-SUMMARY] PASS elapsed=180.1s workers=4 sent=1390837 ok=1390837 lost=0 (0.0000%) pps=7720.6 hk_ok=13908 wdog_ok=13907 rtt_us(min=82,p50=467,p95=644,p99=931,max=11250) temp=65.6C->66.6C uptime_end=1100s wcet_runs=3/3 ram_delta_kb=0
+[SOAK-CSV] verdict=PASS,elapsed_s=180.1,workers=4,sent=1390837,ok=1390837,lost=0,loss_pct=0.0000,pps=7720.6,rtt_min_us=82,rtt_p50_us=467,rtt_p95_us=644,rtt_p99_us=931,rtt_max_us=11250,temp_start_c=65.6,temp_end_c=66.6,uptime_end_s=1100,wcet_runs=3,wcet_errors_nonzero=0,ram_before_kb=6895616,ram_after_kb=6895616,ram_delta_kb=0

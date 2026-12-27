@@ -152,9 +152,35 @@ An opt-in test build (`egse-service --features fault-inject-test`, **disabled by
 | Post-recovery FlatSat UDP | **`PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5`** (`lost=0`, RTT `min=363 us`, `p50=495 us`, `p95=606 us`, `p99=665 us`, `max=665 us`) |
 | UART note | Raw lines `13:39:40.866–.872` show Core 1 exception text interleaved with concurrent Core 2 `network_service` PL011 output (lock-free raw UART print in the fault path). |
 
+## Sprint 6: 3-Minute 4-Worker FlatSat UDP Soak Test & Periodic Loaded WCET
+
+Raw output: [`rpi4_bcm2711_soak_3min.log`](rpi4_bcm2711_soak_3min.log) (clean production RPi4 `avionics` image `kernel8_avionics.img`, `5,767,168` bytes, SHA-256 `E036D0B8507777C6FB2AFEB6F9E8D47B96D9FFC0450C57C33A773B23D5388E2F`, **no** `fault-inject-test` feature).
+
+Four concurrent host UDP workers continuously drove mixed CCSDS/ECSS PUS-C traffic (`TC(17,1)` Ping, `TC(3,25)` Housekeeping every 50th frame, `TC(8,1)` `KickWatchdog` every 100th frame) over Gigabit Ethernet `UDP:4010` for `180.1 s`, while Core 3 executed three full `100,000`-sample synchronous IPC WCET runs at `t = 30 s, 90 s, 150 s`:
+
+| Field | Measured Value (Sprint 6) |
+|---|---|
+| Duration / concurrent sockets | `180.1 s` / `4` concurrent UDP sockets |
+| Frames sent / OK / lost | **`1,390,837` / `1,390,837` / `0`** (`0.0000%` loss) |
+| Sustained throughput | **`7,720.6 pps`** (`13,908` HK + `13,907` watchdog kicks) |
+| End-to-end UDP RTT (`us`) | `min=82`, `p50=467`, `p95=644`, `p99=931`, `max=11,250` |
+| Buddy/Slab RAM (before -> after) | `Used: 148,148 KB -> 148,148 KB`, **`Free: 6,747,468 KB -> 6,747,468 KB` (`delta = 0 KB`)** |
+| SoC temperature | `65.6 C -> 66.6 C` (`uptime_end=1,100 s`) |
+| Fault audit | `PANIC=0`, `DataAbort=0`, `InstructionAbort=0`, `TOMBSTONE=0`, `[EXC] SYNC=0`, `Denied legacy SendIpc=0` |
+
+### Periodic Core 3 100,000-Sample IPC WCET During `7,720.6 pps` Load
+
+| Run | `min` | `avg` | `p50` | `p95` | `p99` | `p99.9` | `max` | `errors` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `t = 30 s` | `2,002` | `2,247` | `2,265` (`1,510 ns`) | `2,394` | `2,532` (`1,688 ns`) | `2,532` | `8,503` (`5,668 ns`) | `0` |
+| `t = 90 s` | `2,022` | `2,247` | `2,264` (`1,509 ns`) | `2,394` | `2,533` (`1,688 ns`) | `2,538` | `7,508` (`5,005 ns`) | `0` |
+| `t = 150 s` | `1,960` | `2,247` | `2,265` (`1,510 ns`) | `2,394` | `2,535` (`1,690 ns`) | `2,535` | `7,735` (`5,156 ns`) | `0` |
+
+*(Note: in the raw soak log, the automated regex parser line `[SOAK-RAM-BEFORE/AFTER]` captured `Toplam RAM: 6895616 KB`; the raw `free` command dumps right below it show the exact `Bos RAM` value `6747468 KB` before and after, `delta = 0 KB`.)*
+
 ## Known Limitations
 
 - SD card was not initialized (`SDHCI Command Flag Error`); `storage_service` ran on RamFS `/` + CitadelCoW `/data`.
-- The loaded WCET test saturated the request-response FlatSat UDP path at `1,635.1 pps` (single host Python sender, `~6 s` window); full 1 Gbps line-rate Ethernet/DMA burst saturation has not been tested.
+- The 3-minute soak test ran 4 concurrent request-response UDP workers (`7,720.6 pps`, `1,390,837` frames, `0` lost); full 1 Gbps line-rate Ethernet/DMA burst saturation and multi-hour thermal burn-in have not been tested.
 - `build.rs` logged `sha=unknown` because the build ran inside a detached git worktree without metadata access.
 - Single hardware unit tested (Raspberry Pi 4 Model B). Not certified for flight/safety-critical deployment.
