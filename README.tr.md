@@ -39,27 +39,36 @@ KaleOS, altında Linux olmadan doğrudan Raspberry Pi 4 üzerinde açılır. Çe
 
 ## Açık Kodlar
 
-Çekirdek ve servisler şimdilik kapalı kaynak. Bu depoda projeden çıkarılmış, kendi başına derlenen iki kod var. İkisi de `no_std`; dış bağımlılıkları ve `unsafe` blokları yok.
+- **Açık kodlar (`Apache-2.0 OR MIT`):** Çekirdek ve servisler şimdilik kapalı kaynak. Bu depoda projeden çıkarılmış, kendi başına derlenen **üç** `#![no_std]` crate var; üçünün de dış bağımlılıkları ve `unsafe` blokları yok (`Rust 1.78+` MSRV, toplam `111` test ve `26` Kani sınaması):
 
 | Kod | Ne işe yarar | Test | Kani |
 |---|---|---:|---:|
-| [`kaleos-ccsds`](crates/kaleos-ccsds) | Uzay araçlarıyla haberleşme paketleri (CCSDS ve ECSS PUS-C'nin bir bölümü) | 61 | 14 |
-| [`kaleos-cap-model`](crates/kaleos-cap-model) | KaleOS yetkilerinin küçük, okunabilir bir modeli | 36 | 6 |
+| [`kaleos-ccsds`](crates/kaleos-ccsds) | Uzay araçlarıyla haberleşme paketleri (CCSDS 133.0-B-1 ve ECSS PUS-C) | 61 | 14 |
+| [`kaleos-cap-model`](crates/kaleos-cap-model) | KaleOS yetki belirteçleri, SipHash-2-4 ve CDT iptal modeli | 36 | 6 |
+| [`kaleos-wcet`](crates/kaleos-wcet) | Sabit bellekli 16-kovalı WCET histogramı, top-128 kuyruk ve tamsayı `cycles_to_ns` | 14 | 6 |
 
 ```bash
 cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo check --workspace --target aarch64-unknown-none
+cargo kani --workspace
 cargo run -p kaleos-ccsds --example ping
 cargo run -p kaleos-cap-model --example revoke
+cargo run -p kaleos-wcet --example histogram
 ```
 
-Testler ve Kani kanıtları her değişiklikte CI'da çalışır. Ölçümler masaüstüsüz `avionics` derlemesine aittir ve [kanıt özetinde](evidence/SUMMARY.md) anlatılır.
+Testler ve Kani kanıtları her değişiklikte CI'da çalışır. Masaüstüsüz `avionics` profiline ait fiziksel Raspberry Pi 4 (BCM2711) ölçümleri [kanıt özetinde](evidence/SUMMARY.md) yer alır:
+- **3 dk 4-istemcili FlatSat UDP dayanıklılık (soak) testi:** `1,390,837 / 1,390,837` paket OK (`0` kayıp, `7,720.6 pps`), RTT `p50=467 us` / `p99=931 us`, **Boş RAM `6,747,468 KB → 6,747,468 KB` (`0 KB` fark)**, `PANIC=0`.
+- **Yük altında 100k Core 3 IPC WCET:** `7,720.6 pps` yük altında `p50=2,264–2,265 cyc (1,509–1,510 ns)`, `p95=2,394 cyc`, `p99=2,532–2,535 cyc`, `errors=0`.
+- **Otonom hata kurtarma:** `kill 32` → `10 ms` (`PID 33` + `10,000/10,000` HIL + eski UDP `4010` temizliği); opt-in `fault-inject-test` ile gerçek donanımsal EL0 `DataAbort` (`STR XZR, [0x40]`) → `PANIC=0`, `92 ms` otonom kurtarma.
 
 ## Bilinen Sınırlar
 
-- Yalnız Raspberry Pi 4 Model B üzerinde denendi.
-- Çekirdeğin bütünü biçimsel olarak doğrulanmış değildir. Neyin doğrulandığı, neyin doğrulanmadığı [doğrulama sayfasında](VERIFICATION.md) yazar.
-- Bağımsız bir güvenlik denetiminden geçmedi; hiçbir havacılık ya da güvenlik sertifikası yok.
-- Yayımlanan gecikme değerleri ölçümdür, kanıtlanmış üst sınır değildir. Ölçüm sırasında arka plan yükü hafifti.
+- Yalnız tek bir Raspberry Pi 4 Model B (BCM2711) üzerinde denendi.
+- Çekirdeğin bütünü biçimsel olarak doğrulanmış değildir (`Kani` sınırlı model denetimidir; seL4 Isabelle/HOL tam çekirdek ispatına eşdeğer değildir).
+- Bağımsız bir güvenlik denetiminden geçmedi; havacılık veya güvenlik sertifikası yok.
+- `3 dk` soak testi 4 eşzamanlı istek-yanıt UDP istemcisi (`7,720.6 pps`) ile yapıldı; tam `1 Gbps` hat hızı DMA patlama testi ve çok saatlik termal test yapılmadı.
+- Hibrit EL1/EL0 yapısı: temel platform sürücüleri (MMU, GIC, zamanlayıcı, PL011, watchdog, EMMC2/virtio-blk) hâlâ EL1'dedir.
 
 ## Lisans ve Yazar
 

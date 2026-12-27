@@ -10,9 +10,9 @@ Format: single continuous take, no background music, no edits or speed-ups. Reco
 
 ## Shot Sequence (Target ~1:30–2:45)
 
-### Automated Acts 1–5 (`python scripts/run_avionics_demo.py`)
+### Automated Acts 1–5 (`python scripts/run_avionics_demo.py` in kernel workspace)
 
-Run the turnkey runner (`--pause 2.5` by default for clear on-screen reading, or `--no-pause` for ~45 s fast rehearsal):
+Run the turnkey runner (`--pause 2.5` by default for clear on-screen reading, or `--no-pause` for ~45 s fast rehearsal; note `scripts/run_avionics_demo.py` resides in the private kernel workspace alongside the `avionics` build outputs):
 
 - **0:00–0:20 — Act 1: Hardware, Image SHA-256 & TCB Gate**
   - Show the physical RPi4 board (headless UART + Gigabit Ethernet, no HDMI cable).
@@ -38,8 +38,9 @@ Run the turnkey runner (`--pause 2.5` by default for clear on-screen reading, or
   cargo test --workspace
   cargo clippy --workspace --all-targets -- -D warnings
   python scripts/egse_ground_station.py --self-test
+  cargo run -q -p kaleos-wcet --example histogram
   ```
-- Leave `36 passed` + `6 passed` + `55 passed` (`97/97`, 0 warnings) and `[SELF-TEST] PASS` visible for 3 seconds.
+- Leave `61` + `36` + `14` (`111/111`, 0 warnings), the `histogram` output, and `[SELF-TEST] PASS` visible for 3 seconds.
 
 ## Post-Recording Note
 

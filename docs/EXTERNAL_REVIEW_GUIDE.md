@@ -7,8 +7,9 @@ This guide helps independent systems, Rust, and embedded engineers verify what i
 - **Published (`Apache-2.0 OR MIT`):**
   - `crates/kaleos-ccsds` — zero-dependency, `#![no_std]`, `#![forbid(unsafe_code)]` CCSDS 133.0-B-1 / CRC-16-CCITT / ASM `0x1ACFFC1D` / ECSS-E-ST-70-41C PUS-C packet engine (61 tests, 14 Kani harnesses).
   - `crates/kaleos-cap-model` — zero-dependency, `#![no_std]`, `#![forbid(unsafe_code)]` reference model of 64-bit generation-guarded `Handle`, SipHash-2-4 capability tokens with constant-time compare, and iterative fixed-capacity LCRS CDT cascading revocation (36 tests, 6 Kani harnesses).
-  - `evidence/` — raw, unedited Raspberry Pi 4 (BCM2711) UART blackbox capture (`rpi4_bcm2711_avionics_hil.log`) and summary metrics (`SUMMARY.md`).
-- **Kept closed (for now):** The AArch64 EL1 microkernel and EL0 services while the embedded/avionics profile stabilizes. Measured EL1 `avionics` profile footprint: `186` files, `44,616` production LOC, `333` production `unsafe` blocks, `0` `.unwrap()`/`.expect()`/`f32`/`f64`, `0` `xhci`/`vlinux`/`splash`/`framebuffer` ELF symbols.
+  - `crates/kaleos-wcet` — zero-dependency, `#![no_std]`, `#![forbid(unsafe_code)]` fixed-memory 16-bucket WCET histogram, exact top-128 tail tracker, monotonic summary, and integer `cycles_to_ns` (14 tests, 6 Kani harnesses).
+  - `evidence/` — raw, unedited Raspberry Pi 4 (BCM2711) UART and FlatSat UDP captures (`rpi4_bcm2711_avionics_hil.log`, `rpi4_bcm2711_flatsat_udp.log`, `rpi4_bcm2711_loaded_wcet.log`, `rpi4_bcm2711_fault_recovery.log`, `rpi4_bcm2711_el0_data_abort_recovery.log`, `rpi4_bcm2711_soak_3min.log`) and summary metrics (`SUMMARY.md`).
+- **Kept closed (for now):** The AArch64 EL1 microkernel and EL0 services while the embedded/avionics profile stabilizes. Measured EL1 `avionics` profile footprint (Sprint 3–6): `186` files, `44,662` production LOC, `333` production `unsafe` blocks, `0` `.unwrap()`/`.expect()`/`f32`/`f64`, `0` `xhci`/`vlinux`/`splash`/`framebuffer` ELF symbols.
 
 ## 2. 60-Second Local Reproduction
 

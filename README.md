@@ -39,7 +39,7 @@ KaleOS boots directly on the Raspberry Pi 4, with no Linux underneath. The kerne
 
 ## What Is in This Repository
 
-The KaleOS kernel and services are closed source for now. This repository publishes two standalone crates taken from the project, which you can build, test and model-check yourself, together with an unedited UART log from the board.
+The KaleOS kernel and services are closed source for now. This repository publishes three standalone crates taken from the project, which you can build, test and model-check yourself, together with unedited Raspberry Pi 4 UART and FlatSat evidence logs.
 
 The pictures above show the full desktop system. The measurements below come from the `avionics` profile, a reduced build without a display.
 
@@ -51,7 +51,7 @@ The pictures above show the full desktop system. The measurements below come fro
 | [`crates/kaleos-cap-model`](crates/kaleos-cap-model) | Reference model of KaleOS capability tokens (64-bit generation-guarded `Handle`, SipHash-2-4 mixer with constant-time compare, fixed-capacity LCRS CDT cascading revocation) | 0 | 0 (`forbid`) | 36 | 6 |
 | [`crates/kaleos-wcet`](crates/kaleos-wcet) | Zero-alloc WCET 16-bucket histogram, exact top-128 tail tracker, monotonic percentile summary, and integer cycle-to-ns converter | 0 | 0 (`forbid`) | 14 | 6 |
 
-Each crate has its own README and a runnable example: [`ping`](crates/kaleos-ccsds/examples/ping.rs), [`revoke`](crates/kaleos-cap-model/examples/revoke.rs), and [`histogram`](crates/kaleos-wcet/examples/histogram.rs). Both core models and `kaleos-wcet` build with Rust 1.78 or newer.
+Each crate has its own README and a runnable example: [`ping`](crates/kaleos-ccsds/examples/ping.rs), [`revoke`](crates/kaleos-cap-model/examples/revoke.rs), and [`histogram`](crates/kaleos-wcet/examples/histogram.rs). All three crates build with Rust 1.78 or newer.
 
 ## Quick Verification (60 Seconds)
 

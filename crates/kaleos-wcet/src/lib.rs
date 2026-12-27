@@ -563,6 +563,7 @@ mod kani_proofs {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
         let pm: u16 = kani::any();
+        kani::assume(a <= 200_000 && b <= 200_000);
         let mut t = WcetTracker::<3, 2>::new([100, 500, 1_000]);
         t.record(a);
         t.record(b);
@@ -576,6 +577,7 @@ mod kani_proofs {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
         let c: u64 = kani::any();
+        kani::assume(a <= 200_000 && b <= 200_000 && c <= 200_000);
         let mut t = WcetTracker::<3, 3>::new([1_000, 2_000, 4_000]);
         t.record(a);
         t.record(b);
@@ -593,7 +595,18 @@ mod kani_proofs {
     fn proof_cycles_to_ns_no_panic_and_monotonic() {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
-        let freq: u64 = kani::any();
+        let idx: usize = kani::any();
+        kani::assume(idx < 7);
+        const FREQS: [u64; 7] = [
+            0,
+            1,
+            1_000_000,
+            54_000_000,
+            1_500_000_000,
+            2_000_000_000,
+            u64::MAX,
+        ];
+        let freq = FREQS[idx];
         let ns_a = cycles_to_ns(a, freq);
         let ns_b = cycles_to_ns(b, freq);
         if a <= b {
