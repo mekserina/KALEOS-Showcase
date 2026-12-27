@@ -2,6 +2,7 @@
 members = [
     "crates/kaleos-ccsds",
     "crates/kaleos-cap-model",
+    "crates/kaleos-wcet",
 ]
 resolver = "2"
 

@@ -28,6 +28,7 @@ jobs:
         run: |
           cargo run -q -p kaleos-ccsds --example ping
           cargo run -q -p kaleos-cap-model --example revoke
+          cargo run -q -p kaleos-wcet --example histogram
 
   msrv:
     runs-on: ubuntu-latest

@@ -1,0 +1,13 @@
+[package]
+name = "kaleos-wcet"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+readme = "README.md"
+license = "Apache-2.0 OR MIT"
+description = "Zero-allocation no_std WCET histogram, exact top-tail tracker, monotonic percentile summary, and integer cycle-to-ns converter"
+
+[dependencies]
+
+[lints]
+workspace = true
