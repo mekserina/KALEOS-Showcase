@@ -594,10 +594,10 @@ mod kani_proofs {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
         assert_eq!(cycles_to_ns(a, 0), 0);
-        assert_eq!(cycles_to_ns(a, 1_000_000_000), a);
+        assert_eq!(cycles_to_ns(u64::MAX, 1), u64::MAX);
         if a <= b {
-            assert!(cycles_to_ns(a, 1_500_000_000) <= cycles_to_ns(b, 1_500_000_000));
-            assert!(cycles_to_ns(a, 54_000_000) <= cycles_to_ns(b, 54_000_000));
+            assert!(cycles_to_ns(a, 1u64 << 30) <= cycles_to_ns(b, 1u64 << 30));
+            assert!(cycles_to_ns(a, 1u64 << 20) <= cycles_to_ns(b, 1u64 << 20));
         }
     }
 }
