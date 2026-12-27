@@ -24,7 +24,7 @@ This guide provides direct, empirical answers to the most rigorous architectural
 ### Q2: "How does KALEOS prevent system crashes like the July 2024 CrowdStrike disaster?"
 * **Root Cause of the Disaster:** Monolithic kernels (Windows, Linux) execute third-party drivers, endpoint sensors, and security agents inside supervisor mode (Ring 0 / EL1). A single invalid memory dereference crashes the entire OS (*Kernel Panic* / *BSOD*).
 * **The KALEOS Defense:**
-  1. **Strict EL0 Isolation:** All storage drivers (SDHCI, Ext2, FAT32), network stacks (GENET v5, smoltcp), audio controllers (PWM1), and security tools execute exclusively as unprivileged userland processes (EL0).
+  1. **EL0 Isolation:** File systems and the storage service, the Ethernet and Wi-Fi drivers with the network stack, audio, the GPU, the camera and Bluetooth run as unprivileged user-space processes (EL0). USB and the core platform drivers are still in the kernel, so a fault there is not contained this way.
   2. **Micro-Reaper & Quiescence:** If an isolated driver experiences a segmentation fault or divide-by-zero, the ARM64 MMU traps the fault directly to the EL1 microkernel. The kernel revokes the process's tokens, reclaims its page tables, and re-spawns the service in microseconds without stopping the kernel or resetting other cores.
 
 ---
@@ -38,9 +38,9 @@ To prevent buzzword inflation, KALEOS explicitly documents the scope and conscio
 | **Busybox & Coreutils Applets**| **YES** | Executes `ls`, `cat`, `echo`, `cal`, `grep`, `wc`, `uname`. |
 | **Standard Command Pipelines** | **YES** | Supports shell pipe operators (`|`, `&&`, `||`, `;`) via Citadel GUI. |
 | **Anonymous & File `mmap`** | **YES** | Maps virtual memory objects (VMOs) with capability checks. |
-| **Dynamic Linking (`.so`)** | **NO** | Dynamic linker (`ld-linux-aarch64.so.1`) is out of scope for Phase 1. |
-| **`fork()` System Call** | **NO** | Copy-on-Write address space cloning violates KALEOS capability derivation invariants. Process launching uses explicit `exec` semantics. |
-| **Complex Asynchronous Signals**| **NO** | Synchronous faults (SIGSEGV, SIGBUS) terminate cleanly; async `sigaction` queuing is intentionally excluded. |
+| **Dynamic Linking (`.so`)** | **YES** | Programs load through their own dynamic linker, `ld-musl-aarch64.so.1` or `ld-linux-aarch64.so.1`. |
+| **`fork()` System Call** | **YES** | Implemented with copy-on-write pages. |
+| **Signals** | **PARTIAL** | Handlers can be installed with `rt_sigaction` and faults are delivered as signals; full POSIX signal behaviour is not claimed. |
 
 ---
 

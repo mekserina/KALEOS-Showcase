@@ -14,7 +14,7 @@ Modern CubeSat, SmallSat, and defense avionics require deterministic telemetry h
 
 All implementations strictly adhere to:
 * **Zero Dynamic Allocation on Telemetry Hotpaths:** Packet encoding, decoding, and routing operate with zero heap overhead to prevent memory fragmentation.
-* **Bounded Execution Time:** Loop unrolling and static bounds guarantee worst-case execution time (WCET) predictability.
+* **Bounded Execution Time:** Loops have static bounds, which keeps execution time predictable. No formal worst-case execution time analysis has been done.
 * **100% Integer Arithmetic:** Zero floating-point unit (FPU) usage across the entire avionic stack.
 
 ---

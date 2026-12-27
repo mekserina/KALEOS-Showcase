@@ -16,7 +16,7 @@ KaleOS boots directly on the Raspberry Pi 4, with no Linux underneath. The kerne
 
 ## What It Does Today
 
-- **Drivers outside the kernel.** Wi-Fi, Bluetooth, sound, the V3D GPU, the camera and hardware video decoding run in user space (EL0). USB, the SD card controller and the core platform drivers are still in the kernel.
+- **Drivers outside the kernel.** Wi-Fi, Bluetooth, sound, the V3D GPU, the camera, hardware video decoding and the storage service with its SD card driver run in user space (EL0). USB and the core platform drivers are still in the kernel, which also keeps its own copy of the SD card driver.
 - **Memory protection.** Writable pages are never executable, `fork` shares memory copy-on-write, and Linux programs load at randomised addresses.
 - **WebAssembly sandbox.** Modules are validated before they run and can call only what they were granted. An out-of-bounds access stops the module, not the system.
 - **Linux programs.** AArch64 builds of Bash, Python 3 and Node.js run through a compatibility layer, isolated from native processes.

@@ -58,7 +58,7 @@ Standard Unix/POSIX architectures rely on integer file descriptors (`int fd`) an
 |                                                                         |
 |  +--------------------+  +--------------------+  +--------------------+ |
 |  | PID 5: Network     |  | PID 6: GPU Driver  |  | PID 7: Wasm VM     | |
-|  | (smoltcp/DNS/TLS)  |  | (ARGB8888 Framebuf)|  | (Linear Memory MVP)| |
+|  | (TCP-IP/DNS/TLS)  |  | (ARGB8888 Framebuf)|  | (Linear Memory MVP)| |
 |  +--------------------+  +--------------------+  +--------------------+ |
 |                                                                         |
 |  +--------------------+  +--------------------+  +--------------------+ |
