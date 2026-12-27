@@ -5,13 +5,12 @@
 **Measurement Method:** Direct Hardware Performance Monitors (`PMCCNTR_EL0`) & System Monotonic Timer (`CNTVCT_EL0` @ 54.0 MHz)  
 **Operating State:** Bare-Metal Pure Microkernel (`#![no_std]`, EL1 Rust, 100% FPU-Free)  
 **Test Harness:** `kaleos_userspace/apps/ipc_bench` (PID 15 Client <---> PID 14 Echo Server)  
-**Standard Reference Rigor:** Academic seL4 `sel4bench`, Google Zircon IPC Benchmarks, and RTCA DO-178C Determinism Specifications.
 
 ---
 
 ## 1. Executive Benchmark Summary
 
-Across over 30,000 recorded execution cycles on physical Cortex-A72 silicon, KALEOS sets new microkernel performance benchmarks:
+Across over 30,000 recorded execution cycles on physical Cortex-A72 silicon, KALEOS reached the following figures:
 
 1. **Sub-2,000 Cycle Barrier Broken on Bare-Metal Silicon:**
    The synchronous Two-Process RPC round-trip achieved a minimum latency of **1,925 CPU cycles (~1.28 µs)** and a median (p50) latency of **2,056 CPU cycles (~1.37 µs)** across two fully isolated EL0 address spaces.
@@ -181,28 +180,24 @@ When high-throughput telemetry streams (such as raw radar buffers, Ethernet fram
 
 ---
 
-## 8. Comparative Architecture Benchmark Matrix
+## 8. Summary
 
-Comprehensive empirical comparison between KALEOS and major production operating system kernels on ARM64 silicon:
+| Design choice | KALEOS on the BCM2711 |
+| :--- | :--- |
+| **Kernel implementation** | `no_std` Rust, no external crates |
+| **Kernel size** | 44,616 lines in the reduced `avionics` profile, about 69,000 in the full desktop build (code lines, without tests and proofs) |
+| **Synchronous IPC round trip** | Median 2,056 cycles (~1.37 µs), minimum 1,925 cycles (~1.28 µs) |
+| **Floating point in the kernel** | Not used |
+| **Formal verification** | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md)) |
+| **Aerospace protocols** | CCSDS and an ECSS PUS subset, built in |
 
-| Architectural Metric | Monolithic Linux (ARM64) | seL4 Microkernel (AArch64) | QNX Neutrino RTOS | **KALEOS (BCM2711 Live)** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Kernel Implementation** | C (unmanaged) | C99 (formally verified) | C / C++ | **Pure `no_std` Rust** |
-| **Ring 0 / EL1 TCB Size** | ~35,000,000 LoC | ~10,000 LoC | ~150,000 LoC | **< 15,000 LoC** |
-| **Hotpath IPC Round-Trip** | 4.50 – 12.00 µs | 1.40 – 2.20 µs | 2.80 – 5.00 µs | **1.37 µs (2,056 cyc)** |
-| **Minimum IPC Latency** | ~4,200 cyc | ~2,100 cyc | ~3,500 cyc | **1,925 cyc (~1.28 µs)** |
-| **Large Payload Transfer** | Linear $O(N)$ (memcpy) | Capability grant / page map| Shared memory POSIX | **$O(1)$ SPSC (3 cyc / ~2 ns handoff)**|
-| **FPU Policy in Kernel** | Permitted (state saved) | Permitted (optional) | Permitted | **100% Forbidden (FPU-Free)** |
-| **Fault Isolation Model** | None (Driver crash = Panic)| IPC thread restart | Process restart | **Autonomous Micro-Reaper** |
-| **Formal Verification**| None | Isabelle/HOL (Manual) | None | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md))|
-| **Aerospace Protocol Stack** | Third-party userland | Third-party userland | Commercial add-on | **Builtin CCSDS / ECSS PUS** |
-| **Desktop Compositor RAM** | 500+ MB | N/A (Headless) | Commercial Photon | **< 32 MB Total Userland** |
+Earlier versions of this section compared these figures with Linux, seL4 and QNX. Those numbers were neither measured on this board nor taken from a cited source, so they have been removed.
 
 ---
 
 ## 9. How to Re-Run & Verify Benchmarks
 
-The benchmark suite is fully reproducible on any physical Raspberry Pi 4 Model B running KALEOS:
+The benchmark runs on a Raspberry Pi 4 Model B. It needs the kernel sources, which are not public, so these figures cannot yet be reproduced from this repository. With the sources, the steps are:
 
 ```bash
 # 1. Compile KALEOS kernel and userspace benchmark binaries

@@ -19,7 +19,7 @@ Modern computing infrastructure—from critical industrial facilities and autono
 **KALEOS** is a sovereign, clean-room **pure microkernel (saf mikroçekirdek)** ecosystem engineered from scratch in memory-safe Rust to permanently eliminate this architectural attack surface on modern 64-bit ARM architectures (ARMv8-A).
 
 ### Key Architectural Pillars:
-* **The EL1 Holy Kernel (TCB < 15,000 LoC):** Implements strictly the minimal set of privileged primitives: a lockless per-core MLFQ scheduler, an AArch64 MMU page table manager (TTBR0/TTBR1), a zero-copy Single-Producer Single-Consumer (SPSC) fastpath IPC router, and a cryptographic Capability Derivation Tree (`KALEOS-SEC-MIXER`).
+* **The EL1 Kernel:** Implements the privileged primitives: a lockless per-core MLFQ scheduler, an AArch64 MMU page table manager (TTBR0/TTBR1), a zero-copy Single-Producer Single-Consumer (SPSC) fastpath IPC router, and a cryptographic Capability Derivation Tree (`KALEOS-SEC-MIXER`).
 * **Mutlak Sıfır-Panik & FPU-Free Discipline:** The kernel executes with **zero unwrap/expect calls**, zero dynamic allocations on hotpaths, and 100% integer arithmetic (no FPU context switching overhead).
 * **Zero-Ambient-Authority (Sıfır-Ortam Yetkisi):** POSIX-style ambient file descriptors are eliminated. All resource access requires unforgeable, cryptographically derived `CapabilityToken` handles.
 * **Continuous Mathematical User Interface (`FonksiyonelLinear` Engine):** Replaces discrete multi-megabyte framebuffers and static textures with continuous coordinate basis functions ($C^\infty$), computing glassmorphism and drop shadows in **512 bytes** of closed-form Fourier & Lorentzian weights.
@@ -70,7 +70,7 @@ Standard Unix/POSIX architectures rely on integer file descriptors (`int fd`) an
          SVC #0 (Syscall)            | IPC Fastpath Direct Handoff (p50: 2,056 cyc)
                                      v
 +-------------------------------------------------------------------------+
-| EL1 (KALEOS Holy Microkernel - Minimal TCB < 15,000 LoC)                |
+| EL1 (KALEOS microkernel)                                                |
 |                                                                         |
 |  +--------------------+  +--------------------+  +--------------------+ |
 |  | Lockless MLFQ      |  | KALEOS-SEC-MIXER   |  | SPSC Zero-Copy Ring| |
@@ -92,7 +92,7 @@ Microkernels require strict architectural governance. In KALEOS, PIDs are immuta
 * **PID 2 (`watchdog`):** Hardware Sentinel monitoring livelocks and managing process reaping (Core 0).
 * **PID 3 (`audio_service`):** BCM2711 PWM1 Mark-Space 24.0 kHz analog stereo audio engine (Core 1).
 * **PID 4 (`storage_service`):** Sole possessor of raw block storage capability; exposes VFS IPC for CitadelCoW, Ext2, and FAT32 (Core 1).
-* **PID 5 (`network_service`):** Userland network stack (smoltcp, clean-room RFC 1035 DNS, RFC 8446 TLS 1.3, RFB 003.008 VNC) (Core 2).
+* **PID 5 (`network_service`):** Userland network stack written for KALEOS (TCP/IP, RFC 1035 DNS, RFC 8446 TLS 1.3, RFB 003.008 VNC) (Core 2).
 * **PID 6 (`gpu_service`):** VideoCore VI Mailbox `0x00048006` ARGB8888 framebuffer manager (Core 0).
 * **PID 7 (`wasm_executor`):** WebAssembly integer arithmetic MVP sandbox with 64 KiB linear memory bounds (Core 3).
 * **PID 8 (`animus_service`):** Autonomous kernel state graph, telemetry analysis, and predictive prefetching (Core 3).
@@ -253,27 +253,24 @@ Coverage is partial. Many harnesses have no logged result yet, two fail, and man
 
 *All metrics validated via live PL011 UART serial telemetries in [`assets/uart_silicon_boot.log`](assets/uart_silicon_boot.log).*
 
-### 9.3 Cross-Architecture Comparative Matrix
+### 9.3 Summary
 
-| Architectural Metric | Monolithic Linux (arm64) | seL4 Microkernel (AArch64) | QNX Neutrino RTOS | **KALEOS (BCM2711)** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Kernel Implementation** | C (unmanaged) | C99 (formally verified) | C / C++ | **Pure `no_std` Rust** |
-| **Ring 0 / EL1 TCB Size** | ~35,000,000 LoC | ~10,000 LoC | ~150,000 LoC | **< 15,000 LoC** |
-| **Kernel Fault Resilience** | Vulnerable (Panic on driver crash) | High (Thread restart) | High (Process restart) | **Total (Autonomous Micro-Reaper)**|
-| **Hotpath IPC Round-Trip** | 4.50 – 12.00 µs | 1.40 – 2.20 µs | 2.80 – 5.00 µs | **1.37 µs (2,056 cycles)** |
-| **Minimum IPC Latency** | ~4,200 cycles | ~2,100 cycles | ~3,500 cycles | **1,925 cycles (~1.28 µs)** |
-| **Payload Scaling Complexity**| Linear $O(N)$ (memcpy) | Capability grant / page map| Shared memory POSIX | **$O(1)$ SPSC (3 cyc / ~2 ns handoff)**|
-| **Kernel Floating-Point** | Permitted (FPU context saved) | Permitted (optional) | Permitted | **100% Forbidden (FPU-Free)** |
-| **Desktop Compositor Footprint**| 500+ MB (Wayland/Xorg) | N/A (Headless) | Commercial Photon | **< 32 MB Total Userland** |
-| **Texture Representation** | Discrete Bitmap (Megabytes) | Discrete Bitmap | Discrete Bitmap | **512-Byte Harmonic Formula** |
-| **Formal Verification** | None | Isabelle/HOL (Manual) | None | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md)) |
-| **Aerospace Protocol Stack** | Third-party userland | Third-party userland | Commercial add-on | **Builtin CCSDS / ECSS PUS** |
+| Design choice | KALEOS on the BCM2711 |
+| :--- | :--- |
+| **Kernel implementation** | `no_std` Rust, no external crates |
+| **Kernel size** | 44,616 lines in the reduced `avionics` profile, about 69,000 in the full desktop build (code lines, without tests and proofs) |
+| **Synchronous IPC round trip** | Median 2,056 cycles (~1.37 µs), minimum 1,925 cycles (~1.28 µs) |
+| **Floating point in the kernel** | Not used |
+| **Formal verification** | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md)) |
+| **Aerospace protocols** | CCSDS and an ECSS PUS subset, built in |
+
+Earlier versions of this section compared these figures with Linux, seL4 and QNX. Those numbers were neither measured on this board nor taken from a cited source, so they have been removed.
 
 ---
 
 ## 10. Roadmap & Future Strategic Targets
 
-1. **Phase 1 (Completed - TRL 6/7 Verified Silicon):** Raspberry Pi 4 Model B (Broadcom BCM2711) full bringup with Citadel desktop, crash-resilient CitadelCoW VFS, clean-room network stack, 24 kHz PWM1 audio, vLinux Pico Process engine, and 727k RPC/s live SLA.
+1. **Phase 1 (Completed on hardware):** Raspberry Pi 4 Model B (Broadcom BCM2711) full bringup with Citadel desktop, crash-resilient CitadelCoW VFS, clean-room network stack, 24 kHz PWM1 audio, vLinux Pico Process engine, and 727k RPC/s live SLA.
 2. **Phase 2 (Active Staging & Architecture Skeleton):** Qualcomm Snapdragon 8 Gen 3 (SM8650 / Poco F7). Heterogeneous big.LITTLE SMP (Cortex-X4, A720, A520), GICv3 distributed IPI, and SCMI DVFS thermal management.
 3. **Phase 3 (Long-Term Vision):** RISC-V 64-bit sovereign port, DO-178C aerospace safety certification mapping, and on-device INT4 micro-neural inference inside `animus_service`.
 

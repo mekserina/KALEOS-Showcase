@@ -27,7 +27,7 @@ All implementations strictly adhere to:
 | **CCSDS / ECSS** | **CRC-16-CCITT** (Polynomial: `0x1021`) | Frame & Packet Verification (Init: `0xFFFF`, Final: `0x0000`) | **Fully Implemented** |
 | **ESA** | **ECSS-E-ST-70-41C** (Packet Utilization Standard) | PUS-1 (Verification), PUS-3 (Housekeeping), PUS-5 (Events) | **Implemented Subset** |
 | **NASA** | **NASA core Flight System (cFS / cFE)** | Message ID (MID) Mapping, Software Bus Bridge Routing | **Interface Bridge** |
-| **RTCA / EUROCAE**| **DO-178C / ED-12C** (Airborne Software Safety) | Deterministic memory, zero recursion, formal SAT/SMT proofs | **Architecture Aligned** |
+| **RTCA / EUROCAE**| **DO-178C / ED-12C** (Airborne Software Safety) | Design ideas such as bounded memory and partitioning | **Not certified** |
 
 ---
 
@@ -85,10 +85,10 @@ Implemented in `kaleos_userspace/libs/ccsds/src/cfs.rs`:
 
 ## 4. RTCA DO-178C / ED-12C Design Alignment
 
-While formal commercial certification is conducted at the whole-system integrated level, KALEOS is engineered to satisfy the most stringent DO-178C Level A objectives at the microkernel architecture level:
+KALEOS is not certified and has not been assessed against DO-178C. The design borrows these ideas from it:
 
-1. **Deterministic Bounded Execution:** All kernel primitives have finite execution bounds with zero unbounded while loops.
-2. **Zero Dynamic Allocation on Supervisor Hotpaths:** EL1 kernel memory structures are pre-allocated at boot, preventing out-of-memory states during flight operations.
+1. **Deterministic Bounded Execution:** Kernel primitives are written to have finite execution bounds. No worst-case execution time analysis has been done; the published figures are measurements.
+2. **Zero Dynamic Allocation on Supervisor Hotpaths:** The IPC hot path does not allocate memory.
 3. **Model Checking:** Kani harnesses check selected properties such as bounds, alignment and integer overflow. Coverage is partial; see [`VERIFICATION.md`](VERIFICATION.md).
 4. **Hardware Memory Partitioning:** ARMv8-A MMU enforce strict process boundary isolation with $W \oplus X$ (Data Execution Prevention) page permissions.
 
