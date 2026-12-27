@@ -555,10 +555,16 @@ mod proofs {
 
         if initial_ttl <= 1 {
             // İspat: TTL <= 1 ise ASLA iletilmez, daima TtlExpired ile sonlandırılır!
-            kani::assert(res == Err(IslDropReason::TtlExpired), "Must drop on TTL <= 1");
+            kani::assert(
+                res == Err(IslDropReason::TtlExpired),
+                "Must drop on TTL <= 1",
+            );
         } else if let Ok(IslRoutingDecision::Forward { .. }) = res {
             // İspat: İletilen tüm paketlerin TTL değeri kesinlikle 1 azalmıştır!
-            kani::assert(hdr.ttl == initial_ttl - 1, "TTL must strictly decrement by 1");
+            kani::assert(
+                hdr.ttl == initial_ttl - 1,
+                "TTL must strictly decrement by 1",
+            );
         }
     }
 
@@ -570,7 +576,13 @@ mod proofs {
 
         // 20 rastgele ekleme yapılsa dahi buffer asla taşmaz ve panik atmaz
         cache.insert(src, seq);
-        kani::assert(cache.head < DEDUP_CACHE_SIZE, "Head within ring buffer bounds");
-        kani::assert(cache.contains(src, seq), "Inserted packet must be found in dedup cache");
+        kani::assert(
+            cache.head < DEDUP_CACHE_SIZE,
+            "Head within ring buffer bounds",
+        );
+        kani::assert(
+            cache.contains(src, seq),
+            "Inserted packet must be found in dedup cache",
+        );
     }
 }

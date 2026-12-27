@@ -178,13 +178,15 @@ impl<'a> CfsSoftwareBusMessage<'a> {
 
         let data_field = &packet_slice[CCSDS_PRIMARY_HEADER_SIZE..total_size - 2];
 
-        let (cmd_hdr, payload) =
-            if is_cmd && header.has_secondary_header && data_field.len() >= CfsCommandHeader::SIZE {
-                let cmd = CfsCommandHeader::decode(&data_field[..CfsCommandHeader::SIZE])?;
-                (Some(cmd), &data_field[CfsCommandHeader::SIZE..])
-            } else {
-                (None, data_field)
-            };
+        let (cmd_hdr, payload) = if is_cmd
+            && header.has_secondary_header
+            && data_field.len() >= CfsCommandHeader::SIZE
+        {
+            let cmd = CfsCommandHeader::decode(&data_field[..CfsCommandHeader::SIZE])?;
+            (Some(cmd), &data_field[CfsCommandHeader::SIZE..])
+        } else {
+            (None, data_field)
+        };
 
         Ok(Self {
             msg_id,

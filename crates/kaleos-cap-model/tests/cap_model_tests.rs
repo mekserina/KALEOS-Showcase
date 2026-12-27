@@ -2,9 +2,7 @@
 //! Integration and conformance tests for `kaleos-cap-model`.
 
 use kaleos_cap_model::cdt::{next_generation, CapError, CdtTable};
-use kaleos_cap_model::{
-    constant_time_eq, is_subset, rights, siphash_2_4, CapabilityToken, Handle,
-};
+use kaleos_cap_model::{constant_time_eq, is_subset, rights, siphash_2_4, CapabilityToken, Handle};
 
 fn sample_key() -> [u8; 32] {
     let mut key = [0u8; 32];
@@ -273,7 +271,9 @@ fn cdt_is_subset_truth_table() {
 fn cdt_mint_root_never_issues_zero_generation() {
     let mut table: CdtTable<4> = CdtTable::new();
     for _ in 0..8 {
-        let h = table.mint_root(rights::ALL, 1, 1).expect("mint must succeed");
+        let h = table
+            .mint_root(rights::ALL, 1, 1)
+            .expect("mint must succeed");
         assert_ne!(h.generation(), 0);
         assert_eq!(table.revoke(h), Ok(1));
     }
@@ -342,9 +342,7 @@ fn cdt_derive_child_attenuation_and_type_inheritance() {
 fn cdt_derive_child_rejects_every_single_bit_privilege_escalation() {
     let mut table: CdtTable<4> = CdtTable::new();
     let parent_rights: u16 = 0b0010_0101_0001_0010;
-    let parent = table
-        .mint_root(parent_rights, 1, 1)
-        .expect("mint parent");
+    let parent = table.mint_root(parent_rights, 1, 1).expect("mint parent");
 
     for bit in 0..16u16 {
         let mask = 1u16 << bit;
@@ -440,11 +438,15 @@ fn cdt_multi_sibling_fanout_revocation_preserves_siblings() {
 fn cdt_disjoint_subtrees_isolated_on_revoke() {
     let mut table: CdtTable<12> = CdtTable::new();
     let root_a = table.mint_root(rights::ALL, 10, 1).expect("root_a");
-    let a1 = table.derive_child(root_a, rights::READ | rights::WRITE, 2).expect("a1");
+    let a1 = table
+        .derive_child(root_a, rights::READ | rights::WRITE, 2)
+        .expect("a1");
     let a2 = table.derive_child(a1, rights::READ, 3).expect("a2");
 
     let root_b = table.mint_root(rights::ALL, 20, 4).expect("root_b");
-    let b1 = table.derive_child(root_b, rights::EXEC | rights::GRANT, 5).expect("b1");
+    let b1 = table
+        .derive_child(root_b, rights::EXEC | rights::GRANT, 5)
+        .expect("b1");
     let b2 = table.derive_child(b1, rights::EXEC, 6).expect("b2");
 
     let pre_rb = table.get_node(root_b).copied();
@@ -489,8 +491,14 @@ fn cdt_table_full_and_slot_reuse_after_revoke() {
     let h1 = table.mint_root(rights::ALL, 1, 2).expect("h1");
     let h2 = table.mint_root(rights::ALL, 1, 3).expect("h2");
 
-    assert_eq!(table.mint_root(rights::READ, 1, 4), Err(CapError::TableFull));
-    assert_eq!(table.derive_child(h0, rights::READ, 4), Err(CapError::TableFull));
+    assert_eq!(
+        table.mint_root(rights::READ, 1, 4),
+        Err(CapError::TableFull)
+    );
+    assert_eq!(
+        table.derive_child(h0, rights::READ, 4),
+        Err(CapError::TableFull)
+    );
 
     assert_eq!(table.revoke(h1), Ok(1));
     let reused = table.mint_root(rights::WRITE, 2, 5).expect("reused slot");

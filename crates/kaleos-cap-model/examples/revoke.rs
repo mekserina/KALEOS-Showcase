@@ -14,7 +14,9 @@ const UART: u32 = 1;
 fn main() {
     let mut table: CdtTable<8> = CdtTable::new();
 
-    let root = table.mint_root(rights::ALL, UART, KERNEL).expect("table is empty");
+    let root = table
+        .mint_root(rights::ALL, UART, KERNEL)
+        .expect("table is empty");
     let driver = table
         .derive_child(root, rights::READ | rights::WRITE, DRIVER)
         .expect("read and write are part of the root's rights");
@@ -30,15 +32,28 @@ fn main() {
     // A token is bound to one handle and one task.
     let key = [0x42u8; 32];
     let token = CapabilityToken::mint(&key, driver, DRIVER, UART);
-    println!("driver presents its token: {}", token.verify(&key, DRIVER, driver, UART));
-    println!("helper presents the same token: {}", token.verify(&key, HELPER, driver, UART));
+    println!(
+        "driver presents its token: {}",
+        token.verify(&key, DRIVER, driver, UART)
+    );
+    println!(
+        "helper presents the same token: {}",
+        token.verify(&key, HELPER, driver, UART)
+    );
 
     // Revoking the driver also revokes everything derived from it.
-    let revoked = table.revoke(driver).expect("the driver's capability is live");
-    println!("revoked {revoked}, helper still alive: {}", table.is_alive(helper));
+    let revoked = table
+        .revoke(driver)
+        .expect("the driver's capability is live");
+    println!(
+        "revoked {revoked}, helper still alive: {}",
+        table.is_alive(helper)
+    );
 
     // The freed slot is reused, but the old handle does not work on it.
-    let next = table.derive_child(root, rights::READ, DRIVER).expect("slots are free again");
+    let next = table
+        .derive_child(root, rights::READ, DRIVER)
+        .expect("slots are free again");
     println!(
         "slot {} reused: old handle {}, new handle {}",
         next.index(),

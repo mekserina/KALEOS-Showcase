@@ -431,7 +431,9 @@ fn test_framing_partial_asm_prefix_before_real_frame() {
 
 #[test]
 fn test_framing_partial_asm_only_returns_missing_or_short() {
-    let stream = [0x1A, 0xCF, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
+    let stream = [
+        0x1A, 0xCF, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    ];
     assert_eq!(
         FrameDecoder::decode_frame(&stream),
         Err(FramingError::SyncMarkerMissing)
@@ -478,7 +480,8 @@ fn test_framing_back_to_back_multi_frame_streaming_decode() {
     let mut write_off = 0;
 
     for (idx, payload) in payloads.iter().enumerate() {
-        let pkt = SpacePacket::new_telemetry(apid::OBC_HEALTH_TM, idx as u16, None, payload).unwrap();
+        let pkt =
+            SpacePacket::new_telemetry(apid::OBC_HEALTH_TM, idx as u16, None, payload).unwrap();
         let n = FrameDecoder::encode_frame(&pkt, &mut stream[write_off..]).unwrap();
         write_off += n;
         if idx == 0 {
@@ -591,7 +594,9 @@ fn test_pus_router_tc_17_1_ping_to_tm_17_2_pong() {
     );
 
     let mut tm_buf = [0u8; 64];
-    let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+    let tm_len = router
+        .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+        .unwrap();
     let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
     assert_eq!(resp.header.packet_type, PacketType::Telemetry);
     assert_eq!(resp.header.apid, apid::OBC_HEALTH_TM);
@@ -635,7 +640,9 @@ fn test_pus_router_tc_3_25_housekeeping_negative_temps_and_max_counters() {
             &mut tc_buf,
         );
         let mut tm_buf = [0u8; 128];
-        let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+        let tm_len = router
+            .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+            .unwrap();
         let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
         let pus = resp.pus_header.unwrap();
         assert_eq!(pus.service_type, 3);
@@ -680,7 +687,9 @@ fn test_pus_router_tc_8_1_all_valid_function_ids() {
             &mut tc_buf,
         );
         let mut tm_buf = [0u8; 64];
-        let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+        let tm_len = router
+            .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+            .unwrap();
         assert_eq!(hook.last_func, Some(expected));
 
         let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
@@ -710,7 +719,9 @@ fn test_pus_router_tc_8_1_invalid_function_ids_return_tm_1_8() {
             &mut tc_buf,
         );
         let mut tm_buf = [0u8; 64];
-        let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+        let tm_len = router
+            .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+            .unwrap();
         let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
         let pus = resp.pus_header.unwrap();
         assert_eq!(pus.service_type, services::TC_VERIFICATION);
@@ -741,7 +752,9 @@ fn test_pus_router_tc_8_1_short_payload_returns_invalid_param_length() {
             &mut tc_buf,
         );
         let mut tm_buf = [0u8; 64];
-        let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+        let tm_len = router
+            .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+            .unwrap();
         let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
         let pus = resp.pus_header.unwrap();
         assert_eq!(pus.service_type, services::TC_VERIFICATION);
@@ -770,7 +783,9 @@ fn test_pus_router_tc_8_1_hook_failure_returns_tm_1_8() {
         &mut tc_buf,
     );
     let mut tm_buf = [0u8; 64];
-    let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+    let tm_len = router
+        .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+        .unwrap();
     let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
     let pus = resp.pus_header.unwrap();
     assert_eq!(pus.service_type, 1);
@@ -789,7 +804,9 @@ fn test_pus_router_unsupported_service_255_returns_tm_1_2() {
     let tc_len = build_tc(apid::OBC_HEALTH_TM, 21, 255, 1, 1, &[], &mut tc_buf);
 
     let mut tm_buf = [0u8; 64];
-    let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+    let tm_len = router
+        .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+        .unwrap();
     let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
     let pus = resp.pus_header.unwrap();
     assert_eq!(pus.service_type, services::TC_VERIFICATION);
@@ -814,7 +831,9 @@ fn test_pus_router_unsupported_subtype_returns_tm_1_2() {
         let mut tc_buf = [0u8; 64];
         let tc_len = build_tc(apid::OBC_HEALTH_TM, 3, svc, sub, 1, &[], &mut tc_buf);
         let mut tm_buf = [0u8; 64];
-        let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+        let tm_len = router
+            .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+            .unwrap();
         let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
         let pus = resp.pus_header.unwrap();
         assert_eq!(pus.service_type, 1);
@@ -835,7 +854,9 @@ fn test_pus_router_missing_secondary_header_returns_tm_1_2() {
     let tc_len = tc.serialize(&mut tc_buf).unwrap();
 
     let mut tm_buf = [0u8; 64];
-    let tm_len = router.dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf).unwrap();
+    let tm_len = router
+        .dispatch(&tc_buf[..tc_len], &mut hook, &mut tm_buf)
+        .unwrap();
     let resp = SpacePacket::decode(&tm_buf[..tm_len]).unwrap();
     let pus = resp.pus_header.unwrap();
     assert_eq!(pus.service_type, 1);
@@ -909,7 +930,10 @@ fn test_pus1_verification_report_all_variants_and_errors() {
         failure_code: PusFailureCode::IllegalApid,
     };
     assert_eq!(acc_fail.encode(&mut buf), Ok(6));
-    assert_eq!(&buf[4..6], &(PusFailureCode::IllegalApid as u16).to_be_bytes());
+    assert_eq!(
+        &buf[4..6],
+        &(PusFailureCode::IllegalApid as u16).to_be_bytes()
+    );
     assert_eq!(
         acc_fail.encode(&mut buf[..5]),
         Err(ServiceCodecError::BufferTooSmall)
@@ -927,7 +951,10 @@ fn test_pus1_verification_report_all_variants_and_errors() {
         failure_code: PusFailureCode::InvalidCrc,
     };
     assert_eq!(exec_fail.encode(&mut buf), Ok(6));
-    assert_eq!(&buf[4..6], &(PusFailureCode::InvalidCrc as u16).to_be_bytes());
+    assert_eq!(
+        &buf[4..6],
+        &(PusFailureCode::InvalidCrc as u16).to_be_bytes()
+    );
 }
 
 #[test]
@@ -1107,7 +1134,10 @@ fn test_cfs_telemetry_roundtrip_and_crc_failure() {
     let mut buf = [0u8; 64];
     let n = msg.encode_to_space_packet(&mut buf).unwrap();
     let dec = CfsSoftwareBusMessage::decode_from_space_packet(&buf[..n]).unwrap();
-    assert_eq!(dec.msg_id, CfsSoftwareBusMessage::build_msg_id(0, false, false));
+    assert_eq!(
+        dec.msg_id,
+        CfsSoftwareBusMessage::build_msg_id(0, false, false)
+    );
     assert_eq!(dec.sequence_count, 100);
     assert!(dec.cmd_header.is_none());
     assert_eq!(dec.payload, b"CFE_HK");

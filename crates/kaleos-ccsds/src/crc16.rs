@@ -86,7 +86,10 @@ mod tests {
         // Standard ITU-T / CCSDS test vector: ASCII "123456789"
         let test_data = b"123456789";
         let crc = crc16_ccsd(test_data);
-        assert_eq!(crc, 0x29B1, "CRC-16-CCITT standard test vector must yield 0x29B1");
+        assert_eq!(
+            crc, 0x29B1,
+            "CRC-16-CCITT standard test vector must yield 0x29B1"
+        );
     }
 
     #[test]
@@ -106,6 +109,9 @@ mod tests {
         corrupted[..full_frame.len()].copy_from_slice(full_frame);
         corrupted[5] ^= 0x01; // flip single bit
 
-        assert!(!verify_crc(&corrupted[..full_frame.len()]), "Corrupted frame must be rejected");
+        assert!(
+            !verify_crc(&corrupted[..full_frame.len()]),
+            "Corrupted frame must be rejected"
+        );
     }
 }

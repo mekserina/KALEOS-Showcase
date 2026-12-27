@@ -111,21 +111,27 @@ fn verify_complete_cascade_revocation_zero_zombies() {
     let probe: usize = kani::any();
     kani::assume(probe < 5);
     let was_in_subtree = probe == r_idx || table.is_descendant(probe, r_idx);
-    let probe_handle = Handle::new(
-        probe as u32,
-        table.current_generation(probe).unwrap_or(1),
-    );
+    let probe_handle = Handle::new(probe as u32, table.current_generation(probe).unwrap_or(1));
 
     let revoked = table.revoke(root);
     kani::assert(revoked.is_ok(), "revoke on live root must succeed");
 
     kani::assert(!table.is_alive(root), "root must be dead after revoke");
-    kani::assert(!table.is_alive(c1), "depth-1 child must be dead after revoke");
+    kani::assert(
+        !table.is_alive(c1),
+        "depth-1 child must be dead after revoke",
+    );
     if let Some(c2) = c2_opt {
-        kani::assert(!table.is_alive(c2), "depth-2 child must be dead after revoke");
+        kani::assert(
+            !table.is_alive(c2),
+            "depth-2 child must be dead after revoke",
+        );
     }
     if let Some(c3) = c3_opt {
-        kani::assert(!table.is_alive(c3), "depth-3 child must be dead after revoke");
+        kani::assert(
+            !table.is_alive(c3),
+            "depth-3 child must be dead after revoke",
+        );
     }
     if was_in_subtree {
         kani::assert(
@@ -178,7 +184,10 @@ fn verify_disjoint_subtree_non_interference() {
     let pre_cb_gen = table.current_generation(cb_idx);
 
     let revoked = table.revoke(root_a);
-    kani::assert(revoked == Ok(2), "revoking root_a must revoke exactly 2 slots");
+    kani::assert(
+        revoked == Ok(2),
+        "revoking root_a must revoke exactly 2 slots",
+    );
 
     kani::assert(!table.is_alive(root_a), "root_a must be dead");
     kani::assert(!table.is_alive(child_a), "child_a must be dead");

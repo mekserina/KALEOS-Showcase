@@ -75,13 +75,22 @@ mod proofs {
 
         let decoded = PrimaryHeader::decode(&buf).unwrap();
         kani::assert(decoded.version == 0, "Version must be 0");
-        kani::assert(decoded.packet_type == PacketType::Telemetry, "Packet type must match");
-        kani::assert(decoded.apid == (apid & primary_header::MAX_APID), "APID must match masked");
+        kani::assert(
+            decoded.packet_type == PacketType::Telemetry,
+            "Packet type must match",
+        );
+        kani::assert(
+            decoded.apid == (apid & primary_header::MAX_APID),
+            "APID must match masked",
+        );
         kani::assert(
             decoded.seq_count == (seq & primary_header::MAX_SEQUENCE_COUNT),
             "Seq count must match",
         );
-        kani::assert(decoded.has_secondary_header == has_sec, "Secondary header flag must match");
+        kani::assert(
+            decoded.has_secondary_header == has_sec,
+            "Secondary header flag must match",
+        );
     }
 
     #[kani::proof]
@@ -98,7 +107,10 @@ mod proofs {
         let decoded = PusHeader::decode(&buf).unwrap();
         kani::assert(decoded.version == 2, "Version must be 2");
         kani::assert(decoded.service_type == service, "Service type must match");
-        kani::assert(decoded.service_subtype == subtype, "Service subtype must match");
+        kani::assert(
+            decoded.service_subtype == subtype,
+            "Service subtype must match",
+        );
         kani::assert(decoded.app_id == app_id, "App ID must match");
         kani::assert(decoded.timestamp_us == time, "Timestamp must match");
     }
@@ -131,14 +143,20 @@ mod proofs {
 
         let mut buf = [0u8; HousekeepingReport::PAYLOAD_SIZE];
         let written = hk.encode(&mut buf).unwrap();
-        kani::assert(written == HousekeepingReport::PAYLOAD_SIZE, "Size must match constant");
+        kani::assert(
+            written == HousekeepingReport::PAYLOAD_SIZE,
+            "Size must match constant",
+        );
 
         let decoded = HousekeepingReport::decode(&buf).unwrap();
         kani::assert(decoded.uptime_seconds == uptime, "Uptime matches");
         kani::assert(decoded.hw_ticks == ticks, "HW ticks match");
         kani::assert(decoded.free_ram_pages == free_pages, "Free RAM matches");
         kani::assert(decoded.active_tasks == tasks, "Active tasks match");
-        kani::assert(decoded.temperature_celsius_x10 == temp, "Temperature matches");
+        kani::assert(
+            decoded.temperature_celsius_x10 == temp,
+            "Temperature matches",
+        );
         kani::assert(decoded.accel_x_mg == ax, "Accel X matches");
     }
 
@@ -152,7 +170,10 @@ mod proofs {
         let extracted_apid = CfsSoftwareBusMessage::extract_apid(mid);
         let extracted_cmd = CfsSoftwareBusMessage::is_command(mid);
 
-        kani::assert(extracted_apid == (apid & 0x07FF), "APID extracted accurately");
+        kani::assert(
+            extracted_apid == (apid & 0x07FF),
+            "APID extracted accurately",
+        );
         kani::assert(extracted_cmd == is_cmd, "Command flag extracted accurately");
     }
 
@@ -170,7 +191,10 @@ mod proofs {
 
         let mut data_with_crc = [b0, b1, b2, b3, 0u8, 0u8];
         data_with_crc[4..6].copy_from_slice(&crc1.to_be_bytes());
-        kani::assert(verify_crc(&data_with_crc), "Appending calculated CRC must pass verify_crc");
+        kani::assert(
+            verify_crc(&data_with_crc),
+            "Appending calculated CRC must pass verify_crc",
+        );
     }
 
     #[kani::proof]
@@ -183,9 +207,15 @@ mod proofs {
         frame_header[0..4].copy_from_slice(&CCSDS_ASM);
         frame_header[4..6].copy_from_slice(&raw_len.to_be_bytes());
 
-        kani::assert(frame_header[0..4] == CCSDS_ASM, "ASM sync marker invariant must hold");
+        kani::assert(
+            frame_header[0..4] == CCSDS_ASM,
+            "ASM sync marker invariant must hold",
+        );
         let decoded_len = u16::from_be_bytes([frame_header[4], frame_header[5]]);
-        kani::assert(decoded_len == raw_len, "Frame length must decode bijectively");
+        kani::assert(
+            decoded_len == raw_len,
+            "Frame length must decode bijectively",
+        );
     }
 
     #[kani::proof]
@@ -220,7 +250,10 @@ mod proofs {
 
         let mut buf = [0u8; CfsCommandHeader::SIZE];
         let written = hdr.encode(&mut buf).unwrap();
-        kani::assert(written == CfsCommandHeader::SIZE, "Command header size invariant");
+        kani::assert(
+            written == CfsCommandHeader::SIZE,
+            "Command header size invariant",
+        );
 
         let dec = CfsCommandHeader::decode(&buf).unwrap();
         kani::assert(dec.command_code == code, "Command code roundtrip match");
@@ -236,12 +269,30 @@ mod proofs {
             1 => kani::assert(func == Some(FunctionId::SystemReboot), "1 is Reboot"),
             2 => kani::assert(func == Some(FunctionId::KickWatchdog), "2 is KickWatchdog"),
             3 => kani::assert(func == Some(FunctionId::SampleImu), "3 is SampleImu"),
-            4 => kani::assert(func == Some(FunctionId::SampleTemperature), "4 is SampleTemperature"),
-            5 => kani::assert(func == Some(FunctionId::ResetErrorCounters), "5 is ResetErrorCounters"),
-            6 => kani::assert(func == Some(FunctionId::DeploySolarPanels), "6 is DeploySolarPanels"),
-            7 => kani::assert(func == Some(FunctionId::ForceSafeMode), "7 is ForceSafeMode"),
-            8 => kani::assert(func == Some(FunctionId::ResumeNominal), "8 is ResumeNominal"),
-            9 => kani::assert(func == Some(FunctionId::StartSciencePayload), "9 is StartSciencePayload"),
+            4 => kani::assert(
+                func == Some(FunctionId::SampleTemperature),
+                "4 is SampleTemperature",
+            ),
+            5 => kani::assert(
+                func == Some(FunctionId::ResetErrorCounters),
+                "5 is ResetErrorCounters",
+            ),
+            6 => kani::assert(
+                func == Some(FunctionId::DeploySolarPanels),
+                "6 is DeploySolarPanels",
+            ),
+            7 => kani::assert(
+                func == Some(FunctionId::ForceSafeMode),
+                "7 is ForceSafeMode",
+            ),
+            8 => kani::assert(
+                func == Some(FunctionId::ResumeNominal),
+                "8 is ResumeNominal",
+            ),
+            9 => kani::assert(
+                func == Some(FunctionId::StartSciencePayload),
+                "9 is StartSciencePayload",
+            ),
             _ => kani::assert(func.is_none(), "Unmapped function IDs strictly rejected"),
         }
     }
@@ -264,7 +315,10 @@ mod proofs {
         };
         let mut buf = [0u8; EventReport::PAYLOAD_SIZE];
         let written = report.encode(&mut buf).unwrap();
-        kani::assert(written == EventReport::PAYLOAD_SIZE, "Event report size invariant");
+        kani::assert(
+            written == EventReport::PAYLOAD_SIZE,
+            "Event report size invariant",
+        );
 
         let dec = EventReport::decode(&buf).unwrap();
         kani::assert(dec.event_id == event_id, "Event ID roundtrip");
