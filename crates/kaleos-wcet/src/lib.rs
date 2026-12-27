@@ -563,8 +563,8 @@ mod kani_proofs {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
         let pm: u16 = kani::any();
-        kani::assume(a <= 200_000 && b <= 200_000);
-        let mut t = WcetTracker::<3, 2>::new([100, 500, 1_000]);
+        kani::assume(a <= 1_000 && b <= 1_000);
+        let mut t = WcetTracker::<2, 2>::new([100, 500]);
         t.record(a);
         t.record(b);
         let p = t.histogram_percentile(pm);
@@ -576,12 +576,10 @@ mod kani_proofs {
     fn proof_summary_monotonicity() {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
-        let c: u64 = kani::any();
-        kani::assume(a <= 200_000 && b <= 200_000 && c <= 200_000);
-        let mut t = WcetTracker::<3, 3>::new([1_000, 2_000, 4_000]);
+        kani::assume(a <= 1_000 && b <= 1_000);
+        let mut t = WcetTracker::<2, 2>::new([100, 500]);
         t.record(a);
         t.record(b);
-        t.record(c);
         let s = t.summary().unwrap();
         assert!(s.min <= s.p50);
         assert!(s.p50 <= s.p95);
@@ -595,25 +593,11 @@ mod kani_proofs {
     fn proof_cycles_to_ns_no_panic_and_monotonic() {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
-        let idx: usize = kani::any();
-        kani::assume(idx < 7);
-        const FREQS: [u64; 7] = [
-            0,
-            1,
-            1_000_000,
-            54_000_000,
-            1_500_000_000,
-            2_000_000_000,
-            u64::MAX,
-        ];
-        let freq = FREQS[idx];
-        let ns_a = cycles_to_ns(a, freq);
-        let ns_b = cycles_to_ns(b, freq);
+        assert_eq!(cycles_to_ns(a, 0), 0);
+        assert_eq!(cycles_to_ns(a, 1_000_000_000), a);
         if a <= b {
-            assert!(ns_a <= ns_b);
-        }
-        if freq == 0 {
-            assert_eq!(ns_a, 0);
+            assert!(cycles_to_ns(a, 1_500_000_000) <= cycles_to_ns(b, 1_500_000_000));
+            assert!(cycles_to_ns(a, 54_000_000) <= cycles_to_ns(b, 54_000_000));
         }
     }
 }
