@@ -135,6 +135,23 @@ Raw evidence: [`rpi4_bcm2711_fault_recovery.log`](rpi4_bcm2711_fault_recovery.lo
 7. Post-recovery FlatSat UDP verification: **`PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5`** (`lost=0`, RTT `min=396 us`, `p50=493 us`, `p95=694 us`, `p99=947 us`, `max=947 us`, SoC temp `64.2 C`).
 8. Kernel isolation: `PANIC=0`, `DataAbort=0`, `InstructionAbort=0`, `TOMBSTONE=0`, `[EXC] SYNC=0`; Core 2 OOB Rescue remained responsive throughout.
 
+## Sprint 5: Real Hardware EL0 `DataAbort` Isolation & Autonomous Recovery
+
+Raw unedited UART capture + post-recovery FlatSat UDP output: [`rpi4_bcm2711_el0_data_abort_recovery.log`](rpi4_bcm2711_el0_data_abort_recovery.log).
+
+An opt-in test build (`egse-service --features fault-inject-test`, **disabled by default** in production images) executed an intentional unmapped page-0 write (`STR XZR, [0x40]`) inside EL0 `egse_service` (PID 32, Core 1) upon receiving a valid CRC-16-CCITT CCSDS `TC(8,1)` frame (`magic=0xDEADFA17`) over Gigabit Ethernet UDP `4010`:
+
+| Field | Measured Value |
+|---|---|
+| Test image (`fault-inject-test`) | `kernel8_avionics.img` (`5,767,168` bytes, SHA-256 `ADB1D1297CEAEC271E9F16E3E415E10BFC6D51D52CD3FAD45DF326E1FCFE549E`) |
+| EL1 TCB gate | `PASS` (`186` files, `44,662` LOC, `333/335` `unsafe`, `0` `.unwrap()`/`.expect()`/`f32`/`f64`, `0` forbidden symbols) |
+| Hardware fault captured | EL0 `DataAbort` at `VA = 0x0000000000000040` (`[Sentinel] SECURITY BREACH: PID 0x0000000000000020 Violation at VA 0x0000000000000040`, `Agent Isolated.`) |
+| EL1 kernel survival | **`PANIC=0`** (Core 2 OOB Rescue remained responsive; no reboot) |
+| Autonomous recovery | `13:39:40.866` fault trigger -> `PID 33` respawned -> `EGSE-HIL PASS 10,000/10,000` (`avg=3,615 ns`) -> stale UDP `4010` reclaimed -> `UDP 4010 ONLINE` at `13:39:40.958` (**`92 ms`** UART elapsed) |
+| Memory reclamation | `13:39:41.258` `[REAPER] PID 32 bellegi geri verildi, bos: 6747388 KB` |
+| Post-recovery FlatSat UDP | **`PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5`** (`lost=0`, RTT `min=363 us`, `p50=495 us`, `p95=606 us`, `p99=665 us`, `max=665 us`) |
+| UART note | Raw lines `13:39:40.866–.872` show Core 1 exception text interleaved with concurrent Core 2 `network_service` PL011 output (lock-free raw UART print in the fault path). |
+
 ## Known Limitations
 
 - SD card was not initialized (`SDHCI Command Flag Error`); `storage_service` ran on RamFS `/` + CitadelCoW `/data`.

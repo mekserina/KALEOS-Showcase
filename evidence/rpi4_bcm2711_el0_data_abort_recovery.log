@@ -1,0 +1,41 @@
+[EL0-ABORT-META] pid_before=32 pid_after=33 fault_logged=True reclaimed=True online=True reaped=True recovery_uart_ms=92 panic_hits=0 post_udp_rc=0
+--- INJECT CMD ---
+[FLATSAT-FAULT-INJECT] Sent TC(8,1) magic=0xDEADFA17 to 192.168.137.100:4010
+--- UART SLICE (RAW) ---
+[2026-12-27 13:39:40.866] [EgseService][FAULT-INJECT] Triggering itoragionrv cL] CRtaTbore (eTR: 'R,a[0l4g/).a.h
+[2026-12-27 13:39:40.867] jsXC]
+[2026-12-27 13:39:40.867] [SC rag0S0r0ice000RR00r2p y d=ox: 000010 2p00039 EcR-1xto00l000
+[2026-12-27 13:39:40.868] 0[MuFt0 oAk=t][S000 #0]0>>0 40IS BtaLAToLt  cRes=GeneTE TcpC=0or0=02002 -00092.)6S.S370100080000AC=00325 ATB70:0C004, 000t=1/1)0<<<E[Te epetdy atFE]  (Pa kx00 k0y0i0'/4aF/0og cxas0.0s0nF9d0s1asn[EXuh rLR di.l
+[2026-12-27 13:39:40.868] [PuE:i0o00e000Slot 4E] Ge
+[2026-12-27 13:39:40.869] [WicKT P0ElxS0k0smas00000A0! B0g0an0i00u0ul4u00
+[2026-12-27 13:39:40.869]  L1[0x0000000000000000]=0x000000000B242003 L2[0x0000000000000001]=0x000000000B241003 L3[Mxl0i0o0k0t][S0o12#0]x00k000ka0a24lFi3((Vplam)
+[2026-12-27 13:39:40.870] [nXn: 1T  bayt PA pEk1t .FFT00em00ry]EU8L NK_ L>=0B0S00ILIFFFapo980unuc0ya 000ti0d0: 2a9iMail-MF <<and[M_meiSoy_ft]lS: F #=]x>0> 0K0000ASL040LDS =Ro0=0e00ric2c0, 4o t0=0000 00 190.008.56 .1:0x80,0M0C=B002005A:X01=CxA0,0Ho00='/0)00<<P=Mul000ockFtFFSFo8  0L G0n000c0T0P0E2 SFk0masintAMAl! BaClRnTi kuEAlHu ULL Pointer Dereference by EL0
+[2026-12-27 13:39:40.870] [[TltBSTcNet[[ARotKU0]  otetok pokil A lioKaam a iIan3  2' gay_,er iaee))Ne
+[2026-12-27 13:39:40.871] eT:lDaearb]rtPLISR= >>>000SAR009: 0a04r SAn=cu0a00let000i: 000sh {Lp=0:0300 id0:00,2tiFe0 aPp0u0x 5507F496F}E<<8 Gen=1]
+[2026-12-27 13:39:40.871] [Sentinel] SECURITY BREACH: PID 0x0000000000000020 Violation at VA 0x0000000000000040
+[2026-12-27 13:39:40.871] [Sentinel] Agent Isolated.
+[2026-12-27 13:39:40.872] [SupISTRs]on] A32 soncondri 1 sIrv32 kaygi dusuvildu
+[2026-12-27 13:39:40.872] [tier=1]...
+[2026-12-27 13:39:40.873] [Supervision] Terminating old task PID 32...
+[2026-12-27 13:39:40.873] [Supervision] Reloading binary for PID 32 (Zero locks held)...
+[2026-12-27 13:39:40.873] [REGISTRY] kaleos.egse -> PID 33 (nesil 12)
+[2026-12-27 13:39:40.874] [System] Pure EL0 EGSE Flight Telemetry Service loaded (PID 33, Core 1).
+[2026-12-27 13:39:40.874] [
+[2026-12-27 13:39:40.875] uEgreServnce]: vALE SIA 33ssacc ssatlay /eEiSe Fl
+[2026-12-27 13:39:40.875] ght Telemetry Stack ONLINE (PID 33)...
+[2026-12-27 13:39:40.876] [EgseService]: Standards: CCSDS 133.0-B-1, ECSS-E-ST-70-41C, ASM 0x1ACFFC1D.
+[2026-12-27 13:39:40.954] [EGSE-HIL] PASS valid=10000/10000 fault_rejected=1000/1000 (err=750 tm12_nack=250) wdog=3000/3000
+[2026-12-27 13:39:40.956] [EGSE-HIL-CSV] valid_ok=10000,valid_total=10000,fault_rejected=1000,fault_err=750,fault_tm12_nack=250,fault_total=1000,wdog_feeds=3000,min_ns=3055,avg_ns=3615,max_ns=5500
+[2026-12-27 13:39:40.957] [NetService][UDP] Reclaimed 1 stale socket(s) on port 4010 (dead owner) for PID 33.
+[2026-12-27 13:39:40.958] [EgseService]: FlatSat UDP Telemetry/Telecommand Link ONLINE on UDP port 4010.
+[2026-12-27 13:39:41.258] [REAPER] PID 32 bellegi geri verildi, bos: 6747388 KB
+--- POST-RECOVERY FLATSAT UDP ---
+[FLATSAT-GS] Target=192.168.137.100:4010 timeout=1.00s
+[FLATSAT-GS] Link confirmed on attempt 1 (warmup RTT=934 us)
+[FLATSAT-HK0] uptime=33s temp=65.2C wdog=0 err_cnt=0
+[FLATSAT-PING] ok=100/100 lost=0 rtt_us(min=363,p50=495,p95=606,p99=665,max=665)
+[FLATSAT-HK] ok=10/10 uptime=33s temp=65.2C wdog=0 err_cnt=0
+[FLATSAT-WDOG] ok=10/10 wdog_delta=10 (expected 10)
+[FLATSAT-FAULT] silent_dropped=15/15 unexpected_reply=0 err_delta=15 (expected 15) tm12_nack=5/5
+[FLATSAT-UDP] PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5
+[FLATSAT-UDP-CSV] host=192.168.137.100,port=4010,ping_ok=100,ping_lost=0,rtt_min_us=363,rtt_p50_us=495,rtt_p95_us=606,rtt_p99_us=665,rtt_max_us=665,hk_ok=10,wdog_ok=10,wdog_delta=10,fault_drop=15,err_delta=15,tm12_nack=5,soc_temp_c=64.7,uptime_s=35
