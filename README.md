@@ -69,6 +69,12 @@ cargo kani --workspace   # requires Kani installed; enforced in CI (continue-on-
   - Boot faults: `PANIC=0`, `DataAbort=0`, `TOMBSTONE=0`, `[EXC] SYNC=0`
   - EGSE CCSDS/ECSS PUS-C HIL (EL0, zero-alloc): `PASS valid=10000/10000 fault_rejected=1000/1000 (err=750 tm12_nack=250) wdog=3000/3000`, `min=2,944 ns`, `avg=3,506 ns`, `max=6,648 ns`
   - 100,000-sample synchronous EL0 IPC WCET (`errors=0`): `min=1,930 cyc` (`1,286 ns`), `p50=2,105 cyc` (`1,403 ns`), `avg=2,138 cyc`, `p95=2,199 cyc`, `p99=2,324 cyc` (`1,549 ns`), `p99.9=2,324 cyc`, `p99.99=3,325 cyc`, `max=7,732 cyc` (`5,154 ns`)
+- Live FlatSat Ethernet UDP loop (`evidence/rpi4_bcm2711_flatsat_udp.log`, [`scripts/egse_ground_station.py`](scripts/egse_ground_station.py)):
+  - Host PC ↔ Gigabit Ethernet UDP:4010 ↔ EL0 `network_service` (Core 2, `--no-default-features --features avionics`, VNC/Audio stripped, TCP `5900` closed, OOB Rescue TCP `2323` open) ↔ capability-gated IPC (`0xA8..=0xAC`) ↔ EL0 `egse_service` (Core 1)
+  - Image: `5,763,072` bytes (`5.50 MiB`, SHA-256 `683601ADF4BE20F7AA737E9858CFF9E7838F9AB74A7A7C0C60E5D17A8BBBBDB0`), `TFTP 2.48 s`, `PANIC=0`, `DataAbort=0`, `Denied legacy SendIpc=0`
+  - Result: `PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5` (`lost=0`, live BCM2711 SoC temp `62.7 C -> 63.2 C`)
+  - End-to-end RTT (`us`): `min=1,037`, `p50=1,448`, `p95=1,996`, `p99=2,463`, `max=2,463` (down from `p50=15,889 us`, `max=31,941 us` before removing Core 2 idle 8 ms sleep quantization)
+  - Ground-station self-test (no hardware required): `python scripts/egse_ground_station.py --self-test`
 - [`docs/EXTERNAL_REVIEW_GUIDE.md`](docs/EXTERNAL_REVIEW_GUIDE.md) — reproduction steps, raw-log grep commands, and 5 critical review questions.
 - [`docs/DEMO_RECORDING_CHECKLIST.md`](docs/DEMO_RECORDING_CHECKLIST.md) — 3-minute unedited single-take hardware demo checklist.
 

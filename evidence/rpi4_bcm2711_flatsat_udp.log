@@ -1,0 +1,9 @@
+[FLATSAT-GS] Target=192.168.137.100:4010 timeout=1.00s
+[FLATSAT-GS] Link confirmed on attempt 1 (warmup RTT=1986 us)
+[FLATSAT-HK0] uptime=38s temp=62.7C wdog=0 err_cnt=0
+[FLATSAT-PING] ok=100/100 lost=0 rtt_us(min=1037,p50=1448,p95=1996,p99=2463,max=2463)
+[FLATSAT-HK] ok=10/10 uptime=38s temp=62.7C wdog=0 err_cnt=0
+[FLATSAT-WDOG] ok=10/10 wdog_delta=10 (expected 10)
+[FLATSAT-FAULT] silent_dropped=15/15 unexpected_reply=0 err_delta=15 (expected 15) tm12_nack=5/5
+[FLATSAT-UDP] PASS ping=100/100 hk=10/10 wdog=10/10(delta=10) fault_drop=15/15(err_delta=15) tm12_nack=5/5
+[FLATSAT-UDP-CSV] host=192.168.137.100,port=4010,ping_ok=100,ping_lost=0,rtt_min_us=1037,rtt_p50_us=1448,rtt_p95_us=1996,rtt_p99_us=2463,rtt_max_us=2463,hk_ok=10,wdog_ok=10,wdog_delta=10,fault_drop=15,err_delta=15,tm12_nack=5,soc_temp_c=63.2,uptime_s=40
