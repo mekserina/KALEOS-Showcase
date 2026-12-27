@@ -6,13 +6,20 @@
 
 [![CI](https://github.com/mekserina/KALEOS-Showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/mekserina/KALEOS-Showcase/actions/workflows/ci.yml)
 
-[Open crates](#open-crates) · [Hardware evidence](#hardware-evidence--review-docs) · [Review guide](docs/EXTERNAL_REVIEW_GUIDE.md) · [Known limitations](#known-limitations)
+[Türkçe](README.tr.md) · [Open crates](#open-crates) · [Hardware evidence](#hardware-evidence--review-docs) · [Review guide](docs/EXTERNAL_REVIEW_GUIDE.md) · [Known limitations](#known-limitations)
 
 KaleOS boots directly on the Raspberry Pi 4, with no Linux underneath. The kernel handles scheduling, memory, capabilities and message passing. Storage, networking, sound, graphics and the desktop run as separate user-space processes. A process can map hardware only with a signed capability; the [published UART log](evidence/rpi4_bcm2711_avionics_hil.log) shows the kernel refusing requests that lack one.
 
 ![The Şafak desktop](assets/intro/desktop.webp)
 
 *Şafak ("dawn"), the KaleOS desktop. Apart from the title image, the pictures on this page are frames, some of them enlarged, from a screen recording of a physical Raspberry Pi 4. The interface is in Turkish.*
+
+## How It Is Built
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro/architecture_dark.svg">
+  <img alt="KaleOS architecture: applications and services run in user space and reach the kernel through system calls" src="assets/intro/architecture_light.svg">
+</picture>
 
 ## What It Does Today
 
