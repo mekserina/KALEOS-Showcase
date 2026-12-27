@@ -118,10 +118,10 @@ In traditional monolithic kernels (Linux, BSD), cross-domain communication incur
 
 | Subsystem Primitive | Hardware Measurement | Architecture SLA Target | SLA Compliance |
 | :--- | :---: | :---: | :---: |
-| **SPSC Zero-Copy Ring Handoff** | **3 cycles (~2 ns)** | $< 500\text{ cycles}$ ($< 10\text{ µs}$) | **PASS (%100 Deterministic)** |
-| **Buddy Allocator 4KB Frame Alloc/Free** | **9 cycles (~6 ns)** | $< 5,000\text{ cycles}$ | **PASS (%100 Bounded)** |
-| **Capability Token Validation** | **14 cycles (~9 ns)** | $< 250\text{ cycles}$ | **PASS (%100 Cryptographic)** |
-| **Capability Token Grant** | **363 cycles (~242 ns)** | $< 1,000\text{ cycles}$ | **PASS (%100 Verified)** |
+| **SPSC Zero-Copy Ring Handoff** | **3 cycles (~2 ns)** | $< 500\text{ cycles}$ ($< 10\text{ µs}$) | **PASS** |
+| **Buddy Allocator 4KB Frame Alloc/Free** | **9 cycles (~6 ns)** | $< 5,000\text{ cycles}$ | **PASS** |
+| **Capability Token Validation** | **14 cycles (~9 ns)** | $< 250\text{ cycles}$ | **PASS** |
+| **Capability Token Grant** | **363 cycles (~242 ns)** | $< 1,000\text{ cycles}$ | **PASS** |
 
 > **Direct Silicon Console Log:** The serial UART output validating these exact measurements is documented in [`assets/uart_silicon_boot.log`](assets/uart_silicon_boot.log).
 
@@ -143,7 +143,7 @@ To measure latency degradation in real-world avionic or industrial environments,
 ### 5.2 Determinism & SLA Compliance
 * **SLA Threshold:** $< 4,000\text{ cycles}$ ($< 3.0\text{ µs}$) for critical avionic IPC.
 * **Compliance Rate:** **100.0%** across all 2,000 iterations under load.
-* **Deadlock / Starvation:** **0 events detected**. The lockless SPSC queue and per-core scheduler guarantee bounded completion even under extreme memory bus pressure.
+* **Deadlock / Starvation:** **0 events detected** in this run. This is a measurement, not a proof that they cannot happen.
 
 ---
 
