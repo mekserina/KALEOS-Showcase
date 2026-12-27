@@ -16,8 +16,8 @@ This guide provides direct, empirical answers to the most rigorous architectural
 
 ### Q1: "seL4 already exists. Why engineer an independent pure microkernel in Rust?"
 * **Implementation Language:** seL4 is implemented in C99, requiring formal interactive proofs in Isabelle/HOL (a decades-long manual process exceeding 200,000 lines of proof scripts). KALEOS is engineered from scratch in freestanding `no_std` Rust, combining compiler-enforced affine type systems (ownership/borrowing) with automated SAT/SMT formal verification (Amazon Kani).
-* **Verification Maintenance:** When C code changes, manual Isabelle/HOL proofs frequently break and require specialized mathematicians to re-prove. KALEOS utilizes automated bounded model checking and mathematical induction that executes within standard CI/CD pipelines.
-* **Integrated Subsystem Scope:** seL4 intentionally leaves device drivers, window managers, and spaceflight protocol stacks out of scope. KALEOS delivers an end-to-end verified platform including an avionic space communications stack (`libs/ccsds`), an integer-based glassmorphic compositor (`kale_shell`), and an isolated Linux ABI sandbox (`vlinux_service`).
+* **Verification Maintenance:** When C code changes, manual Isabelle/HOL proofs frequently break and require specialized mathematicians to re-prove. KALEOS uses automated bounded model checking. The open crates in this repository are checked in CI on every push; the kernel's harnesses are run by hand, and not all of them are verified.
+* **Integrated Subsystem Scope:** seL4 intentionally leaves device drivers, window managers, and spaceflight protocol stacks out of scope. KALEOS delivers an end-to-end platform including an avionic space communications stack (`libs/ccsds`), an integer-based glassmorphic compositor (`kale_shell`), and an isolated Linux ABI sandbox (`vlinux_service`).
 
 ---
 
@@ -65,13 +65,11 @@ To prevent buzzword inflation, KALEOS explicitly documents the scope and conscio
 
 ---
 
-### Q6: "What does the 279-Kani formal verification actually prove?"
-* 279 verification harnesses test the kernel using **Amazon Kani (SAT/SMT solver with CaDiCaL backend)**.
-* **Guaranteed Properties:**
-  1. **Absence of Panics:** No code path in the supervisor kernel can trigger `panic!`, `unwrap()`, or array out-of-bounds indexing.
-  2. **Inductive Memory Bounds:** Lock-free Single-Producer Single-Consumer (SPSC) ring buffers and Buddy allocator block splitting remain valid across $2^{64}$ continuous cycles without pointer corruption.
-  3. **Capability Revocation Monotonicity:** Revoking a parent capability token mathematically guarantees all child tokens are revoked without dangling authorization rights.
-* Full breakdown by subsystem is cataloged in [`VERIFICATION.md`](VERIFICATION.md).
+### Q6: "What does the Kani verification actually prove?"
+* It proves individual properties of individual functions and models, up to a fixed size. It does not prove the kernel correct as a whole, and it does not prove that the kernel cannot panic.
+* The 20 harnesses of the two open crates pass in CI and can be reproduced from this repository.
+* The closed kernel and services have more harnesses, but only some have a logged passing result, two fail, and many check a model of the design instead of the production code.
+* Numbers, open failures and limits are listed in [`VERIFICATION.md`](VERIFICATION.md).
 
 ---
 

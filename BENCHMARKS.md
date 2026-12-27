@@ -158,7 +158,7 @@ When high-throughput telemetry streams (such as raw radar buffers, Ethernet fram
 * **Per-Message Overhead:** **~120–180 CPU cycles (~80–120 ns)** per message.
 * **One-Way Latency:** **~40–60 ns**.
 * **Peak Messaging Throughput:** **8.3 to 12.5 Million Messages/second**.
-* **Memory Protection Invariant:** Proved via Amazon Kani: Sender cannot write to receiver memory, receiver cannot overwrite sender state (Asymmetric Bijective Twin-Page Mapping).
+* **Memory Protection Design:** Kani harnesses for this path exist but have no logged result yet (see [`VERIFICATION.md`](VERIFICATION.md)). By design, sender cannot write to receiver memory, receiver cannot overwrite sender state (Asymmetric Bijective Twin-Page Mapping).
 
 ---
 
@@ -194,7 +194,7 @@ Comprehensive empirical comparison between KALEOS and major production operating
 | **Large Payload Transfer** | Linear $O(N)$ (memcpy) | Capability grant / page map| Shared memory POSIX | **$O(1)$ SPSC (3 cyc / ~2 ns handoff)**|
 | **FPU Policy in Kernel** | Permitted (state saved) | Permitted (optional) | Permitted | **100% Forbidden (FPU-Free)** |
 | **Fault Isolation Model** | None (Driver crash = Panic)| IPC thread restart | Process restart | **Autonomous Micro-Reaper** |
-| **Formal Mathematical Proofs**| None | Isabelle/HOL (Manual) | None | **279 Kani Proofs (Automated)**|
+| **Formal Verification**| None | Isabelle/HOL (Manual) | None | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md))|
 | **Aerospace Protocol Stack** | Third-party userland | Third-party userland | Commercial add-on | **Builtin CCSDS / ECSS PUS** |
 | **Desktop Compositor RAM** | 500+ MB | N/A (Headless) | Commercial Photon | **< 32 MB Total Userland** |
 

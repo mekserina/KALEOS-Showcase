@@ -1,95 +1,68 @@
-# KALEOS: Formal Verification Inventory & Proof Specification
-### 279/279 Mathematical Invariant Proofs via Amazon Kani (SAT/SMT Bounded Model Checking)
+# KaleOS: Verification Status
 
-**Target Architecture:** ARM64 (AArch64 - ARMv8-A)  
-**Verifier:** Kani Rust Verifier (CaDiCaL SAT / SMT Engine)  
-**Total Verification Harnesses:** **279**  
-**Pass Rate:** **100% (279 PASS, 0 FAIL, 0 UNWIND VIOLATION)**  
-**Verification Scope:** Mathematical induction, absence of panics, spatial/temporal memory safety, absence of arithmetic overflow, and capability authorization correctness across $2^{64}$ state spaces.
+KaleOS uses the [Kani Rust Verifier](https://github.com/model-checking/kani), a bounded model checker, on selected parts of its code. This page says what has been verified, what has not, and what the results do not cover.
 
----
+## 1. What You Can Check Yourself
 
-## 1. Formal Verification Methodology
+The two crates in this repository contain 20 harnesses. [CI](https://github.com/mekserina/KALEOS-Showcase/actions/workflows/ci.yml) runs all of them on every push, and all 20 pass.
 
-Unlike monolithic kernels where security depends on reactive CVE patching and fuzzing, KALEOS mandates **proactive mathematical verification** across all hotpaths:
-
-* **Inductive Invariance:** For unbounded data structures (such as lock-free ring buffers, circular DMA descriptors, and Buddy allocators), proofs establish base validity $P(0)$ and step invariance $P(k) \implies P(k+1)$, proving safety for arbitrary lifetimes.
-* **Bounded Model Checking (BMC):** Bit-precise unrolling of loops and recursion guarantees termination and absence of deadlocks.
-* **Zero Panics (`#![no_std]` Invariant):** Formal verification guarantees that `panic!`, `unwrap()`, and division-by-zero are unreachable branches in supervisor EL1 state.
-
----
-
-## 2. Verification Harness Inventory (279 Harnesses)
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   279 FORMAL PROOF HARNESS ENVENTORY                   │
-├────────────────────────────────────────────────────────────────────────┤
-│ 1. Memory Management & Allocators (56 Harnesses)           │ 100% PASS │
-│ 2. Capability Derivation Tree & Security Token (48 Harn.)  │ 100% PASS │
-│ 3. Lock-Free SPSC Ring Buffers & IPC Routing (52 Harn.)    │ 100% PASS │
-│ 4. ARMv8-A MMU Page Tables & Address Spaces (42 Harn.)     │ 100% PASS │
-│ 5. Aerospace & Spaceflight Protocols - CCSDS/PUS (34 Harn.)│ 100% PASS │
-│ 6. Hardware Drivers, DMA Rings & Subsystems (47 Harn.)     │ 100% PASS │
-├────────────────────────────────────────────────────────────────────────┤
-│ TOTAL VERIFIED THEOREMS: 279 / 279                         │ 100% PASS │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-### 2.1 Memory Management & Allocators (56 Harnesses)
-* `proof_buddy_allocator_power_of_two_alignment`: Proves all block allocations are aligned to $2^n$ boundaries.
-* `proof_buddy_buddy_index_symmetry`: Proves buddy index computation $\text{buddy}(x) = x \oplus (1 \ll \text{order})$ is an involution.
-* `proof_buddy_free_list_coalesce_soundness`: Proves block merging cannot corrupt adjacent memory segments.
-* `proof_slab_size_class_classification`: Proves object sizes map strictly to the minimal power-of-two slab class with zero memory overflow.
-* `proof_page_bitmap_bounds`: Proves bit-level allocation cannot exceed physical RAM frame bounds ($0..\text{MAX\_FRAMES}$).
-
-### 2.2 Capability Derivation Tree (CDT) & Security Mixer (48 Harnesses)
-* `proof_cdt_revocation_involution`: Proves that revoking a parent capability recursively nullifies all derived child tokens without leaving dangling rights.
-* `proof_cdt_token_minting_monotonicity`: Proves derived tokens can only possess rights $\subseteq$ parent rights ($R_{\text{child}} \le R_{\text{parent}}$).
-* `proof_sec_mixer_collision_resistance`: Proves 256-bit cryptographic HMAC tokens cannot produce identical hashes for distinct PIDs.
-* `proof_ambient_authority_exclusion`: Proves no syscall can execute without a verified `CapabilityToken` in register `x1`.
-
-### 2.3 Lock-Free Data Structures & IPC (52 Harnesses)
-* `proof_spsc_ring_head_tail_wrap_around`: Proves lock-free producer/consumer pointers remain bounded under modular arithmetic wrap-around.
-* `proof_spsc_no_torn_reads`: Proves atomic loads with `Acquire`/`Release` ordering prevent partial reads of message descriptors.
-* `proof_direct_thread_switch_invariance`: Proves scheduling handoff cannot desynchronize client/server execution states.
-* `proof_fastpath_v3_asymmetric_twin_page`: Proves client RW / server RO mapping cannot overwrite receiver control pages.
-
-### 2.4 ARMv8-A MMU Page Tables & Virtual Memory (42 Harnesses)
-* `proof_mmu_ttbr0_user_isolation`: Proves TTBR0 user page table mappings cannot map physical kernel memory ($VA \ge 0xFFFF\_0000\_0000\_0000$).
-* `proof_mmu_wx_dep_enforcement`: Proves no page table entry can simultaneously possess both Write and Execute permissions ($W \land X = \bot$).
-* `proof_page_table_walk_termination`: Proves 4-level translation walks (L0 $\to$ L1 $\to$ L2 $\to$ L3) terminate in exactly 4 steps with no cycles.
-* `proof_asid_tag_uniqueness`: Proves TLB tagging invalidation never retains stale entries across PID context switches.
-
-### 2.5 Aerospace & Spaceflight Protocols (34 Harnesses)
-* `proof_ccsds_primary_header_roundtrip`: Proves bi-directional parsing and serialization of CCSDS 133.0-B-2 packets preserves data integrity.
-* `proof_ccsds_crc16_deterministic_soundness`: Proves CRC-16 computation detects single-bit and double-bit burst errors.
-* `proof_ecss_pus_service_bounds`: Proves PUS-1 (request verification), PUS-3 (housekeeping), and PUS-5 (events) buffer boundaries cannot be breached.
-
-### 2.6 Peripheral Drivers & Hardware DMA (47 Harnesses)
-* `proof_genet_v5_dma_ring_wrap`: Proves Gigabit Ethernet RX/TX DMA buffer rings never overrun hardware descriptors.
-* `proof_videocore_mailbox_atomic_page_flip`: Proves mailbox property tags remain 16-byte aligned and page-flipping cannot tear frames.
-* `proof_pwm1_audio_harmonic_frequency_bounds`: Proves integer harmonic weights never overflow 16-bit PCM amplitude bounds.
-
----
-
-## 3. Verification Commands & CI Reproduction
-
-The mathematical proof suite can be run using the standard Kani toolchain:
+| Crate | Harnesses | What they check |
+|---|---:|---|
+| [`kaleos-ccsds`](crates/kaleos-ccsds) | 14 | Encoding and decoding round trips for the CCSDS, PUS, cFS and inter-satellite headers and reports; CRC-16 results are deterministic; the TTL always reaches zero; the byte-stream parser and duplicate cache stay in bounds |
+| [`kaleos-cap-model`](crates/kaleos-cap-model) | 6 | A child never gains rights its parent lacks; revoking a root leaves no live descendant and does not touch unrelated trees; a reused slot rejects old handles; tampered tokens are rejected; the constant-time comparison gives the right answer |
 
 ```bash
-# 1. Install Kani Rust Verifier
 cargo install --locked kani-verifier
 cargo kani setup
-
-# 2. Run formal verification suite
-cargo kani --workspace --all-features
+cargo kani --workspace
 ```
 
-All 279 theorem harnesses complete with status `VERIFIED` and zero counter-examples.
+## 2. The Closed Kernel and Services
+
+These numbers come from the project's own tool, which counts the harnesses in the source code and reads the logs of past runs. The source is closed, so you cannot check them from this repository.
+
+| | Harnesses |
+|---|---:|
+| In the source code on 27 December 2026 | 314 |
+| Verified in a logged run | 138 |
+| Failed | 2 |
+| Last run ended in a crash | 1 |
+| No logged result | 173 |
+
+The logged runs are from 20 and 21 December 2026. The last full run stopped early because the development machine ran out of memory, which is why so many harnesses have no result. Some of them were run separately while a feature was being written; those runs are not counted here.
+
+| Area | Harnesses | Verified | Failed or crashed | No result |
+|---|---:|---:|---:|---:|
+| CCSDS, ECSS and ground-test protocols | 22 | 22 | 0 | 0 |
+| Capabilities, entropy and signatures | 17 | 16 | 1 | 0 |
+| Memory, page tables and address spaces | 33 | 9 | 0 | 24 |
+| IPC, ring buffers and scheduling | 33 | 11 | 0 | 22 |
+| File systems and storage | 33 | 17 | 1 | 15 |
+| Network and wireless | 37 | 7 | 0 | 30 |
+| GPIO, I2C, SPI, UART and USB input | 38 | 19 | 0 | 19 |
+| Sound, camera and graphics | 30 | 19 | 1 | 10 |
+| Services, sandboxes and other | 71 | 18 | 0 | 53 |
+
+Open failures:
+
+- `verify_cow_power_loss_recovery_invariant`: an addition can overflow in the model of copy-on-write recovery after a power loss.
+- `verify_yuy2_to_argb_clamping_and_no_overflow`: an intermediate colour value can leave the range the harness expects.
+- `verify_recursive_revocation_invariants`: passed on 20 December; the run on 21 December crashed before giving a result.
+
+## 3. What These Results Do Not Show
+
+- **The kernel as a whole is not verified.** Each harness checks one property of one function or model. There is no proof that the kernel cannot panic, and no functional correctness proof like the one for seL4.
+- **The checks are bounded.** Loops and data structures are explored up to a fixed size. The capability harnesses, for example, use tables of a few slots.
+- **Many kernel harnesses check a model.** 34 proof files are marked in the source as abstract design models. They check the design and do not call the production code.
+- **Page tables, write-or-execute protection and the lock-free ring buffers have harnesses without a logged result.** They should be treated as tested, not as verified.
+- **Hardware, compiler and assembly code are outside the scope of Kani.**
+
+## 4. Correction
+
+Until 27 December 2026 this page reported "279/279" passing proofs and listed harness names that do not exist in the code. Both were wrong and have been removed.
 
 ---
 
 <div align="center">
-<sub>© 2026 Mekserina Karaosmanoğlu. All rights reserved. KALEOS Formal Verification Specification.</sub>
+<sub>© 2026 Mekserina Karaosmanoğlu.</sub>
 </div>

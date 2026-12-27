@@ -6,7 +6,7 @@
 **Primary Verified Silicon:** Raspberry Pi 4 Model B (Broadcom BCM2711)  
 **Staging Target:** Qualcomm Snapdragon 8 Gen 3 (SM8650 / Poco F7)  
 **Implementation Language:** Rust (Freestanding `no_std`, zero external dependencies)  
-**Formal Verification:** 279/279 Kani Mathematical Proofs (100% Pass Rate, Inductive Invariance & Closed-Form Abstraction)  
+**Formal Verification:** Partial, by bounded model checking with Kani; see [`VERIFICATION.md`](VERIFICATION.md)  
 **Live Silicon IPC SLA:** ~1.37 µs Synchronous RPC Latency (p50: 2,056 Cycles @ 1.50 GHz, 727,802 RPC/s; Min RT: 1,925 Cycles / ~1.28 µs)  
 **Revision:** Version 2.4 — Complete Silicon Validation & Continuous Harmonic Architecture Edition  
 
@@ -16,7 +16,7 @@
 
 Modern computing infrastructure—from critical industrial facilities and autonomous vehicles to aerospace avionics and defense systems—increasingly demands uncompromising memory safety, deterministic low latency, and fault isolation. In stark contrast, the monolithic operating system kernels underlying almost all modern computing (Linux, Windows, macOS, Android) now exceed **35+ million lines of code (LoC)** running entirely in privileged supervisor mode (Ring 0 / EL1). Over **70% of all high-severity Common Vulnerabilities and Exposures (CVEs)** in these systems stem directly from spatial and temporal memory safety bugs (buffer overflows, use-after-free, double-free) inherent to C and C++.
 
-**KALEOS** is a sovereign, clean-room, mathematically verified **pure microkernel (saf mikroçekirdek)** ecosystem engineered from scratch in memory-safe Rust to permanently eliminate this architectural attack surface on modern 64-bit ARM architectures (ARMv8-A).
+**KALEOS** is a sovereign, clean-room **pure microkernel (saf mikroçekirdek)** ecosystem engineered from scratch in memory-safe Rust to permanently eliminate this architectural attack surface on modern 64-bit ARM architectures (ARMv8-A).
 
 ### Key Architectural Pillars:
 * **The EL1 Holy Kernel (TCB < 15,000 LoC):** Implements strictly the minimal set of privileged primitives: a lockless per-core MLFQ scheduler, an AArch64 MMU page table manager (TTBR0/TTBR1), a zero-copy Single-Producer Single-Consumer (SPSC) fastpath IPC router, and a cryptographic Capability Derivation Tree (`KALEOS-SEC-MIXER`).
@@ -188,7 +188,7 @@ KALEOS demonstrates a new paradigm in software engineering: the fusion of human 
 | AUTONOMOUS AGENT COCKPIT (AI Systems Engineering Engine)                |
 |  - Freestanding Rust no_std implementation & refactoring                |
 |  - Elimination of unsafe blocks & formal RAII wrappers                  |
-|  - Mathematical verification harnesses (Kani CBMC)                      |
+|  - Model-checking harnesses (Kani CBMC)                                   |
 +-------------------------------------------------------------------------+
                                      |
                           Bare-Metal Build & Image
@@ -205,17 +205,11 @@ The intellectual property and engineering originality lie not in the mechanical 
 
 ---
 
-## 8. Formal Verification: 279 Kani Mathematical Proofs
+## 8. Model Checking with Kani
 
-KALEOS employs the **Kani Rust Verifier (SAT/SMT solver)** to formally prove that critical kernel data structures are free of undefined behavior across all possible inputs:
+Selected parts of KALEOS are checked with the **Kani Rust Verifier**, a bounded model checker. Logged runs cover, among others, capability derivation and revocation, buddy allocator index arithmetic, address-space identifiers, the FAT32 and ext2 parsers and the CCSDS/ECSS protocols.
 
-* **Mathematical Induction ($P(0) \land [P(k) \implies P(k+1)]$):** Proves that lock-free SPSC queues, circular DMA buffers, and memory frame allocators remain valid across $2^{64}$ infinite iterations.
-* **100% Verification Pass Rate:** **279/279 harnesses verified** covering:
-  - Capability Derivation Tree token derivation and revocation.
-  - Buddy allocator power-of-two index calculations.
-  - Lock-free ring buffer read/write head wrap-around.
-  - ARMv8-A page table attribute masking and translation bounds.
-  - Absence of integer overflow, division by zero, and unaligned pointer dereference.
+Coverage is partial. Many harnesses have no logged result yet, two fail, and many check a model of the design instead of the production code. The current numbers and limits are in [`VERIFICATION.md`](VERIFICATION.md).
 
 ---
 
@@ -272,7 +266,7 @@ KALEOS employs the **Kani Rust Verifier (SAT/SMT solver)** to formally prove tha
 | **Kernel Floating-Point** | Permitted (FPU context saved) | Permitted (optional) | Permitted | **100% Forbidden (FPU-Free)** |
 | **Desktop Compositor Footprint**| 500+ MB (Wayland/Xorg) | N/A (Headless) | Commercial Photon | **< 32 MB Total Userland** |
 | **Texture Representation** | Discrete Bitmap (Megabytes) | Discrete Bitmap | Discrete Bitmap | **512-Byte Harmonic Formula** |
-| **Formal Mathematical Proofs** | None | Isabelle/HOL (Manual) | None | **279 Kani Formal Harnesses** |
+| **Formal Verification** | None | Isabelle/HOL (Manual) | None | Partial (Kani, see [`VERIFICATION.md`](VERIFICATION.md)) |
 | **Aerospace Protocol Stack** | Third-party userland | Third-party userland | Commercial add-on | **Builtin CCSDS / ECSS PUS** |
 
 ---
@@ -287,7 +281,7 @@ KALEOS employs the **Kani Rust Verifier (SAT/SMT solver)** to formally prove tha
 
 ## 11. Conclusion (Sonuç)
 
-KALEOS represents a decisive architectural answer to the compounding security and complexity crisis of monolithic kernels. By uniting freestanding memory-safe Rust, formal mathematical verification, continuous coordinate-based graphics, and rigorous hardware discipline, KALEOS proves that a high-assurance operating system can deliver modern desktop aesthetics, sub-microsecond IPC performance, and uncompromising fault resilience on commercial off-the-shelf silicon.
+KALEOS represents a decisive architectural answer to the compounding security and complexity crisis of monolithic kernels. By uniting freestanding memory-safe Rust, bounded model checking, continuous coordinate-based graphics, and rigorous hardware discipline, KALEOS proves that a high-assurance operating system can deliver modern desktop aesthetics, sub-microsecond IPC performance, and uncompromising fault resilience on commercial off-the-shelf silicon.
 
 ---
 

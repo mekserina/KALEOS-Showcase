@@ -3,7 +3,7 @@
 
 **Platform Target:** AArch64 / BCM2711 Bare-Metal Microkernel  
 **Subsystem Crate:** `kaleos_userspace/libs/ccsds` (`#![no_std]`, Zero-Allocation Architecture)  
-**Standard Status:** Production Protocol Implementation & Formal Mathematical Verification  
+**Standard Status:** Protocol implementation with unit tests and bounded model checking  
 **Audience:** Avionics Systems Engineers, Space Mission Reviewers & Embedded Safety Auditors.
 
 ---
@@ -89,7 +89,7 @@ While formal commercial certification is conducted at the whole-system integrate
 
 1. **Deterministic Bounded Execution:** All kernel primitives have finite execution bounds with zero unbounded while loops.
 2. **Zero Dynamic Allocation on Supervisor Hotpaths:** EL1 kernel memory structures are pre-allocated at boot, preventing out-of-memory states during flight operations.
-3. **Absence of Undefined Behavior (Formal SAT/SMT Proofs):** 279 mathematical proof harnesses formally verify pointer bounds, memory alignment, and absence of panics.
+3. **Model Checking:** Kani harnesses check selected properties such as bounds, alignment and integer overflow. Coverage is partial; see [`VERIFICATION.md`](VERIFICATION.md).
 4. **Hardware Memory Partitioning:** ARMv8-A MMU enforce strict process boundary isolation with $W \oplus X$ (Data Execution Prevention) page permissions.
 
 ---
