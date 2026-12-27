@@ -1,0 +1,836 @@
+[2026-12-27 02:41:04.414] 
+[2026-12-27 02:41:04.417] [NetRescue]: Gelen ag kurtarma baglantisi: 192.168.137.1:56888 -> Port 2323 (Core 2, PID 5)
+[2026-12-27 02:41:04.418] [NetRescue]: TCP 3-Way Handshake tamamlandi! Karsilama basligi gonderiliyor...
+[2026-12-27 02:41:04.418] 
+[2026-12-27 02:41:04.419] [KALEOS] System reboot initiated. Synchronizing storage buffers...
+[2026-12-27 02:41:04.419] [StorageService] sync_all: All VFS sector caches and block hardware queues synchronized (wb: absorbed=0, runs=0, sectors=0, dirty=0).
+[2026-12-27 02:41:04.893] [KALE�
+[2026-12-27 02:41:04.944]   0.49 RPi: BOOTSYS release VERSION:224877da DATE: 2026/05/17 TIME: 20:13:18
+[2026-12-27 02:41:04.947]   0.49 MFG_VER: 1
+[2026-12-27 02:41:04.948]   0.49 BOOTMODE: 0x06 partition 0 build-ts BUILD_TIMESTAMP=1779045198 serial 63be949b boardrev d03114 stc 496637
+[2026-12-27 02:41:04.949]   0.50 PM_RSTS 00000020
+[2026-12-27 02:41:04.951]   0.50 POWER_OFF_ON_HALT: 0 WAIT_FOR_POWER_BUTTON 0 power-on-reset 0
+[2026-12-27 02:41:04.953]   0.51 EEPROM ID 0xef3013
+[2026-12-27 02:41:04.954]   0.51 SFDP None
+[2026-12-27 02:41:04.956]   0.52 part 00000000 reset_info 00000000
+[2026-12-27 02:41:04.957]   0.52 uSD voltage 3.3V
+[2026-12-27 02:41:04.958]   0.53 init_sdram_1350
+[2026-12-27 02:41:05.002]   0.57 Initialising SDRAM rank 2 total-size: 64Gbit part: 0 (0x14 0x00) odt: 0
+[2026-12-27 02:41:05.005]   0.57 memsys_init: 0 64Gbit MCB 0x80015ff0: 11696
+[2026-12-27 02:41:05.007]   0.58 DDR 3200 Mbps dual-rank:1 byte-mode:0 size-gbit:64 part-config:0 odt:0
+[2026-12-27 02:41:06.490]   2.08 SD_SB 11013130
+[2026-12-27 02:41:06.692]   2.26 OTP boardrev d03114 bootrom 8b0 8b0
+[2026-12-27 02:41:06.696]   2.26 Customer key hash 0000000000000000000000000000000000000000000000000000000000000000
+[2026-12-27 02:41:06.702]   2.27 VC-JTAG unlocked
+[2026-12-27 02:41:06.964] 
+[2026-12-27 02:41:06.980] 
+[2026-12-27 02:41:07.036]   2.57 RPi: BOOTLOADER release VERSION:224877da DATE: 2026/05/17 TIME: 20:13:18
+[2026-12-27 02:41:07.037]   2.59 MFG_VER: 1
+[2026-12-27 02:41:07.039]   2.59 BOOTMODE: 0x06 partition 0 build-ts BUILD_TIMESTAMP=1779045198 serial 63be949b boardrev d03114 stc 2597802
+[2026-12-27 02:41:07.040]   2.60 EEPROM ID 0xef3013
+[2026-12-27 02:41:07.041]   2.61 SFDP None
+[2026-12-27 02:41:07.042]   2.61 PCI0 init
+[2026-12-27 02:41:07.043]   2.61 PCI0 reset
+[2026-12-27 02:41:07.196]   2.79 PCIe scan 00001106:00003483
+[2026-12-27 02:41:07.327]   2.89 XHCI-STOP
+[2026-12-27 02:41:07.329]   2.89 xHC0 ver: 256 HCS: 05000420 fc000031 00e70004 HCC: 002841eb
+[2026-12-27 02:41:07.331]   2.90 USBSTS 1
+[2026-12-27 02:41:07.333]   2.90 xHC0 ver: 256 HCS: 05000420 fc000031 00e70004 HCC: 002841eb
+[2026-12-27 02:41:07.334]   2.90 xHC0 ports 5 slots 32 intrs 4
+[2026-12-27 02:41:07.398]   2.97 SD_OC: 0
+[2026-12-27 02:41:07.399]   2.78 Boot mode: NETWORK (02) order f1
+[2026-12-27 02:41:07.400]   2.78 USB2[1] 400202e1 connected
+[2026-12-27 02:41:07.419]   2.96 USB2 root HUB port 1 init
+[2026-12-27 02:41:07.422]   2.99 DEV [01:00] 2.16 000000:01 class 9 VID 2109 PID 3431
+[2026-12-27 02:41:07.422]   3.00 HUB init [01:00] 2.16 000000:01
+[2026-12-27 02:41:07.722]   3.16 HUB [01:00] 2.16 000000:01 init port 1 speed 3
+[2026-12-27 02:41:07.749]   3.32 DEV [02:01] 2.00 000001:01 class 0 VID 0930 PID 6545
+[2026-12-27 02:41:07.751]   3.32 MSD device [02:01] 2.00 000001:01 conf 0 iface 0 ep 81#512 02#512
+[2026-12-27 02:41:07.752]   3.32 MSD [02:01] 2.00 000001:01 register MSD
+[2026-12-27 02:41:07.829]   3.21 HUB [01:00] 2.16 000000:01 init port 3 speed 2
+[2026-12-27 02:41:07.851]   3.43 DEV [03:01] 1.16 000003:01 class 0 VID 2a7a PID 8a47
+[2026-12-27 02:41:07.853]   3.36 HID [03:01] 1.16 000003:01 register HID
+[2026-12-27 02:41:07.931]   3.26 HUB [01:00] 2.16 000000:01 init port 4 speed 2
+[2026-12-27 02:41:07.947]   3.53 DEV [04:01] 1.16 000004:01 class 0 VID 1c4f PID 0034
+[2026-12-27 02:41:08.299]   3.89 GENET: RESET_PHY 0
+[2026-12-27 02:41:08.320]   3.89 CTL 1140 PHY ID 600d 84a2
+[2026-12-27 02:41:08.321]   3.89 MII_CONTROL 1140
+[2026-12-27 02:41:08.322]   3.90 MII APD 0001 SCTL3 0001 IDDQ 0000
+[2026-12-27 02:41:08.322] 
+[2026-12-27 02:41:08.400]   3.81 NETWORK: dc:a6:32:c2:81:4e wait for link TFTP: 0.0.0.0
+[2026-12-27 02:41:12.209]   7.71 HDMI0 edid block 0 offset 0
+[2026-12-27 02:41:12.211]   7.71 00ffffffffffff000472ea0215129023
+[2026-12-27 02:41:12.212]   7.71 2716010380301b78ae40a5a4554ea026
+[2026-12-27 02:41:12.213]   7.72 115054b30c00714f818081009500d1c0
+[2026-12-27 02:41:12.214]   7.72 81c0b3000101023a801871382d40582c
+[2026-12-27 02:41:12.215]   7.72 4500dd0c1100001e000000fd00374b1e
+[2026-12-27 02:41:12.216]   7.73 5011000a202020202020000000fc0047
+[2026-12-27 02:41:12.216]   7.73 32323648514c0a2020202020000000ff
+[2026-12-27 02:41:12.217]   7.74 004c564d4545303039323430310a01f2
+[2026-12-27 02:41:12.217]   7.75 HDMI0 edid block 1 offset 128
+[2026-12-27 02:41:12.218]   7.75 02031b71230907078301000067030c00
+[2026-12-27 02:41:12.218]   7.76 2000802d43100403e2000f8c0ad08a20
+[2026-12-27 02:41:12.218]   7.76 e02d10103e9600a05a00000000000000
+[2026-12-27 02:41:12.219]   7.76 00000000000000000000000000000000
+[2026-12-27 02:41:12.221]   7.77 00000000000000000000000000000000
+[2026-12-27 02:41:12.223]   7.77 00000000000000000000000000000000
+[2026-12-27 02:41:12.224]   7.77 00000000000000000000000000000000
+[2026-12-27 02:41:12.224]   7.78 00000000000000000000000000000018
+[2026-12-27 02:41:12.225]   7.78 HDMI0: best-mode 1 (limit 1) 1280x720 60 Hz CEA modes 18000100000000000000000000000000 extensions 1
+[2026-12-27 02:41:12.295]   7.87 LINK STATUS: speed: 1000 full duplex
+[2026-12-27 02:41:12.297]   7.75 Link ready
+[2026-12-27 02:41:12.359]   7.94 GENET START: 64 16 32
+[2026-12-27 02:41:12.388]   7.96 GENET: UMAC_START 0xdca632c2 0x814e0000
+[2026-12-27 02:41:12.389]   7.96 RX: 0 IP: 0 IPV4: 0 MAC: 0 UDP: 0 UDP RECV: 0 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.370]  15.65 DHCP src: b0:25:aa:70:ac:a4 192.168.137.1
+[2026-12-27 02:41:20.509]  15.66 YI_ADDR 192.168.137.100
+[2026-12-27 02:41:20.512]  15.69 SI_ADDR 192.168.137.1
+[2026-12-27 02:41:20.513]  15.97 OPTIONS:-
+[2026-12-27 02:41:20.514] 	op: 53 len:   1 DHCP recv OFFER (2) expect OFFER 15.97 
+[2026-12-27 02:41:20.514] 	op: 54 len:   4 192.168.137.1 15.98 
+[2026-12-27 02:41:20.515] 	op: 51 len:   4  15.98 
+[2026-12-27 02:41:20.516] 	op:  1 len:   4 255.255.255.0 15.98 
+[2026-12-27 02:41:20.516] 	op:  3 len:   4 192.168.137.1 15.99 
+[2026-12-27 02:41:20.517] 	op:  6 len:   4 8.8.8.8 15.99 
+[2026-12-27 02:41:20.517] 	op: 60 len:   9  15.99 
+[2026-12-27 02:41:20.517] 	op: 43 len:  32 
+[2026-12-27 02:41:20.518] 		PXE op:  6 len:   1 
+[2026-12-27 02:41:20.518] 		PXE op: 10 len:   4 
+[2026-12-27 02:41:20.518] 		PXE op:  9 len:  20 
+[2026-12-27 02:41:20.548] 00000000  52 61 73 70 62 65 72 72  79 20 50 69 20 42 6f 6f |Raspberry Pi Boo|
+[2026-12-27 02:41:20.549] 00000010  74 ff 42 0d                                      |t.B.            |
+[2026-12-27 02:41:20.550] 
+[2026-12-27 02:41:20.550] 
+[2026-12-27 02:41:20.550]  16.01 
+[2026-12-27 02:41:20.551] 	op: 66 len:  13 192.168.137.1 16.21 [66]: 192.168.137.1
+[2026-12-27 02:41:20.551]  16.02 
+[2026-12-27 02:41:20.552] 	op: 67 len:  12  16.02 
+[2026-12-27 02:41:20.552]  16.27 NET 192.168.137.100 255.255.255.0 gw 0.0.0.0 tftp 192.168.137.1
+[2026-12-27 02:41:20.552]  16.33 DHCP src: b0:25:aa:70:ac:a4 192.168.137.1
+[2026-12-27 02:41:20.553]  16.37 YI_ADDR 192.168.137.100
+[2026-12-27 02:41:20.553]  16.40 SI_ADDR 192.168.137.1
+[2026-12-27 02:41:20.554]  16.04 OPTIONS:-
+[2026-12-27 02:41:20.554] 	op: 53 len:   1 DHCP recv ACK (5) expect ACK 16.04 
+[2026-12-27 02:41:20.554] 	op: 54 len:   4 192.168.137.1 16.05 
+[2026-12-27 02:41:20.555] 	op: 51 len:   4  16.05 
+[2026-12-27 02:41:20.556] 	op:  1 len:   4 255.255.255.0 16.05 
+[2026-12-27 02:41:20.557] 	op:  3 len:   4 192.168.137.1 16.06 
+[2026-12-27 02:41:20.557] 	op: 60 len:   9  16.06 
+[2026-12-27 02:41:20.558] 	op: 43 len:  32 
+[2026-12-27 02:41:20.558] 		PXE op:  6 len:   1 
+[2026-12-27 02:41:20.559] 		PXE op: 10 len:   4 
+[2026-12-27 02:41:20.559] 		PXE op:  9 len:  20 
+[2026-12-27 02:41:20.560] 00000000  52 61 73 70 62 65 72 72  79 20 50 69 20 42 6f 6f |Raspberry Pi Boo|
+[2026-12-27 02:41:20.560] 00000010  74 ff 42 0d                                      |t.B.            |
+[2026-12-27 02:41:20.560] 
+[2026-12-27 02:41:20.561] 
+[2026-12-27 02:41:20.561]  16.08 
+[2026-12-27 02:41:20.562] 	op: 66 len:  13 192.168.137.1 16.89 [66]: 192.168.137.1
+[2026-12-27 02:41:20.562]  16.09 
+[2026-12-27 02:41:20.562] 	op: 67 len:  12  16.09 
+[2026-12-27 02:41:20.714]  16.67 DHCP src: b0:25:aa:70:ac:a4 192.168.137.1
+[2026-12-27 02:41:20.716]  16.69 YI_ADDR 192.168.137.100
+[2026-12-27 02:41:20.718]  16.71 SI_ADDR 192.168.137.1
+[2026-12-27 02:41:20.719]  16.17 OPTIONS:-
+[2026-12-27 02:41:20.721] 	op: 53 len:   1 DHCP recv ACK (5) expect ACK 16.18 
+[2026-12-27 02:41:20.723] 	op: 54 len:   4 192.168.137.1 16.18 
+[2026-12-27 02:41:20.725] 	op: 51 len:   4  16.18 
+[2026-12-27 02:41:20.728] 	op:  1 len:   4 255.255.255.0 16.18 
+[2026-12-27 02:41:20.730] 	op:  3 len:   4 192.168.137.1 16.19 
+[2026-12-27 02:41:20.731] 	op: 60 len:   9  16.19 
+[2026-12-27 02:41:20.733] 	op: 43 len:  32 
+[2026-12-27 02:41:20.734] 		PXE op:  6 len:   1 
+[2026-12-27 02:41:20.736] 		PXE op: 10 len:   4 
+[2026-12-27 02:41:20.737] 		PXE op:  9 len:  20 
+[2026-12-27 02:41:20.739] 00000000  52 61 73 70 62 65 72 72  79 20 50 69 20 42 6f 6f |Raspberry Pi Boo|
+[2026-12-27 02:41:20.741] 00000010  74 ff 42 0d                                      |t.B.            |
+[2026-12-27 02:41:20.743] 
+[2026-12-27 02:41:20.745] 
+[2026-12-27 02:41:20.746]  16.21 
+[2026-12-27 02:41:20.747] 	op: 66 len:  13 192.168.137.1 16.20 [66]: 192.168.137.1
+[2026-12-27 02:41:20.750]  16.22 
+[2026-12-27 02:41:20.753] 	op: 67 len:  12  16.22 
+[2026-12-27 02:41:20.756]  16.26 ARP 192.168.137.1 b0:25:aa:70:ac:a4
+[2026-12-27 02:41:20.760]  16.30 NET 192.168.137.100 255.255.255.0 gw 0.0.0.0 tftp 192.168.137.1
+[2026-12-27 02:41:20.763]  16.23 RX: 148 IP: 0 IPV4: 77 MAC: 23 UDP: 21 UDP RECV: 3 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.767]  16.24 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/start4.elf
+[2026-12-27 02:41:20.770] 
+[2026-12-27 02:41:20.774]  16.25 RX: 148 IP: 0 IPV4: 77 MAC: 23 UDP: 21 UDP RECV: 3 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.777]  16.26 RX: 149 IP: 0 IPV4: 78 MAC: 24 UDP: 22 UDP RECV: 4 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.780]  16.26 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/config.txt
+[2026-12-27 02:41:20.783] 
+[2026-12-27 02:41:20.785]  16.27 RX: 149 IP: 0 IPV4: 78 MAC: 24 UDP: 22 UDP RECV: 4 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.789]  16.28 TFTP: complete 995
+[2026-12-27 02:41:20.792]  16.28 RX: 151 IP: 0 IPV4: 80 MAC: 26 UDP: 24 UDP RECV: 6 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.796]  16.91 Read 63be949b/config.txt bytes      995 hnd 0x0
+[2026-12-27 02:41:20.891]  16.37 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/pieeprom.sig
+[2026-12-27 02:41:20.893] 
+[2026-12-27 02:41:20.896]  16.37 RX: 151 IP: 0 IPV4: 80 MAC: 26 UDP: 24 UDP RECV: 6 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.898]  16.85 TFTP 1: File not found: 63be949b/pieeprom.sig 
+[2026-12-27 02:41:20.900]  16.38 RX: 152 IP: 0 IPV4: 81 MAC: 27 UDP: 25 UDP RECV: 7 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.901]  16.39 Read 63be949b/pieeprom.upd failed
+[2026-12-27 02:41:20.903]  16.39 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/recover4.elf
+[2026-12-27 02:41:20.904] 
+[2026-12-27 02:41:20.906]  16.40 RX: 152 IP: 0 IPV4: 81 MAC: 27 UDP: 25 UDP RECV: 7 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.907]  16.17 TFTP 1: File not found: 63be949b/recover4.elf 
+[2026-12-27 02:41:20.909]  16.41 RX: 157 IP: 0 IPV4: 84 MAC: 28 UDP: 26 UDP RECV: 8 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.910]  16.42 Read 63be949b/recover4.elf failed
+[2026-12-27 02:41:20.912]  16.43 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/recovery.elf
+[2026-12-27 02:41:20.913] 
+[2026-12-27 02:41:20.914]  16.43 RX: 165 IP: 0 IPV4: 88 MAC: 28 UDP: 26 UDP RECV: 8 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.915]  16.48 TFTP 1: File not found: 63be949b/recovery.elf 
+[2026-12-27 02:41:20.916]  16.45 RX: 166 IP: 0 IPV4: 89 MAC: 29 UDP: 27 UDP RECV: 9 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:20.917]  16.45 Read 63be949b/recovery.elf failed
+[2026-12-27 02:41:20.918]  16.46 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/start4.elf
+[2026-12-27 02:41:20.920] 
+[2026-12-27 02:41:20.921]  16.46 RX: 166 IP: 0 IPV4: 89 MAC: 29 UDP: 27 UDP RECV: 9 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.661]  18.23 TFTP: complete 2298560
+[2026-12-27 02:41:22.664]  18.23 RX: 199 IP: 0 IPV4: 122 MAC: 61 UDP: 58 UDP RECV: 40 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.666]  18.43 Read 63be949b/start4.elf bytes  2298560 hnd 0x0
+[2026-12-27 02:41:22.779]  18.32 TFTP_GET: b0:25:aa:70:ac:a4 192.168.137.1 63be949b/fixup4.dat
+[2026-12-27 02:41:22.781] 
+[2026-12-27 02:41:22.783]  18.32 RX: 199 IP: 0 IPV4: 122 MAC: 61 UDP: 58 UDP RECV: 40 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.784]  18.34 TFTP: complete 5512
+[2026-12-27 02:41:22.786]  18.34 RX: 204 IP: 0 IPV4: 127 MAC: 66 UDP: 63 UDP RECV: 45 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.787]  18.50 Read 63be949b/fixup4.dat bytes     5512 hnd 0x0
+[2026-12-27 02:41:22.789]  18.55 0x00d03114 0x00000000 0x00003fff
+[2026-12-27 02:41:22.790]  18.58 MEM GPU: 128 ARM: 896 TOTAL: 1024
+[2026-12-27 02:41:22.875]  18.55 Firmware: 465206a286cc1a7b13c2e86bc199f74dde7a8309 Sep  7 2026 10:23:43
+[2026-12-27 02:41:22.907]  18.93 Starting start4.elf @ 0xfec00200 partition -1
+[2026-12-27 02:41:22.923]  18.51 Stopping network
+[2026-12-27 02:41:22.967]  18.51 RX: 204 IP: 0 IPV4: 127 MAC: 66 UDP: 63 UDP RECV: 45 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.969]  18.52 RX: 204 IP: 0 IPV4: 127 MAC: 66 UDP: 63 UDP RECV: 45 IP_CSUM_ERR: 0 UDP_CSUM_ERR: 0
+[2026-12-27 02:41:22.971]  18.54 GENET STOP: 0
+[2026-12-27 02:41:22.972]  18.54 XHCI-STOP
+[2026-12-27 02:41:22.973]  18.54 xHC0 ver: 256 HCS: 05000420 fc000031 00e70004 HCC: 002841eb
+[2026-12-27 02:41:22.974]  18.55 USBSTS 18
+[2026-12-27 02:41:22.975]  18.55 PCI0 reset
+[2026-12-27 02:41:23.015]  18.60 +
+[2026-12-27 02:41:26.918] !K
+[2026-12-27 02:41:27.183] ======================================
+[2026-12-27 02:41:27.184] [KALEOS v1.0] INITIALIZING SYSTEM
+[2026-12-27 02:41:27.184] [KALEOS-BUILD] sha=unknown board=rpi4
+[2026-12-27 02:41:27.185] Target: Custom Hardware (MIDR: 0x410FD083, Part: 0xD08)
+[2026-12-27 02:41:27.185] Hardware Discovery: FDT is Active at 0x2EFF1C00
+[2026-12-27 02:41:27.185] ======================================
+[2026-12-27 02:41:27.186] 
+[2026-12-27 02:41:27.186]  _  __     _      _      ______ ____   _____ 
+[2026-12-27 02:41:27.187]  | |/ /    / \    | |    |  ____/ __ \ / ____|
+[2026-12-27 02:41:27.187]  | ' /    / _ \   | |    | |__ | |  | | (___  
+[2026-12-27 02:41:27.187]  |  <    / ___ \  | |    |  __|| |  | |\___ \ 
+[2026-12-27 02:41:27.188]  | . \  / /   \ \ | |____| |___| |__| |____) |
+[2026-12-27 02:41:27.188]  |_|\_\/_/     \_\|______|______\____/|_____/ 
+[2026-12-27 02:41:27.189]  [ KALEOS v1.0-BETA - AArch64 Pure Microkernel | Rust EL1 ]
+[2026-12-27 02:41:27.190] ==================================================================
+[2026-12-27 02:41:27.190] [DeviceInfo] Parsing FDT at 0x2eff1c00...
+[2026-12-27 02:41:27.191] [DeviceInfo] CPU 0 enable-method: spin-table
+[2026-12-27 02:41:27.191] [DeviceInfo] CPU 0 cpu-release-addr: 0xd8
+[2026-12-27 02:41:27.191] [DeviceInfo] CPU 1 enable-method: spin-table
+[2026-12-27 02:41:27.192] [DeviceInfo] CPU 1 cpu-release-addr: 0xe0
+[2026-12-27 02:41:27.193] [DeviceInfo] CPU 2 enable-method: spin-table
+[2026-12-27 02:41:27.193] [DeviceInfo] CPU 2 cpu-release-addr: 0xe8
+[2026-12-27 02:41:27.193] [DeviceInfo] CPU 3 enable-method: spin-table
+[2026-12-27 02:41:27.194] [DeviceInfo] CPU 3 cpu-release-addr: 0xf0
+[2026-12-27 02:41:27.194] [DeviceInfo] FDT Memory Bank 0: 0x0..0x38000000 (896 MB)
+[2026-12-27 02:41:27.195] [DeviceInfo] FDT Memory Bank 1: 0x40000000..0xFC000000 (3008 MB)
+[2026-12-27 02:41:27.195] [DeviceInfo] FDT Memory Bank 2: 0x100000000..0x180000000 (2048 MB)
+[2026-12-27 02:41:27.195] [DeviceInfo] FDT Memory Bank 3: 0x180000000..0x200000000 (2048 MB)
+[2026-12-27 02:41:27.196] [DeviceInfo] Discovery Complete:
+[2026-12-27 02:41:27.196]   - Memory: 0x0 (8000 MB)
+[2026-12-27 02:41:27.197]   - CPUs:   4 (PSCI: false)
+[2026-12-27 02:41:27.197]     Core 1: release-addr = 0xe0
+[2026-12-27 02:41:27.197]     Core 2: release-addr = 0xe8
+[2026-12-27 02:41:27.198]     Core 3: release-addr = 0xf0
+[2026-12-27 02:41:27.198]   - UART:   0xfe201000
+[2026-12-27 02:41:27.199]   - GIC:    Dist=0xff841000, Redist=0xff842000
+[2026-12-27 02:41:27.199]   - TSENS:  0xfd5d2000
+[2026-12-27 02:41:27.200] [DeviceInfo] ???? Physical Memory Discovered: 8000 MB (Base: 0x0)
+[2026-12-27 02:41:27.200] [HAL] Hardware Abstraction Layer initialized with dynamic device map.
+[2026-12-27 02:41:27.200] [PHASE 1] HAL: Hardware Discovery initialized via FDT.
+[2026-12-27 02:41:27.201] [PHASE 2] MEMORY: Initializing Hardware-Aware Dynamic Physical Memory Manager.
+[2026-12-27 02:41:27.201] [MEMORY] ???? Initializing Hardware-Aware Dynamic Memory Manager...
+[2026-12-27 02:41:27.202] [MEMORY] Detected Board Hardware RAM: 8000 MB (Base: 0x0)
+[2026-12-27 02:41:27.202] [MEMORY] Zone 1 (Primary Low-Memory Pool): 0x6000000..0x20E00000 (430 MB) [PSTORE: 0x20E00000..0x21000000]
+[2026-12-27 02:41:27.202] [Buddy] Global instance active: 0x6000000 (430 MB)
+[2026-12-27 02:41:27.203] [Buddy] 108544 pages free across 53 max-order blocks (frag: 0%)
+[2026-12-27 02:41:27.203] [MEMORY] Zone 2 (Reclaimed Low-RAM Gap): 0x28000000..0x38000000 (256 MB)
+[2026-12-27 02:41:27.204] [Buddy] Extended pool: 0x28000000..0x38000000 (+256 MB, total: 686 MB, free: 680 MB)
+[2026-12-27 02:41:27.204] [MEMORY] Zone 3 (Extended Board High-RAM): 0x72000000..0xF8000000 (2144 MB) [AI Model Pool Rezerve: 0x40000000..0x72000000 (800 MB)]
+[2026-12-27 02:41:27.204] [Buddy] Extended pool: 0x72000000..0xF8000000 (+2144 MB, total: 2830 MB, free: 2824 MB)
+[2026-12-27 02:41:27.205] [MEMORY] Zone 4 (Upper High-RAM 4GB-8GB): 0x100000000..0x1F4000000 (3904 MB)
+[2026-12-27 02:41:27.231] [Buddy] Extended pool: 0x100000000..0x1F4000000 (+3904 MB, total: 6734 MB, free: 6728 MB)
+[2026-12-27 02:41:27.272] [MEMORY] Sayfa referans tablosu: 2048000 sayfa, 4096 KB
+[2026-12-27 02:41:27.275] [MEMORY] [OK] Dynamic Memory Self-Correction Complete. Total Managed: 6734 MB, Free: 6724 MB.
+[2026-12-27 02:41:27.277] [PHASE 3] MMU: Activating hardware page translation and memory protection.
+[2026-12-27 02:41:27.279] [MMU] Mapping RAM (Identity + High)...
+[2026-12-27 02:41:27.496] [MMU] Mapping Peripherals...
+[2026-12-27 02:41:27.500] [MMU] Mapping Framebuffer (NNC 128MB VideoCore Carveout)...
+[2026-12-27 02:41:27.502] [MMU] Mapping GPU & Generic DMA Region (NNC)...
+[2026-12-27 02:41:27.503] [MMU] Activating Page Tables...
+[2026-12-27 02:41:27.507] [MMU] Virtual Memory Active.
+[2026-12-27 02:41:27.511] [BLACKBOX] PSTORE aktif @ 0x20E00000 | boot_seq=134 | prev_clean=1 | prev_reason=1 | prev_pm_rsts=0x00000000 | prev_log=42501 B | prev_uptime=745952 ms
+[2026-12-27 02:41:27.513] [SHM] Global Shared Memory Pool (48MB) ready at 0x21000000
+[2026-12-27 02:41:27.516] [Heap] Slab/Slub + Buddy hibrit allocator aktiflestiriliyor...
+[2026-12-27 02:41:27.517] [SLAB] Slab / Slub allocator motoru baslatiliyor...
+[2026-12-27 02:41:27.518] [SLAB] Heap sanal aralik: 0xFFFF00008E000000 - 0xFFFF000090000000
+[2026-12-27 02:41:27.519] [SLAB] 8 boyut sinifi aktif: 16B, 32B, 64B, 128B, 256B, 512B, 1KB, 2KB
+[2026-12-27 02:41:27.520] [SLAB] Buddy entegrasyonu: talep uzerine 4KB sayfa, otomatik geri donusum.
+[2026-12-27 02:41:27.522] [Heap] Dinamik bellek mimarisi guvence altina alindi.
+[2026-12-27 02:41:27.523] [OOM-SENTINEL] Proaktif Bellek Kalkani ve Haydut Gorev Avcisi Aktif (Esikler: Dusuk=32MB, Kritik=16MB, GorevKotasi=64MB).
+[2026-12-27 02:41:27.524] [EXC] Vector Table installed at 0xFFFF000000080800 (High VA)
+[2026-12-27 02:41:27.525] [PHASE 4] GIC: Interrupt controller and registered IPI/IRQ routing initialized.
+[2026-12-27 02:41:27.526] [GICv2] GIC Distributor & CPU Interface initialized on Core 0
+[2026-12-27 02:41:27.527] [PHASE 6] SECURITY: Security Enclave Co-Processor initialized.
+[2026-12-27 02:41:27.528] [RNG] Broadcom BCM2711 Hardware TRNG (iProc RNG200) initialized at 0xFE104000.
+[2026-12-27 02:41:27.529] [CAP][WARN] Donanimsal RNDR destegi yok (RPi4 tespit edildi). BCM2711 HW RNG kullaniliyor.
+[2026-12-27 02:41:27.532] [CAP] BCM2711 HW TRNG Aktif: 256-bit fiziksel termal entropi ile HMAC Master Secret olusturuldu.
+[2026-12-27 02:41:27.535] [CAP]: HMAC Master Secret initialized with runtime entropy.
+[2026-12-27 02:41:27.539] [CRYPTO_HW] Secure Enclave hardware co-processor protected via MmioGuard at 0x8D000000.
+[2026-12-27 02:41:27.542] [AUDIO][PINMUX] GPIO 40/41 ve 12/13 Alt0 (PWM), saat 10.8 MHz (calisiyor=true, alt0=true); surucu EL0 audio_service icinde.
+[2026-12-27 02:41:27.545] [PHASE 7] VFS: Capability-based Virtual File System initialized.
+[2026-12-27 02:41:27.548] [Watchdog] Autonomous Surveillance System Active.
+[2026-12-27 02:41:27.551] [DriverOrchestrator] Unified Driver Management Layer Active.
+[2026-12-27 02:41:27.554] [IPC] High-performance message ports initialized (O(1) mode)
+[2026-12-27 02:41:27.557] [Storage] SDHCI delegated to EL0 Storage Service (PID 4, Core 1).
+[2026-12-27 02:41:27.560] [VFS]: Decoupling Internal Drivers. Directing all VFS requests to EL0 Storage Service (PID 4) via VFS Proxy.
+[2026-12-27 02:41:27.564] [PCIe] Initializing BCM2711 PCIe Root Complex (RPi4)...
+[2026-12-27 02:41:27.568] [PCIe] Performing full PCIe Root Complex reset and Gen2 link training...
+[2026-12-27 02:41:27.570] [PCIe] Training PCIe Link (waiting for DL_ACTIVE, 200ms timeout)...
+[2026-12-27 02:41:27.574] [PCIe] Link UP! (Gen 2 x1 established)
+[2026-12-27 02:41:27.576] [PCIe] Triggering VideoCore VL805 firmware reload via Mailbox...
+[2026-12-27 02:41:27.629] [PCIe] VideoCore VL805 reset acknowledgment received.
+[2026-12-27 02:41:28.075] [PCIe] Bus 1, Dev 0, Func 0: Vendor=0x1106, Device=0x3483
+[2026-12-27 02:41:28.079] [PCIe] Detected VIA Labs VL805 USB 3.0 Host Controller!
+[2026-12-27 02:41:28.083] [PCIe] VL805 Configured: BAR0=0xF8000004, Command=0x100146
+[2026-12-27 02:41:28.086] [PCIe] MISC_CTRL: 0x88003400 -> 0x88003400
+[2026-12-27 02:41:28.090] [PCIe] HARD_DEBUG: 0x00200000 -> 0x00000000
+[2026-12-27 02:41:28.092] [PCIe] RC LNKCTL: 0x0000 -> 0x0000
+[2026-12-27 02:41:28.095] [PCIe] RC DEVCTL2: 0x0000 -> 0x0000
+[2026-12-27 02:41:28.096] [PCIe] VL805 LNKCTL@0xC4: 0x0043 -> 0x0040
+[2026-12-27 02:41:28.097] [PCIe] xHCI MMIO Smoke Test: CAPLENGTH=0x20, HCSPARAMS1=0x05000420
+[2026-12-27 02:41:28.098] [PCIe] BCM2711 PCIe Root Complex setup complete. VL805 MMIO active at 0xF8000000
+[2026-12-27 02:41:28.099] [PCIe] BCM2711 PCIe Gen2 Link & VL805 Initialized successfully.
+[2026-12-27 02:41:28.100] [PHASE 8] Power: Governor dynamic voltage/frequency scaling active.
+[2026-12-27 02:41:28.101] [THERMAL] Backend: BCM2711 VideoCore VI Mailbox (0xFE00B880) + AVS_RO TSENS @ 0xfd5d2000 [ACTIVE]
+[2026-12-27 02:41:28.102] [Watchdog] BCM2711 Hardware PM Watchdog disarmed.
+[2026-12-27 02:41:28.103] [HARDWARE] RPi4 Board Revision: 0x00D03114 (Raspberry Pi 4 Model B - 8192MB RAM)
+[2026-12-27 02:41:28.103] [HARDWARE] RPi4 Hardware Serial: 0x1000000063BE949B
+[2026-12-27 02:41:28.104] [HARDWARE] RPi4 ARM CPU Clock: 600 MHz
+[2026-12-27 02:41:28.104] [HARDWARE] RPi4 SoC Temperature: 50.5 'C
+[2026-12-27 02:41:28.105] [KALE_POWER] Transition: Conservative -> BatterySaver
+[2026-12-27 02:41:28.107] [SCMI] Domain 0: 600MHz @ 800mV (mailbox: local-only)
+[2026-12-27 02:41:28.108] [KALE_POWER] DVFS BCM2711 HW Clock Settled: 600 MHz (Target: 600 MHz)
+[2026-12-27 02:41:28.109] [KALE_POWER] DVFS: Throttled to 600MHz @ 0.80V
+[2026-12-27 02:41:28.109] [PHASE 9] Task: Bootstrapping EL0 system services and shell.
+[2026-12-27 02:41:28.110] 
+[2026-12-27 02:41:28.110] [BOOT] --- System Services Bootstrap Begun ---
+[2026-12-27 02:41:28.111] [REGISTRY] kaleos.kernel -> PID 0 (nesil 1)
+[2026-12-27 02:41:28.111] [REGISTRY] kaleos.watchdog -> PID 2 (nesil 2)
+[2026-12-27 02:41:28.112] [LOCKLESS] Task 1 assigned to Core 0
+[2026-12-27 02:41:28.112] [REGISTRY] kaleos.registry -> PID 1 (nesil 3)
+[2026-12-27 02:41:28.112] [System] ServiceRegistry (PID 1) SEALED and PROTECTED.
+[2026-12-27 02:41:28.119] [LOCKLESS] Task 4 assigned to Core 3
+[2026-12-27 02:41:28.119] [REGISTRY] kaleos.storage -> PID 4 (nesil 4)
+[2026-12-27 02:41:28.120] [System] Standalone EL0 Storage Service loaded (PID 4, Core 3).
+[2026-12-27 02:41:28.484] [WIFI][PINMUX] GPIO 34..39 Alt3 (SDIO) hazir; surucu EL0 network_service icinde.
+[2026-12-27 02:41:28.485] [LOCKLESS] Task 5 assigned to Core 2
+[2026-12-27 02:41:28.486] [REGISTRY] kaleos.net -> PID 5 (nesil 5)
+[2026-12-27 02:41:28.488] [REGISTRY] kaleos.wifi -> PID 5 (nesil 6)
+[2026-12-27 02:41:28.489] [System] Pure EL0 Network Service loaded (PID 5, Core 2, BCM2711 GENET + CYW43455 SDIO).
+[2026-12-27 02:41:28.490] [REGISTRY] kaleos.egse -> PID 32 (nesil 7)
+[2026-12-27 02:41:28.491] [System] Pure EL0 EGSE Flight Telemetry Service loaded (PID 32, Core 1).
+[2026-12-27 02:41:28.492] [Supervision] Registered 'storage_service' (PID 4, Tier: Driver, Strategy: RestForOne, Deps: 0).
+[2026-12-27 02:41:28.493] [LOCKLESS] Task 2 assigned to Core 0
+[2026-12-27 02:41:28.494] [Watchdog] Watchdog supervision thread spawned (PID 2, Priority 240).
+[2026-12-27 02:41:28.494] [Supervision] Registered 'network_service' (PID 5, Tier: Platform, Strategy: OneForOne, Deps: 0).
+[2026-12-27 02:41:28.494] [Supervision] Registered 'egse_service' (PID 32, Tier: Platform, Strategy: OneForOne, Deps: 0).
+[2026-12-27 02:41:28.495] [LOCKLESS] Task 14 assigned to Core 3
+[2026-12-27 02:41:28.496] [REGISTRY] kaleos.echo -> PID 14 (nesil 8)
+[2026-12-27 02:41:28.496] [System] IPC Echo Server (PID 14, Core 3) initialized.
+[2026-12-27 02:41:28.497] [LOCKLESS] Task 15 assigned to Core 3
+[2026-12-27 02:41:28.497] [REGISTRY] kaleos.ipc_bench -> PID 15 (nesil 9)
+[2026-12-27 02:41:28.497] [System] IPC Benchmark Client (PID 15, Core 3) initialized.
+[2026-12-27 02:41:28.498] [BOOT] --- System Services Bootstrap Completed ---
+[2026-12-27 02:41:28.498] 
+[2026-12-27 02:41:28.499] [PHASE 9] Task: System services bootstrap completed.
+[2026-12-27 02:41:28.499] [PHASE 10] TESTING: Final system sanity check before scheduling.
+[2026-12-27 02:41:28.500] 
+[2026-12-27 02:41:28.500] ==================================================
+[2026-12-27 02:41:28.501] [ KALEOS KERNEL RECOVERY & DMA INTEGRATION TEST ]
+[2026-12-27 02:41:28.501] ==================================================
+[2026-12-27 02:41:28.502] [TEST] 1. Syscall Firewall (test_unauthorized_map_mem)...
+[2026-12-27 02:41:28.502] [SYSCALL][SECURITY] MapMem DENIED for PID 199: no valid signed capability covering phys 0xfe200000..0xfe201000
+[2026-12-27 02:41:28.502] [SYSCALL][SECURITY] MapMem DENIED for PID 199: no valid signed capability covering phys 0xfe200000..0xfe201000
+[2026-12-27 02:41:28.503] [SYSCALL][SECURITY] MapMem DENIED for PID 199: no valid signed capability covering phys 0x0..0x1000
+[2026-12-27 02:41:28.503] [SYSCALL][SECURITY] MapMem DENIED: unaligned phys 0xfe200001 or size 4096
+[2026-12-27 02:41:28.504] [SYSCALL][SECURITY] MapMem DENIED for PID 199: no valid signed capability covering phys 0xfe205000..0xfe206000
+[2026-12-27 02:41:28.504] OK     [OK] (Syscall Firewall successfully verified handle_map_mem zero-trust bounds)
+[2026-12-27 02:41:28.504] [TEST] 2. Port IPC Ping-Pong (test_port_ipc_clean_exchange)...
+[2026-12-27 02:41:28.505] OK     [OK] (Clean O(1) Task-local IPC Ping-Pong without deadlock)
+[2026-12-27 02:41:28.506] [TEST] 3. DMA Allocator BitMap Recovery (test_dma_alloc_and_free)...
+[2026-12-27 02:41:28.506] OK     [OK] (DMA page successfully allocated and reclaimed via BitMap)
+[2026-12-27 02:41:28.507] [TEST] 4. Hardware Capability Isolation (test_unauthorized_request_capability)...
+[2026-12-27 02:41:28.507] [CAP][SECURITY] Denied RequestCapability for hardware resource from sandboxed/unprivileged PID 199
+[2026-12-27 02:41:28.507] OK     [OK] (Hardware capability isolation successfully blocked unprivileged PID 199)
+[2026-12-27 02:41:28.508] [TEST] 5. IPC V2 Cache Invalidation on Revocation (test_ipc_cache_revocation_invalidation)...
+[2026-12-27 02:41:28.508] [CAP][REVOKE] Revoked derived cap Index 10376, Gen 1 from task PID 188
+[2026-12-27 02:41:28.509] OK     [OK] (IPC V2 cap_cache successfully invalidated and anti-race generation invariant verified)
+[2026-12-27 02:41:28.509] [TEST] 6. System Capabilities Strict Verification...
+[2026-12-27 02:41:28.510] [VMO] Destroyed VMO test_vmo (Handle Handle(4295000066), Size: 4096 bytes, Order: 0)
+[2026-12-27 02:41:28.510] OK     [OK] (All system-generated capabilities pass strict cryptographic verification)
+[2026-12-27 02:41:28.510] [TEST] 7. VMO Pre-existing Mapping Guard & Rollback Preservation...
+[2026-12-27 02:41:28.511] [VMO][SECURITY] Denied VMO map: VA 0x20000000 is already mapped (pre-existing collision)
+[2026-12-27 02:41:28.511] [VMO] Destroyed VMO collision_vmo (Handle Handle(4295000066), Size: 8192 bytes, Order: 1)
+[2026-12-27 02:41:28.512] OK     [OK] (VMO rejects pre-existing collision and preserves original mappings)
+[2026-12-27 02:41:28.512] [TEST] 8. DMA Alloc/Free Symmetry for Privileged and Unprivileged Tasks...
+[2026-12-27 02:41:28.513] [DMA] ??? ALLOC: task=5 phys=0x24100000 size=4096 gen=1
+[2026-12-27 02:41:28.513] [SYSCALL] ??? AllocDma OK: pid=5 pa=0x24100000 va=0x50000000 size=4096 gen_handle=1
+[2026-12-27 02:41:28.513] [SYSCALL] DmaFree: ref=0x24100000
+[2026-12-27 02:41:28.514] [DMA] ??? VALIDATE: gen_handle=605028352 out of range
+[2026-12-27 02:41:28.514] [DMA] ??? FREE: phys_addr=0x24100000 (size=4096)
+[2026-12-27 02:41:28.515] [SYSCALL] ??? DmaFree tracker deallocated by phys: pid=5 pa=0x24100000 (total_alloc now: 0)
+[2026-12-27 02:41:28.829] [SYSCALL] ??? DmaFree completed: pid=5 pa=0x24100000 size=4096 user_va=0x50000000
+[2026-12-27 02:41:28.832] [DMA] ??? ALLOC: task=180 phys=0x24100000 size=4096 gen=1
+[2026-12-27 02:41:28.841] [SYSCALL] ??? AllocDma OK: pid=180 pa=0x24100000 va=0x50000000 size=4096 gen_handle=1
+[2026-12-27 02:41:28.845] [SYSCALL] DmaFree: ref=0x1
+[2026-12-27 02:41:28.849] [DMA] ??? FREE: gen_handle=1 (phys=0x24100000, size=4096)
+[2026-12-27 02:41:28.853] [SYSCALL] ??? DmaFree tracker deallocated by handle: pid=180 handle=1 (total_alloc now: 0)
+[2026-12-27 02:41:28.855] [SYSCALL] ??? DmaFree completed: pid=180 pa=0x24100000 size=4096 user_va=0x50000000
+[2026-12-27 02:41:28.859] [DMA] ??? ALLOC: task=5 phys=0x24100000 size=4096 gen=2
+[2026-12-27 02:41:28.863] [SYSCALL] ??? AllocDma OK: pid=5 pa=0x24100000 va=0x50000000 size=4096 gen_handle=2
+[2026-12-27 02:41:28.867] OK     [OK] (DMA alloc/free symmetry verified for both physical addresses and generation handles)
+[2026-12-27 02:41:28.869] [TEST] 9. DMA Multi-Allocation Dynamic VA Window Test...
+[2026-12-27 02:41:28.870] [DMA] ??? ALLOC: task=181 phys=0x24100000 size=4096 gen=1
+[2026-12-27 02:41:28.876] [SYSCALL] ??? AllocDma OK: pid=181 pa=0x24100000 va=0x50000000 size=4096 gen_handle=1
+[2026-12-27 02:41:28.880] [DMA] ??? ALLOC: task=181 phys=0x24101000 size=8192 gen=2
+[2026-12-27 02:41:28.884] [SYSCALL] ??? AllocDma OK: pid=181 pa=0x24101000 va=0x50001000 size=8192 gen_handle=2
+[2026-12-27 02:41:28.886] [DMA] ??? ALLOC: task=181 phys=0x24103000 size=4096 gen=3
+[2026-12-27 02:41:28.889] [SYSCALL] ??? AllocDma OK: pid=181 pa=0x24103000 va=0x50003000 size=4096 gen_handle=3
+[2026-12-27 02:41:28.891] [SYSCALL] DmaFree: ref=0x2
+[2026-12-27 02:41:28.894] [DMA] ??? FREE: gen_handle=2 (phys=0x24101000, size=8192)
+[2026-12-27 02:41:28.896] [SYSCALL] ??? DmaFree tracker deallocated by handle: pid=181 handle=2 (total_alloc now: 8192)
+[2026-12-27 02:41:28.900] [SYSCALL] ??? DmaFree completed: pid=181 pa=0x24101000 size=8192 user_va=0x50001000
+[2026-12-27 02:41:28.903] [DMA] ??? ALLOC: task=181 phys=0x24101000 size=4096 gen=4
+[2026-12-27 02:41:28.904] [SYSCALL] ??? AllocDma OK: pid=181 pa=0x24101000 va=0x50001000 size=4096 gen_handle=4
+[2026-12-27 02:41:28.905] [SYSCALL] DmaFree: ref=0x1
+[2026-12-27 02:41:28.908] [DMA] ??? FREE: gen_handle=1 (phys=0x24100000, size=4096)
+[2026-12-27 02:41:28.912] [SYSCALL] ??? DmaFree tracker deallocated by handle: pid=181 handle=1 (total_alloc now: 8192)
+[2026-12-27 02:41:28.917] [SYSCALL] ??? DmaFree completed: pid=181 pa=0x24100000 size=4096 user_va=0x50000000
+[2026-12-27 02:41:28.920] [SYSCALL] DmaFree: ref=0x3
+[2026-12-27 02:41:28.922] [DMA] ??? FREE: gen_handle=3 (phys=0x24103000, size=4096)
+[2026-12-27 02:41:28.925] [SYSCALL] ??? DmaFree tracker deallocated by handle: pid=181 handle=3 (total_alloc now: 4096)
+[2026-12-27 02:41:28.929] [SYSCALL] ??? DmaFree completed: pid=181 pa=0x24103000 size=4096 user_va=0x50003000
+[2026-12-27 02:41:28.932] [SYSCALL] DmaFree: ref=0x4
+[2026-12-27 02:41:28.936] [DMA] ??? FREE: gen_handle=4 (phys=0x24101000, size=4096)
+[2026-12-27 02:41:28.939] [SYSCALL] ??? DmaFree tracker deallocated by handle: pid=181 handle=4 (total_alloc now: 0)
+[2026-12-27 02:41:28.941] [SYSCALL] ??? DmaFree completed: pid=181 pa=0x24101000 size=4096 user_va=0x50001000
+[2026-12-27 02:41:28.945] OK     [OK] (DMA multi-allocation dynamic non-overlapping VA window verified)
+[2026-12-27 02:41:28.948] [TEST] 10. IPC V2 Sender Authorization Boundary Test...
+[2026-12-27 02:41:28.951] OK     [OK] (IPC V2 fine-grained service authorization and negative firewall verified)
+[2026-12-27 02:41:28.955] [TEST] 11. IPC V2 invalid receive buffer preserves messages...
+[2026-12-27 02:41:28.959] OK     [OK] (Invalid IPC V2 receive buffer leaves fast slot and queue intact)
+[2026-12-27 02:41:28.963] [TEST] 12. Dynamic-PID driver service lifecycle...
+[2026-12-27 02:41:28.966] [REGISTRY][SECURITY] PID 180 servis 0x07CA13E30DD5913E icin yetkisiz tescil denedi
+[2026-12-27 02:41:28.969] [REGISTRY][SECURITY] PID 181 servis 0x07CA13E30DD5913E icin yetkisiz tescil denedi
+[2026-12-27 02:41:28.972] [REGISTRY][SECURITY] PID 181 servis 0x378366F7C21EE5DF icin yetkisiz tescil denedi
+[2026-12-27 02:41:28.976] [REGISTRY] PID 181 sonlandi, 1 servis kaydi dusuruldu
+[2026-12-27 02:41:28.980] [REGISTRY][SECURITY] PID 181 servis 0x07CA13E30DD5913E icin yetkisiz tescil denedi
+[2026-12-27 02:41:28.984] [REGISTRY] PID 181 sonlandi, 1 servis kaydi dusuruldu
+[2026-12-27 02:41:28.987] OK     [OK] (Dynamic-PID driver owns its name, and loses it on exit)
+[2026-12-27 02:41:28.991] [TEST] 13. .kale manifest capabilities...
+[2026-12-27 02:41:28.995] OK     [OK] (.kale apps get what the manifest asks, never hardware)
+[2026-12-27 02:41:28.999] [TEST] 14. Exited native task returns its memory...
+[2026-12-27 02:41:29.002] [REAPER] PID 188 bellegi geri verildi, bos: 6738244 KB
+[2026-12-27 02:41:29.006] [REAPER] PID 186 bellegi geri verildi, bos: 6738244 KB
+[2026-12-27 02:41:29.009] OK     [OK] (Exited task held 436 KB, 0 KB not returned)
+[2026-12-27 02:41:29.013] ==================================================
+[2026-12-27 02:41:29.017] [ KERNEL RECOVERY & DMA VALIDATION SUCCESSFUL ]
+[2026-12-27 02:41:29.020] ==================================================
+[2026-12-27 02:41:29.023] 
+[2026-12-27 02:41:29.026] 
+[2026-12-27 02:41:29.030] [BOOT] KALEOS SISTEM STRES VE ENTEGRASYON TESTI BASLATILIYOR...
+[2026-12-27 02:41:29.033] ------------------------------------------------------------------
+[2026-12-27 02:41:29.173] [OK] MMU: Audio MMIO bolgesi (0x8E000000) basariyla muhurlendi.
+[2026-12-27 02:41:29.176] [OK] CRYPTO: Broadcom BCM2711 Donanimsal TRNG aktif (0xFE104000). Uretilen Entropi: 0x1FDDE2B1
+[2026-12-27 02:41:29.178] [INFO] CRYPTO: BCM2711 ARMv8 Kripto Uzantisi (Hardware AES) yoktur; Temiz-Oda Yazilimsal Guvenli Kripto aktiftir.
+[2026-12-27 02:41:29.180] [OK] UI: 120Hz Animasyonlu Kompozitor ve Neural Orb aktif (Userspace Proxy).
+[2026-12-27 02:41:29.182] [INFO] VM: KALE_VM Guvenlik kafesi testi hazirlaniyor...
+[2026-12-27 02:41:29.184] [KALE_VM Test] Mock test senaryosu hazirlaniyor...
+[2026-12-27 02:41:29.185] [KALE_VM Test] Guvenlik ve Izolasyon Sinir Testi Baslatiliyor...
+[2026-12-27 02:41:29.187] [KALE_VM] Secure Container Yuklendi: FROM_BYTES (Boyut: 51 bayt)
+[2026-12-27 02:41:29.189] [KALE_VM Test] BASARILI: Guvenlik kafesi sinir ihlalini yakaladi ve engelledi.
+[2026-12-27 02:41:29.190] [KALE_VM Benchmark] Izolasyon Gecis Gecikmesi: 1 Ticks
+[2026-12-27 02:41:29.191] [INFO] AI: Animus otonom karar mekanizmasi test ediliyor...
+[2026-12-27 02:41:29.193] [OK] AI: Telemetri verisi alindi. Yuk: %0, Sicaklik: 50C
+[2026-12-27 02:41:29.194] [KALE_POWER] Transition: BatterySaver -> Performance
+[2026-12-27 02:41:29.195] [SCMI] Domain 0: 1500MHz @ 950mV (mailbox: local-only)
+[2026-12-27 02:41:29.196] [KALE_POWER] DVFS BCM2711 HW Clock Settled: 1500 MHz (Target: 1500 MHz)
+[2026-12-27 02:41:29.196] [KALE_POWER] DVFS: Boosted to 1.50GHz (BCM2711 Stock Max) @ 0.95V
+[2026-12-27 02:41:29.198] [OK] AI: Power Governor otonom performans moduna gecti.
+[2026-12-27 02:41:29.198] [INFO] AUDIO: EL0 Audio Service (PID 3) devrede.
+[2026-12-27 02:41:29.199] [INFO] STORAGE: EL0 Storage Service (PID 4) VFS Proxy devrede.
+[2026-12-27 02:41:29.200] [NET] VirtIO-Net is not available on real hardware (RPi4). Skipping smoltcp network simulation.
+[2026-12-27 02:41:29.200] [INFO] OTA: Simule edilmis Delta Yamasi uygulaniyor...
+[2026-12-27 02:41:29.201] [SECURITY][ERR] OTA Ed25519 Signature Invalid! Verification failed.
+[2026-12-27 02:41:29.201] [PENTEST] ==========================================================
+[2026-12-27 02:41:29.202] [PENTEST]       KALEOS ZERO-TRUST SECURITY PENTEST FUZZING SWEEP   
+[2026-12-27 02:41:29.202] [PENTEST] ==========================================================
+[2026-12-27 02:41:29.203] [PENTEST][CAP] Testing Capability Forgery Resistance...
+[2026-12-27 02:41:29.203] [PENTEST][CAP] Verified: 100/100 Forged Capability Tokens Safely REJECTED.
+[2026-12-27 02:41:29.203] [PENTEST][MMIO] Testing MmioGuard Boundary Violation Isolation...
+[2026-12-27 02:41:29.206] [MmioGuard][WARN] PENTEST_UART out-of-bounds read at offset 0x2000
+[2026-12-27 02:41:29.206] [MmioGuard][WARN] PENTEST_UART out-of-bounds write at offset 0x4000
+[2026-12-27 02:41:29.207] [PENTEST][MMIO] Verified: OOB MMIO accesses safely intercepted with zero crash.
+[2026-12-27 02:41:29.207] [PENTEST][SVC] Testing Syscall Parameter Boundary Robustness...
+[2026-12-27 02:41:29.207] [PENTEST][SVC] Verified: Boundary Syscall parameters handled gracefully.
+[2026-12-27 02:41:29.208] [PENTEST][OMEGA] Verified: KALE-Omega 10^18-step O(1) Jump & 0-RAM Rewind OK (State=0x7A831D0A18DA2AC2).
+[2026-12-27 02:41:29.208] [PENTEST][MATH] Verified: 5 Closed-Form O(1) Invariants Passed (CDT, MLFQ, Thermal, Q15-Trig, Buddy).
+[2026-12-27 02:41:29.208] [PENTEST] ----------------------------------------------------------
+[2026-12-27 02:41:29.209] [PENTEST] [SUCCESS] All Pentest Fuzzing Checks PASSED (0 Kernel Faults).
+[2026-12-27 02:41:29.209] [PENTEST] ==========================================================
+[2026-12-27 02:41:29.209] [PERF SLA] ==========================================================
+[2026-12-27 02:41:29.210] [PERF SLA]       KALEOS PERFORMANCE REGRESSION & SLA SUITE           
+[2026-12-27 02:41:29.210] [PERF SLA] ==========================================================
+[2026-12-27 02:41:29.210] [PERF SLA][IPC] Testing Zero-Copy Ring Buffer Latency SLA...
+[2026-12-27 02:41:29.211] [PERF SLA][IPC] Avg IPC Ring Latency: 6 cycles (0 us) | SLA Threshold: <10 us (<= 500 cycles)
+[2026-12-27 02:41:29.211] [PERF SLA][MEM] Testing Buddy Allocator 4KB Page Allocation SLA...
+[2026-12-27 02:41:29.212] [PERF SLA][MEM] Avg Frame Alloc/Free Latency: 8 cycles (SLA Threshold: 5000 cycles)
+[2026-12-27 02:41:29.213] [PERF SLA][CAP] Testing Capability Token Verification SLA...
+[2026-12-27 02:41:29.213] [PERF SLA][CAP] Avg Capability Grant Latency: 55 cycles
+[2026-12-27 02:41:29.214] [PERF SLA][CAP] Avg Capability Validation Latency: 12 cycles (SLA Threshold: 250 cycles)
+[2026-12-27 02:41:29.214] [PERF SLA] ----------------------------------------------------------
+[2026-12-27 02:41:29.214] [PERF SLA] [PASS] ALL PERFORMANCE REGRESSION SLAs MET SUCCESSFULLY.
+[2026-12-27 02:41:29.214] [PERF SLA] ==========================================================
+[2026-12-27 02:41:29.217] 
+[2026-12-27 02:41:29.220] [BENCH] ==================================================================
+[2026-12-27 02:41:29.222] [BENCH]              KALEOS HIGH-PERFORMANCE IPC PERFORMANCE SWEEP
+[2026-12-27 02:41:29.224] [BENCH] ==================================================================
+[2026-12-27 02:41:29.227] [BENCH]  Comparing Copy-Based IPC (memcpy) vs Static Zero-Copy IPC (SRB)
+[2026-12-27 02:41:29.517] [BENCH]  Cycle counts measured directly via ARM64 PMU / Monotonic Cycles.
+[2026-12-27 02:41:29.519] [BENCH] ------------------------------------------------------------------
+[2026-12-27 02:41:29.520] [BENCH]  Size       | Copy-Based (memcpy) | Static Zero-Copy   | Improvement 
+[2026-12-27 02:41:29.522] [BENCH] ------------------------------------------------------------------
+[2026-12-27 02:41:29.524] [BENCH]  64 B       |              1 cyc |              4 cyc | 0.2x faster
+[2026-12-27 02:41:29.526] [BENCH]  128 B      |              1 cyc |              3 cyc | 0.3x faster
+[2026-12-27 02:41:29.527] [BENCH]  256 B      |              2 cyc |              3 cyc | 0.6x faster
+[2026-12-27 02:41:29.528] [BENCH]  512 B      |              3 cyc |              3 cyc | 1.0x faster
+[2026-12-27 02:41:29.529] [BENCH]  1 KB       |              7 cyc |              3 cyc | 2.3x faster
+[2026-12-27 02:41:29.530] [BENCH]  2 KB       |             14 cyc |              3 cyc | 4.6x faster
+[2026-12-27 02:41:29.531] [BENCH] ------------------------------------------------------------------
+[2026-12-27 02:41:29.531] [BENCH]  Zero-Copy performance is independent of transfer size due to
+[2026-12-27 02:41:29.532] [BENCH]  KALEOS's pre-mapped Shared Memory and SPSC ring buffers.
+[2026-12-27 02:41:29.533] [BENCH] ==================================================================
+[2026-12-27 02:41:29.533] 
+[2026-12-27 02:41:29.534] ------------------------------------------------------------------
+[2026-12-27 02:41:29.534] [SUCCESS] TEST SONUCU: KALEOS EKOSISTEMI KARARLI.
+[2026-12-27 02:41:29.535] ------------------------------------------------------------------
+[2026-12-27 02:41:29.535] 
+[2026-12-27 02:41:29.536] [TEST] Starting Governor Regression Suite...
+[2026-12-27 02:41:29.536]   [1] Testing Load-Based Scaling...
+[2026-12-27 02:41:29.536] [KALE_POWER] Transition: Performance -> BatterySaver
+[2026-12-27 02:41:29.537] [SCMI] Domain 0: 600MHz @ 800mV (mailbox: local-only)
+[2026-12-27 02:41:29.537] [KALE_POWER] DVFS BCM2711 HW Clock Settled: 600 MHz (Target: 600 MHz)
+[2026-12-27 02:41:29.538] [KALE_POWER] DVFS: Throttled to 600MHz @ 0.80V
+[2026-12-27 02:41:29.538]       OK: Load-based scaling verified.
+[2026-12-27 02:41:29.539]   [2] Testing Manual State Transitions...
+[2026-12-27 02:41:29.540]       OK: Manual transitions and targets verified.
+[2026-12-27 02:41:29.540]   [3] Testing SCMI Percentage-Level Interface...
+[2026-12-27 02:41:29.541] [SCMI] Domain 0: 1000MHz @ 850mV (mailbox: local-only)
+[2026-12-27 02:41:29.542] [SCMI] Domain 0: 600MHz @ 800mV (mailbox: local-only)
+[2026-12-27 02:41:29.542] [SCMI] Domain 0: 1500MHz @ 950mV (mailbox: local-only)
+[2026-12-27 02:41:29.543] [SCMI] Domain 0: 1500MHz @ 950mV (mailbox: local-only)
+[2026-12-27 02:41:29.543]       OK: SCMI percentage interface verified.
+[2026-12-27 02:41:29.544]   [4] Testing SCMI Mailbox-Disabled Path...
+[2026-12-27 02:41:29.544] [SCMI] Domain 0: 1000MHz @ 850mV (mailbox: local-only)
+[2026-12-27 02:41:29.544]       OK: Mailbox-disabled (local atomic) path verified.
+[2026-12-27 02:41:29.545]   [5] Testing Thermal Backend Selection...
+[2026-12-27 02:41:29.545] [THERMAL] Backend: MSM TSENS @ 0x0c263000 (G3a stub: estimator fallback)
+[2026-12-27 02:41:29.545]       OK: Thermal backend selection + fallback verified.
+[2026-12-27 02:41:29.546] [THERMAL] Backend: BCM2711 VideoCore VI Mailbox (0xFE00B880) + AVS_RO TSENS @ 0xfd5d2000 [ACTIVE]
+[2026-12-27 02:41:29.546] [KALE_POWER] Transition: BatterySaver -> Performance
+[2026-12-27 02:41:29.547] [SCMI] Domain 0: 1500MHz @ 950mV (mailbox: local-only)
+[2026-12-27 02:41:29.547] [KALE_POWER] DVFS BCM2711 HW Clock Settled: 1500 MHz (Target: 1500 MHz)
+[2026-12-27 02:41:29.548] [KALE_POWER] DVFS: Boosted to 1.50GHz (BCM2711 Stock Max) @ 0.95V
+[2026-12-27 02:41:29.549] [TEST] Governor Regression Suite: PASSED.
+[2026-12-27 02:41:29.549] [PHASE 10] Sanity checks complete. All system invariants verified.
+[2026-12-27 02:41:29.550] [BOOT] Core 0 sequence sealed. Igniting Secondary Cores... (High VA)
+[2026-12-27 02:41:29.550] [TIMER] ARM64 Physical Timer muhurlendi (125Hz - 8ms Quantum).
+[2026-12-27 02:41:29.553] [Watchdog] BCM2711 Hardware PM Watchdog disarmed.
+[2026-12-27 02:41:29.557] [SMP] Detected 4 CPU(s).
+[2026-12-27 02:41:29.559] [SMP] Waking Core 1...
+[2026-12-27 02:41:29.562] [PSCI] Core 1 ignition: writing entry 0x80130 to spin-table addr 0xE0
+[2026-12-27 02:41:29.565] [PSCI] Spin-table Core 1 release addr 0xE0 verified containing 0x80130
+[2026-12-27 02:41:29.569] [EXC] Vector Table installed at 0xFFFF000000080800 (High VA)
+[2026-12-27 02:41:29.571] [SMP] Core 1 ignition signal sent.
+[2026-12-27 02:41:29.575] [SMP] Waking Core 2...
+[2026-12-27 02:41:29.578] [PSCI] Core 2 ignition: writing entry 0x80130 to spin-table addr 0xE8
+[2026-12-27 02:41:29.581] [BOOT] Core 1 online and ready (High VA).
+[2026-12-27 02:41:29.583] [EXC] Vector Table installed at 0xFFFF000000080800 (High VA)
+[2026-12-27 02:41:29.586] [BOOT] Core 2 online and ready (High VA).
+[2026-12-27 02:41:29.589] [PSCI] Spin-table Core 2 release addr 0xE8 verified containing 0x80130
+[2026-12-27 02:41:29.592] 
+[2026-12-27 02:41:29.594] [NetService]: KALEOS Pure EL0 Network Stack Ignition (PID 5)...
+[2026-12-27 02:41:29.596] [SMP] Core 2 ignition signal sent.
+[2026-12-27 02:41:29.600] [SMP] Waking Core 3...
+[2026-12-27 02:41:29.602] [BOOT] Core 1 joined lockless scheduler (Ready for Real-Time audio_service).
+[2026-12-27 02:41:29.606] [PSCI] Core 3 ignition: writing entry 0x80130 to spin-table addr 0xF0
+[2026-12-27 02:41:29.610] [NetService][GENET]: Initializing RPi4 BCM2711 GENET Controller...
+[2026-12-27 02:41:29.613] 
+[2026-12-27 02:41:29.840] [EgseService]: KALEOS Aerospace FlatSat / EGSE Flight Telemetry Stack ONLINE (PID 32)...
+[2026-12-27 02:41:29.843] [PSCI] Spin-table Core 3 release addr 0xF0 verified containing 0x80130
+[2026-12-27 02:41:29.845] [NetService][GENET]: Hardware Revision: v6.0 (RAW: 0x06000000)
+[2026-12-27 02:41:29.846] [EXC] Vector Table installed at 0xFFFF000000080800 (High VA)
+[2026-12-27 02:41:29.848] [BOOT] Core 3 online and ready (High VA).
+[2026-12-27 02:41:29.850] [SMP] Core 3 ignition signal sent.
+[2026-12-27 02:41:29.852] [NetService][GENET]: Hardware MAC: DC:A6:32:C2:81:4E
+[2026-12-27 02:41:29.853] [EgseService]: Standards: CCSDS 133.0-B-1, ECSS-E-ST-70-41C, ASM 0x1ACFFC1D.
+[2026-12-27 02:41:29.855] [NetService][GENET]: BCM54213PE PHY Probe -> ID: 0x600D84A2 (Reg2: 0x600D, Reg3: 0x84A2)
+[2026-12-27 02:41:29.857] [BOOT] Waiting for Secondary Cores to report ALIVE...
+[2026-12-27 02:41:29.859] [NetService][GENET]: BCM54213PE IEEE 802.3az EEE devre disi birakildi (onceki=0x0006), link bekleniyor...
+[2026-12-27 02:41:29.861] 
+[2026-12-27 02:41:29.863] [StorageService]: KALEOS User-Mode VFS Engine Ignition...
+[2026-12-27 02:41:29.864] [DIAG] All 3 Secondary Core(s) successfully booted and ALIVE!
+[2026-12-27 02:41:29.865] 
+[2026-12-27 02:41:29.867] [SUCCESS] KALEOS EKOSISTEMI TAMAMEN AKTIF VE BASLATILDI (High VA).
+[2026-12-27 02:41:29.868] ------------------------------------------------------------------
+[2026-12-27 02:41:29.869] [BOOT] Enabling local interrupts on Core 0...
+[2026-12-27 02:41:29.869] [StorageService]: Physical Raspberry Pi 4 environment detected. Initializing EMMC2...
+[2026-12-27 02:41:29.870] [EGSE-HIL] PASS valid=10000/10000 fault_rejected=1000/1000 (err=750 tm12_nack=250) wdog=3000/3000
+[2026-12-27 02:41:29.872] [RPi4-Storage] Initializing Hardware EMMC2 (0xFE340000)...
+[2026-12-27 02:41:29.876] [EGSE-HIL-CSV] valid_ok=10000,valid_total=10000,fault_rejected=1000,fault_err=750,fault_tm12_nack=250,fault_total=1000,wdog_feeds=3000,min_ns=2944,avg_ns=3506,max_ns=6648
+[2026-12-27 02:41:29.880] [SICv YDIAG] FPr 1 co(peRa) vs yould fromCoIe 0ask: 0x010
+[2026-12-27 02:41:29.881] [R000P2i04 -(SItnovroakgieng]  sHcahreddwualreer )...S
+[2026-12-27 02:41:29.884] tatus: 0x1FFF0000 (CD=1)
+[2026-12-27 02:41:29.888] [PHASE 11] SCHEDULER: Entering lock-free multi-core scheduling loop.
+[2026-12-27 02:41:29.891] [Watchdog] BCM2711 Hardware PM Watchdog armed (ticks: 786432, ~12000 ms).
+[2026-12-27 02:41:29.895] [StorageService][WARN]: SD init failed: SDHCI Command Flag Error, resetting controller...
+[2026-12-27 02:41:29.897] [RPi4-Storage] Controller reset completed (AXI bus quiescent).
+[2026-12-27 02:41:29.900] [StorageService] Initializing filesystems with offsets: Ext2 LBA=0, FAT32 LBA=0
+[2026-12-27 02:41:29.903] [RPi4-Storage] Initializing Hardware EMMC2 (0xFE340000)...
+[2026-12-27 02:41:29.907] [RPi4-Storage] Hardware Status: 0x1FFF0000 (CD=1)
+[2026-12-27 02:41:29.911] [RPi4-Storage][WARN] EMMC2 init failed: SDHCI Command Flag Error
+[2026-12-27 02:41:29.914] [StorageService] Physical SD Card controller not active. Skipping SD FAT probing.
+[2026-12-27 02:41:29.917] [StorageService] SD Card not mounted. Probing USB Mass Storage for root fallback...
+[2026-12-27 02:41:29.920] 
+[2026-12-27 02:41:29.924] [EchoServer] =========================================
+[2026-12-27 02:41:29.928] [EchoServer] KALEOS IPC V2 ECHO SERVER (PID 14) ONLINE
+[2026-12-27 02:41:29.933] [EchoServer] Listening for cross-process RPC pings...
+[2026-12-27 02:41:29.937] [EchoServer] =========================================
+[2026-12-27 02:41:29.940] 
+[2026-12-27 02:41:29.942] [StorageService] USB Mass Storage (dev 0) read LBA 0 failed.
+[2026-12-27 02:41:29.945] [StorageService] USB Mass Storage device not detected or idle.
+[2026-12-27 02:41:29.949] [StorageService][WARN] Neither SD Card nor USB Drive FAT32 detected. Activating in-memory RamFS at '/' (Diskless/Live Mode)...
+[2026-12-27 02:41:29.952] [VFS] Mounted filesystem at prefix: '/'
+[2026-12-27 02:41:29.954] [VFS] Mounted filesystem at prefix: '/rom'
+[2026-12-27 02:41:29.957] [StorageService] Mounting ephemeral volatile RamFS at '/tmp' for streaming cache...
+[2026-12-27 02:41:29.961] [VFS] Mounted filesystem at prefix: '/tmp'
+[2026-12-27 02:41:29.964] [StorageService] Initializing CitadelCoW filesystem at '/data' (CoW Engine Active)...
+[2026-12-27 02:41:29.967] [VFS] Mounted filesystem at prefix: '/data'
+[2026-12-27 02:41:29.970] [StorageService]: Storing initialized VFS into GLOBAL_VFS...
+[2026-12-27 02:41:29.973] [StorageService]: GLOBAL_VFS stored successfully.
+[2026-12-27 02:41:29.974] [StorageService]: VFS Layer Sealed. Root [/] mounted.
+[2026-12-27 02:41:29.974] [StorageService]: Calling mark_vfs_ready (syscall 0x35) with isolated slot buffers...
+[2026-12-27 02:41:29.978] [SVC 0x35] Mark VFS ready received from StorageService!
+[2026-12-27 02:41:29.981] [VFS] mark_vfs_ready: VFS_READY_FLAG set to READY, filesystem online.
+[2026-12-27 02:41:29.984] [StorageService]: System VFS is now ONLINE with Multi-Process Buffer Isolation. Entering IPC event loop...
+[2026-12-27 02:41:31.486] 
+[2026-12-27 02:41:31.487] ====================================================================================================
+[2026-12-27 02:41:31.487]      KALEOS RIGOROUS TWO-PROCESS SYNCHRONOUS IPC RPC BENCHMARK
+[2026-12-27 02:41:31.488] ====================================================================================================
+[2026-12-27 02:41:31.489] Target Platform   : Raspberry Pi 4 Model B (4x ARM Cortex-A72 @ 1.50 GHz)
+[2026-12-27 02:41:31.490] Operating Mode    : Bare-Metal Pure Microkernel (#![no_std], EL1 Rust)
+[2026-12-27 02:41:31.490] Communication     : Client (PID 15) <---> Echo Server (PID 14)
+[2026-12-27 02:41:31.491] Execution Path    : 2x Syscall (svc #0) + 2x 288B FPU-Free Context Switch + 2x MMU TTBR0 Swap + Fastpath
+[2026-12-27 02:41:31.491] Hardware Counters : PMCCNTR_EL0 (1.50 GHz CPU Cycles) | CNTVCT_EL0 (54000000 Hz System Timer)
+[2026-12-27 02:41:31.492] Calibration       : PMCCNTR Read Overhead = 9 cycles | Timer Read Overhead = 0 ticks
+[2026-12-27 02:41:31.492] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.493] [Bench] PHASE 1: Handshaking with Echo Server (PID 14)...
+[2026-12-27 02:41:31.493] [Bench] Handshake ACK confirmed on attempt 1!
+[2026-12-27 02:41:31.494] [Bench] PHASE 2: Warming up L1-I/D Cache, TLB, and Branch Predictors (1,000 RPCs)...
+[2026-12-27 02:41:31.494] [Bench] Cache warmup complete. Transitioning to timed measurement window...
+[2026-12-27 02:41:31.494] [Bench] PHASE 3: Measuring 10000 two-process synchronous round-trips...
+[2026-12-27 02:41:31.495] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.495] METRIC             | CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+[2026-12-27 02:41:31.496] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.496] Min Round-Trip     | 2956                 | 106                  | 1970           | 1 us
+[2026-12-27 02:41:31.496] Median (p50)       | 3036                 | 109                  | 2024           | 2 us
+[2026-12-27 02:41:31.497] Average            | 3049                 | 109                  | 2032           | 2 us
+[2026-12-27 02:41:31.497] p90 Tail           | 3121                 | 112                  | 2080           | 2 us
+[2026-12-27 02:41:31.497] p99 Tail           | 3201                 | 115                  | 2134           | 2 us
+[2026-12-27 02:41:31.498] p99.9 WCET         | 3314                 | 119                  | 2209           | 2 us
+[2026-12-27 02:41:31.498] Max Peak           | 9174                 | 330                  | 6116           | 6 us
+[2026-12-27 02:41:31.499] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.499] One-Way (p50 est)  | 1518                 | 54                   | 1012           | 1 us
+[2026-12-27 02:41:31.499] Throughput         | 10000 samples        | -                    | 492125 RPCs/sec
+[2026-12-27 02:41:31.500] Integrity          : 10000/10000 packets 100% verified (0 payload corruption detected).
+[2026-12-27 02:41:31.500] 
+[2026-12-27 02:41:31.500] [Bench] PHASE 3b: Measuring 10000 Combined Call/Reply IPC (seL4-Style 2x Syscall RPC)...
+[2026-12-27 02:41:31.501] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.501] COMBINED CALL/REPLY| CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+[2026-12-27 02:41:31.502] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.502] Call Min RT        | 2102                 | 75                   | 1401           | 1 us
+[2026-12-27 02:41:31.502] Call Median (p50)  | 2140                 | 77                   | 1426           | 1 us
+[2026-12-27 02:41:31.503] Call Average       | 2156                 | 77                   | 1437           | 1 us
+[2026-12-27 02:41:31.503] Call p90 Tail      | 2209                 | 79                   | 1472           | 1 us
+[2026-12-27 02:41:31.503] Call p99 Tail      | 2316                 | 83                   | 1544           | 1 us
+[2026-12-27 02:41:31.504] Call p99.9 WCET    | 2691                 | 96                   | 1794           | 1 us
+[2026-12-27 02:41:31.504] Call Max Peak      | 6148                 | 221                  | 4098           | 4 us
+[2026-12-27 02:41:31.505] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.505] Call One-Way (p50) | 1070                 | 38                   | 713            | 0 us
+[2026-12-27 02:41:31.505] Call Throughput    | 10000 samples        | -                    | 695894 RPCs/sec
+[2026-12-27 02:41:31.506] Call Integrity     : 10000/10000 packets 100% verified (0 payload corruption detected).
+[2026-12-27 02:41:31.506] 
+[2026-12-27 02:41:31.830] [Bench] PHASE 3c: Measuring Sovereign Fastpath V3 (Asymmetric Twin-Page RW/RO + Batch-32 Doorbell, 9600 msgs)...
+[2026-12-27 02:41:31.832] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.833] FASTPATH V3 (TWIN) | PER-MSG CYCLES       | BATCH-32 TOTAL CYC   | PER-MSG (ns)   | ONE-WAY (ns)
+[2026-12-27 02:41:31.833] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.834] V3 Min RT / Msg    | 140                  | 4503                 | 93             | 46 ns (70 cyc)
+[2026-12-27 02:41:31.836] V3 Median (p50)    | 141                  | 4535                 | 94             | 46 ns (70 cyc)
+[2026-12-27 02:41:31.838] V3 Average / Msg   | 142                  | 4544                 | 94             | 47 ns (71 cyc)
+[2026-12-27 02:41:31.839] V3 p99 Tail / Msg  | 150                  | 4825                 | 100            | 50 ns
+[2026-12-27 02:41:31.840] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.841] V3 Throughput      | 9600 msgs (300x32) | 0 Torn-Read / 0 SeqCst | 10638297 Msgs/sec
+[2026-12-27 02:41:31.841] V3 Security Proof  : Asymmetric Twin-Page (0x7200_0000 RW/RO, 0x7200_1000 RO/RW) + Bijective Seal (0 errors).
+[2026-12-27 02:41:31.842] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.844] 
+[2026-12-27 02:41:31.847] [Bench] PHASE 4: Measuring 1000 Classic Normal IPC (Queue & Schedule-Based RPC)...
+[2026-12-27 02:41:31.849] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.852] CLASSIC NORMAL IPC | CPU CYCLES (1.5 GHz) | TIMER TICKS (54 MHz) | LATENCY (ns)   | LATENCY (us)
+[2026-12-27 02:41:31.855] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.858] Classic Min RT     | 3608                 | 129                  | 2405           | 2 us
+[2026-12-27 02:41:31.861] Classic Median(p50)| 3690                 | 132                  | 2460           | 2 us
+[2026-12-27 02:41:31.863] Classic Average    | 3707                 | 133                  | 2471           | 2 us
+[2026-12-27 02:41:31.866] Classic One-Way    | 1845                 | 66                   | 1230           | 1 us
+[2026-12-27 02:41:31.869] Classic Throughput | 1000 samples         | -                    | 404694 RPCs/sec
+[2026-12-27 02:41:31.872] Classic Integrity  : 1000/1000 packets verified (0 errors).
+[2026-12-27 02:41:31.875] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.878] 
+[2026-12-27 02:41:31.880] [Bench] PHASE 5: Queue Full (EAGAIN) Stress Test (400 bursts)...
+[2026-12-27 02:41:31.883] [Bench] Burst Results -> Success: 400, EAGAIN: 0, Other: 0
+[2026-12-27 02:41:31.886] 
+[2026-12-27 02:41:31.889] [Bench] PHASE 6: Realistic Under-Load IPC Benchmark (Cache Thrashing & Memory Pressure)...
+[2026-12-27 02:41:31.891] [Bench] Simulating intense concurrent workload (256 KB continuous L1/L2 cache pollution)...
+[2026-12-27 02:41:31.895] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.896] REALISTIC LOADED IPC METRICS (Under 256 KB Continuous Cache Thrashing & Memory Pressure):
+[2026-12-27 02:41:31.898] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.901] Loaded Min         | 3177 cycles          | 2118 ns        | 2 us
+[2026-12-27 02:41:31.905] Loaded Median(p50) | 3312 cycles          | 2208 ns        | 2 us
+[2026-12-27 02:41:31.908] Loaded Average     | 3326 cycles          | 2217 ns        | 2 us
+[2026-12-27 02:41:31.911] Loaded p90 Tail    | 3396 cycles          | 2264 ns        | 2 us
+[2026-12-27 02:41:31.914] Loaded p99 Tail    | 3468 cycles          | 2312 ns        | 2 us
+[2026-12-27 02:41:31.918] Loaded p99.9 WCET  | 4482 cycles          | 2988 ns        | 2 us
+[2026-12-27 02:41:31.920] Loaded Max Peak    | 8451 cycles          | 5634 ns        | 5 us
+[2026-12-27 02:41:31.922] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.925] [Bench] RESILIENCE SUMMARY:
+[2026-12-27 02:41:31.946]   - Ideal Unloaded Median (L1 Hot)  : 3036 cycles (2 us)
+[2026-12-27 02:41:31.953]   - Realistic Loaded Median (L1 Cold): 3312 cycles (2 us)
+[2026-12-27 02:41:31.957]   - Realistic Cache/Memory Penalty   : +9% overhead under continuous memory pressure.
+[2026-12-27 02:41:31.960]   - Zero-Deadlock / Zero-Corruption  : 100% SUCCESS across all 2000 loaded round-trips.
+[2026-12-27 02:41:31.963] 
+[2026-12-27 02:41:31.965] [Bench] PHASE 5: 100,000-Sample Avionics WCET & Jitter Distribution (Combined Call/Reply IPC)...
+[2026-12-27 02:41:31.966] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.968] AVIONICS WCET (100K)| CPU CYCLES (1.5 GHz) | LATENCY (ns)   | LATENCY (us)
+[2026-12-27 02:41:31.969] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.970] WCET Min           | 1930                 | 1286           | 1 us
+[2026-12-27 02:41:31.971] WCET Average       | 2138                 | 1425           | 1 us
+[2026-12-27 02:41:31.972] WCET Median (p50)  | 2105                 | 1403           | 1 us
+[2026-12-27 02:41:31.973] WCET p95 Tail      | 2199                 | 1466           | 1 us
+[2026-12-27 02:41:31.973] WCET p99 Tail      | 2324                 | 1549           | 1 us
+[2026-12-27 02:41:31.974] WCET p99.9 (exact) | 2324                 | 1549           | 1 us
+[2026-12-27 02:41:31.975] WCET p99.99 (exact)| 3325                 | 2216           | 2 us
+[2026-12-27 02:41:31.977] WCET Max Peak      | 7732                 | 5154           | 5 us
+[2026-12-27 02:41:31.977] ----------------------------------------------------------------------------------------------------
+[2026-12-27 02:41:31.979] [WCET-CSV] samples=100000,min_cyc=1930,avg_cyc=2138,p50_cyc=2105,p95_cyc=2199,p99_cyc=2324,p999_cyc=2324,p9999_cyc=3325,max_cyc=7732,min_ns=1286,p50_ns=1403,p99_ns=1549,p999_ns=1549,max_ns=5154,errors=0
+[2026-12-27 02:41:31.979] [WCET-HIST] b0=<2k:2 b1=<2.2k:95089 b2=<2.4k:4887 b3=<2.6k:3 b4=<2.8k:1 b5=<3k:0 b6=<3.5k:12 b7=<4k:0 b8=<5k:3 b9=<6k:1 b10=<8k:2 b11=<10k:0 b12=<20k:0 b13=<50k:0 b14=<100k:0 b15>=100k:0
+[2026-12-27 02:41:31.980] ====================================================================================================
+[2026-12-27 02:41:31.980] 
+[2026-12-27 02:41:31.981] [Bench] IPC Benchmark suite completed successfully.
+[2026-12-27 02:41:31.982] [REGISTRY] PID 15 sonlandi, 1 servis kaydi dusuruldu
+[2026-12-27 02:41:33.438] [NetService][GENET]: Physical Link STANDBY (Kablo Bekleniyor / Link Down)
+[2026-12-27 02:41:33.441] [NetService][GENET]: RDMA & TDMA Rings ACTIVE (DMA Pool: 0x24200000).
+[2026-12-27 02:41:33.442] [NetService][GENET]: Gigabit Ethernet Hardware Driver READY.
+[2026-12-27 02:41:33.442] [WIFI][HW] Broadcom BCM2711 - Cypress CYW43455 802.11ac Wi-Fi Donanimi Yoklaniyor...
+[2026-12-27 02:41:33.443] [WIFI][HW] Arasan EMMC1 SDIO (0xFE30_0000) baslatildi (EL0, PID 5).
+[2026-12-27 02:41:33.444] [WIFI][HW] SDIO STATUS: 0x01FF0000, CONTROL1: 0x000EFA07
+[2026-12-27 02:41:33.444] [WIFI][HW] SDIO CMD0 (GO_IDLE_STATE) gonderiliyor...
+[2026-12-27 02:41:33.445] [WIFI][HW] SDIO CMD5 (IO_SEND_OP_COND Inquiry) gonderiliyor...
+[2026-12-27 02:41:33.447] [WIFI][HW] >>> CANLI SILIKON TEYIT EDILDI! CYW43455 SDIO OCR: 0x30FFFF00 <<<
+[2026-12-27 02:41:33.448] [WIFI][HW] CYW43455 Aktif IO Fonksiyon Sayisi: 3
+[2026-12-27 02:41:33.449] [WIFI][HW] SDIO CMD5 Voltaj Penceresi (0x00FF8000) kilitleniyor...
+[2026-12-27 02:41:33.450] [WIFI][HW] CYW43455 Guc Kilitleme Tamamlandi (Ready OCR: 0xB0FFFF00)
+[2026-12-27 02:41:33.452] [WIFI][HW] SDIO CMD3 (SEND_RELATIVE_ADDR) gonderiliyor...
+[2026-12-27 02:41:33.454] [WIFI][HW] >>> CYW43455 RCA Adresi Alindi: 0x0001 <<<
+[2026-12-27 02:41:33.455] [WIFI][HW] SDIO CMD7 (SELECT_CARD RCA 0x0001) gonderiliyor...
+[2026-12-27 02:41:33.456] [WIFI][HW] CYW43455 TRAN (Transfer) moduna alindi (Kart Durumu: 0x00001E00)
+[2026-12-27 02:41:33.457] [WIFI][HW] SDIO CMD52: Function 1 (Backplane) CCCR uzerinden etkinlestirildi.
+[2026-12-27 02:41:33.458] [WIFI][HW] CYW43455 Function 1 (Backplane AXI) HAZIR (IOR1 OK).
+[2026-12-27 02:41:33.458] [WIFI][HW] SDIO CMD52: 4-Bit Veriyolu Modu kuruldu (BICTRL OK: 0x42, EMMC1 4-Bit OK).
+[2026-12-27 02:41:33.459] [WIFI][HW] Function 1 Blok Boyutu: 64 Bayt (Dogrulama: 0x0040).
+[2026-12-27 02:41:33.459] [WIFI][HW] SDIO saati 20,8 MHz olarak ayarlandi.
+[2026-12-27 02:41:33.459] [WIFI][HW] CYW43455 SDIO Veriyolu ve AXI Backplane Tamamen Cevrimici!
+[2026-12-27 02:41:33.460] [WIFI][HW] Asama 2: AXI Backplane ve ChipCommon Yonga Teyidi Baslatiliyor...
+[2026-12-27 02:41:33.461] [WIFI][HW] >>> AXI BACKPLANE DOGRULANDI! ChipCommon ID: 0x4345, Rev: 6 <<<
+[2026-12-27 02:41:33.463] [WIFI][EROM] EROM Adres Tablosu: 0x1810A000
+[2026-12-27 02:41:33.464] [WIFI][EROM] Cekirdek 0x800 (Rev 51): Base=0x18000000, Wrap=0x18100000
+[2026-12-27 02:41:33.464] [WIFI][EROM] Cekirdek 0x812 (Rev 54): Base=0x18001000, Wrap=0x18101000
+[2026-12-27 02:41:33.465] [WIFI][EROM] Cekirdek 0x83E (Rev 9): Base=0x18002000, Wrap=0x18102000
+[2026-12-27 02:41:33.465] [WIFI][EROM] Cekirdek 0x83C (Rev 14): Base=0x18003000, Wrap=0x18103000
+[2026-12-27 02:41:33.465] [WIFI][EROM] Cekirdek 0x829 (Rev 21): Base=0x18004000, Wrap=0x18104000
+[2026-12-27 02:41:33.466] [WIFI][EROM] Cekirdek 0x135 (Rev 0): Base=0x00000000, Wrap=0x18107000
+[2026-12-27 02:41:33.466] [WIFI][EROM] Cekirdek 0x240 (Rev 0): Base=0x00000000, Wrap=0x18108000
+[2026-12-27 02:41:33.467] [WIFI][EROM] Cekirdek 0x367 (Rev 0): Base=0x18109000, Wrap=0x00000000
+[2026-12-27 02:41:33.467] [WIFI][EROM] Cekirdek 0x366 (Rev 0): Base=0x1810A000, Wrap=0x00000000
+[2026-12-27 02:41:33.468] [WIFI][EROM] Cekirdek 0x301 (Rev 0): Base=0x18200000, Wrap=0x00000000
+[2026-12-27 02:41:33.469] [WIFI][EROM] Cekirdek 0xFFF (Rev 0): Base=0x000A0000, Wrap=0x00000000
+[2026-12-27 02:41:33.470] [WIFI][HW] WLAN MAC Adresi: DC:A6:32:C2:81:4F
+[2026-12-27 02:41:33.471] [WIFI][FW] 0. Asama: Function 1 Saati (0x1000E) Talep Ediliyor...
+[2026-12-27 02:41:33.471] [WIFI][FW] Function 1 Saati: 0x48 (ALP Hazir: true)
+[2026-12-27 02:41:33.472] [WIFI][FW] 1. Asama: ARM Cortex-R4 (0x18102000) Durduruluyor (CPUHALT)...
+[2026-12-27 02:41:33.472] [WIFI][FW] ARM Cortex-R4 basariyla durduruldu.
+[2026-12-27 02:41:33.473] [WIFI][FW] D11 802.11 MAC cekirdegi (0x18101000) pasife aliniyor...
+[2026-12-27 02:41:33.473] [WIFI][FW] D11 cekirdegi pasife alindi (resette tutuluyor).
+[2026-12-27 02:41:33.474] [WIFI][FW] 2. Asama: brcmfmac43455-sdio.bin (483181 bayt) RAM'e aktariliyor...
+[2026-12-27 02:41:33.474] [WIFI][FW] Ilerleme: 65536 / 483181 bayt (13%)...
+[2026-12-27 02:41:33.474] [WIFI][FW] Ilerleme: 131072 / 483181 bayt (27%)...
+[2026-12-27 02:41:33.475] [WIFI][FW] Ilerleme: 196608 / 483181 bayt (40%)...
+[2026-12-27 02:41:33.475] [WIFI][FW] Ilerleme: 262144 / 483181 bayt (54%)...
+[2026-12-27 02:41:33.476] [WIFI][FW] Ilerleme: 327680 / 483181 bayt (67%)...
+[2026-12-27 02:41:33.476] [WIFI][FW] Ilerleme: 393216 / 483181 bayt (81%)...
+[2026-12-27 02:41:33.477] [WIFI][FW] Ilerleme: 458752 / 483181 bayt (94%)...
+[2026-12-27 02:41:33.479] [WIFI][FW] >>> FIRMWARE RAM'E TAMAMEN AKTARILDI (483 KB) <<<
+[2026-12-27 02:41:33.480] [WIFI][FW] ARM Cortex-R4 TCM RAM Boyutu: 800 KB (Ramsize: 0x000C8000)
+[2026-12-27 02:41:33.482] [WIFI][FW] 3. Asama: NVRAM (1712 bayt) 0x0025F950 adresine yaziliyor (RAM Sonu: 0x00260000)...
+[2026-12-27 02:41:33.484] [WIFI][FW] NVRAM parametreleri basariyla yazildi.
+[2026-12-27 02:41:33.487] [WIFI][FW] 4. Asama: Reset vektoru (0xB83EF198) 0x0000_0000 adresine yaziliyor...
+[2026-12-27 02:41:33.489] [WIFI][FW] Reset vektoru 0x0000_0000 adresine yazildi.
+[2026-12-27 02:41:33.491] [WIFI][FW] 5. Asama: ARM Cortex-R4 Calistiriliyor (CPUHALT kaldiriliyor)...
+[2026-12-27 02:41:33.494] [WIFI][FW] ARM Cortex-R4 cekirdegi calisiyor.
+[2026-12-27 02:41:33.497] [WIFI][FW] 6. Asama: Firmware HT saati talep ve zorlama (0x1000E = 0x12)...
+[2026-12-27 02:41:33.523] [WIFI][HW] Function 1 CHIPCLKCSR: 0xD2 (HT Hazir: true)
+[2026-12-27 02:41:33.525] [WIFI][FW] 7. Asama: SDPCM Protokol El Sikismasi (tosbmailboxdata = 4 << 16)...
+[2026-12-27 02:41:33.526] [WIFI][HW] tosbmailboxdata dogrulama: 0x00040000
+[2026-12-27 02:41:33.526] [WIFI][FW] RAM Sonu Shared Pointer (0x0025FFFC): 0x001E3EB4
+[2026-12-27 02:41:33.527] [WIFI][FW] 8. Asama: Function 2 Etkinlestiriliyor (CCCR 0x02 = 0x06)...
+[2026-12-27 02:41:33.530] [WIFI][HW] >>> FUNCTION 2 (WLAN DATA / SDPCM) TAMAMEN HAZIR (IORx=0x06) <<<
+[2026-12-27 02:41:33.533] [WIFI][HW] KSO (Keep-SDIO-On) kuruldu: SLEEPCSR=0x03
+[2026-12-27 02:41:33.535] [WIFI][HW] Function 2 Blok Boyutu: 512 Bayt (0x0200)
+[2026-12-27 02:41:33.538] [WIFI][FW] 9. Asama: Function 2 Ilk Acilis Paketi Bekleniyor...
+[2026-12-27 02:41:33.540] [WIFI][FW] >>> CYW43455 Ilk Acilis Paketi Alindi: 12 bayt, Kanal=1, MaxSeq=25 <<<
+[2026-12-27 02:41:33.543] [WIFI][HW] >>> ASAMA 3 TAMAMLANDI! CYW43455 Firmware Basladi ve Function 2 Aktif! <<<
+[2026-12-27 02:41:33.547] [WIFI][CLM] CLM Blob (14036 bayt) yukleniyor...
+[2026-12-27 02:41:33.550] [WIFI][CLM] >>> CLM BLOB BASARIYLA YUKLENDI! Tum kanallar aktif! <<<
+[2026-12-27 02:41:33.710] [WIFI][HW] >>> ASAMA 4 TAMAMLANDI! Radyo kalibrasyonu ve tum kanallar hazir! <<<
+[2026-12-27 02:41:33.712] [WIFI][HW] Hava dalgasi taramasi temizlendi (Radyo baglantiya hazir).
+[2026-12-27 02:41:33.713] [WIFI][HW] CYW43455 radyo hazir - Ag Merkezi veya OOBE uzerinden baglanabilirsiniz.
+[2026-12-27 02:41:33.715] [NetService]: Network Stack, BCM2711 GENET DMA, Citadel VNC & OOB Rescue Console ONLINE.
+[2026-12-27 02:41:33.769] [FB Mailbox Telemetry]
+[2026-12-27 02:41:33.772]   - Raw Mailbox Bus Addr (tags[26]): 0xFDBDB000
+[2026-12-27 02:41:33.773]   - Base Address : 0xFFFF00003DBDB000 (Phys: 0x3DBDB000)
+[2026-12-27 02:41:33.774]   - Resolution   : 1920x1080
+[2026-12-27 02:41:33.775]   - Pitch        : 7680 bytes
+[2026-12-27 02:41:33.775]   - Depth (bpp)  : 32
+[2026-12-27 02:41:33.776]   - Pixel Order  : 0 (0=BGR/ARGB, 1=RGB)
+[2026-12-27 02:41:33.776]   - FB Buffer Size: 16588800 bytes
+[2026-12-27 02:41:33.777]   [FB] Hardware Double Buffering ACTIVE (Size: 16588800 bytes, Page 0: 0xFFFF00003DBDB000, Page 1: 0xFFFF00003E3C4000)
+[2026-12-27 02:41:33.778] [GPU] FB mapping OK -> 0x70000000
+[2026-12-27 02:41:33.778] [NetService][INIT] >>> Baglanti araniyor: Ethernet veya Wi-Fi bekleniyor... <<<

@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "crates/kaleos-ccsds",
+    "crates/kaleos-cap-model",
+]
+resolver = "2"
+
+[workspace.lints.rust]
+warnings = "deny"
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_abi = "deny"
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(kani)'] }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+missing_panics_doc = "deny"
+missing_safety_doc = "deny"
