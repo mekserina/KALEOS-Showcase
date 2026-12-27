@@ -23,4 +23,4 @@ cargo kani -p kaleos-wcet
 3. `proof_top_tail_tracks_exact_maximum`
 4. `proof_histogram_percentile_bounded_by_min_max`
 5. `proof_summary_monotonicity`
-6. `proof_cycles_to_ns_no_panic_and_monotonic`
+6. `proof_cycles_to_ns_zero_guards_and_error_isolation`

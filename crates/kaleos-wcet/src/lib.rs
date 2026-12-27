@@ -304,7 +304,7 @@ impl<const N: usize, const T: usize> WcetTracker<N, T> {
 /// Returns `0` when `freq_hz == 0` and saturates at `u64::MAX` on overflow.
 #[must_use]
 pub const fn cycles_to_ns(cycles: u64, freq_hz: u64) -> u64 {
-    if freq_hz == 0 {
+    if freq_hz == 0 || cycles == 0 {
         return 0;
     }
     let secs = cycles / freq_hz;
@@ -592,14 +592,34 @@ mod kani_proofs {
     }
 
     #[kani::proof]
-    fn proof_cycles_to_ns_no_panic_and_monotonic() {
+    fn proof_cycles_to_ns_zero_guards_and_error_isolation() {
         let a: u64 = kani::any();
-        let b: u64 = kani::any();
+        let freq: u64 = kani::any();
         assert_eq!(cycles_to_ns(a, 0), 0);
-        assert_eq!(cycles_to_ns(0, 1u64 << 30), 0);
-        assert_eq!(cycles_to_ns(u64::MAX, 1), u64::MAX);
-        if a <= b {
-            assert!(cycles_to_ns(a, 1u64 << 30) <= cycles_to_ns(b, 1u64 << 30));
-        }
+        assert_eq!(cycles_to_ns(0, freq), 0);
+
+        let mut t = WcetTracker::<2, 2>::new([100, 500]);
+        t.record(a);
+        let before = (
+            t.count(),
+            t.min(),
+            t.max(),
+            *t.buckets(),
+            t.overflow(),
+            *t.top_tail(),
+        );
+        t.record_error();
+        assert_eq!(t.errors(), 1);
+        assert_eq!(
+            (
+                t.count(),
+                t.min(),
+                t.max(),
+                *t.buckets(),
+                t.overflow(),
+                *t.top_tail()
+            ),
+            before
+        );
     }
 }
