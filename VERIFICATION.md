@@ -19,42 +19,41 @@ cargo kani --workspace
 
 ## 2. The Closed Kernel and Services
 
-These numbers come from the project's own tool, which counts the harnesses in the source code and reads the logs of past runs. The source is closed, so you cannot check them from this repository.
+These numbers come from runs on 27 December 2026 against the source code of that day. The source is closed, so you cannot check them from this repository.
 
 | | Harnesses |
 |---|---:|
-| In the source code on 27 December 2026 | 314 |
-| Verified in a logged run | 138 |
-| Failed | 2 |
-| Last run ended in a crash | 1 |
-| No logged result | 173 |
+| In the source code | 310 |
+| Verified | 289 |
+| Failed with a counterexample | 3 |
+| No conclusive result | 18 |
 
-The logged runs are from 20 and 21 December 2026. The last full run stopped early because the development machine ran out of memory, which is why so many harnesses have no result. Some of them were run separately while a feature was being written; those runs are not counted here.
+"No conclusive result" means that the proof ran out of the time or memory it was given, that its loop bound was too small, or that it did not compile under Kani. It says nothing about the code either way. Two of these harnesses, `verify_deep_hierarchical_revocation` and `verify_lsc_radial_gain_bounds`, had passed on 20 and 21 December.
 
-| Area | Harnesses | Verified | Failed or crashed | No result |
+| Area | Harnesses | Verified | Failed | No conclusive result |
 |---|---:|---:|---:|---:|
 | CCSDS, ECSS and ground-test protocols | 22 | 22 | 0 | 0 |
-| Capabilities, entropy and signatures | 17 | 16 | 1 | 0 |
-| Memory, page tables and address spaces | 33 | 9 | 0 | 24 |
-| IPC, ring buffers and scheduling | 33 | 11 | 0 | 22 |
-| File systems and storage | 33 | 17 | 1 | 15 |
-| Network and wireless | 37 | 7 | 0 | 30 |
-| GPIO, I2C, SPI, UART and USB input | 38 | 19 | 0 | 19 |
-| Sound, camera and graphics | 30 | 19 | 1 | 10 |
-| Services, sandboxes and other | 71 | 18 | 0 | 53 |
+| Capabilities, entropy and signatures | 15 | 13 | 0 | 2 |
+| Memory, page tables and address spaces | 33 | 33 | 0 | 0 |
+| IPC, ring buffers and scheduling | 33 | 29 | 1 | 3 |
+| File systems and storage | 33 | 32 | 1 | 0 |
+| Network and wireless | 37 | 35 | 0 | 2 |
+| GPIO, I2C, SPI, UART and USB input | 38 | 38 | 0 | 0 |
+| Sound, camera and graphics | 30 | 29 | 0 | 1 |
+| Services, sandboxes and other | 69 | 58 | 1 | 10 |
 
 Open failures:
 
-- `verify_cow_power_loss_recovery_invariant`: an addition can overflow in the model of copy-on-write recovery after a power loss.
-- `verify_yuy2_to_argb_clamping_and_no_overflow`: an intermediate colour value can leave the range the harness expects.
-- `verify_recursive_revocation_invariants`: passed on 20 December; the run on 21 December crashed before giving a result.
+- `verify_zero_fpu_fixed_point_division`: a real defect in a design model. When the divisor is the smallest 32-bit integer, the two-digit fraction can come out as 100 instead of at most 99. The production code does not use this function.
+- `verify_message_queue_inductive_safety`: the harness is out of date. Since 20 December the message queue keeps 32 of its 256 slots for system services, so a message from a user process can be refused before the queue is full. The harness still expects the old rule. Its check that the queue never exceeds 256 messages passes.
+- `verify_cow_power_loss_recovery_invariant`: the harness sets no upper limit for a block number, so an addition can overflow in the model of copy-on-write recovery after a power loss.
 
 ## 3. What These Results Do Not Show
 
 - **The kernel as a whole is not verified.** Each harness checks one property of one function or model. There is no proof that the kernel cannot panic, and no functional correctness proof like the one for seL4.
 - **The checks are bounded.** Loops and data structures are explored up to a fixed size. The capability harnesses, for example, use tables of a few slots.
-- **Many kernel harnesses check a model.** 34 proof files are marked in the source as abstract design models. They check the design and do not call the production code.
-- **Page tables, write-or-execute protection and the lock-free ring buffers have harnesses without a logged result.** They should be treated as tested, not as verified.
+- **Many kernel harnesses check a model.** 34 proof files with 132 of the 310 harnesses are marked in the source as abstract design models. They check the design and do not call the production code. The page table and lock-free channel proofs are mostly of this kind.
+- **Some important properties are still open.** Recursive revocation of capabilities, the batch mode of the fast IPC channel, the TCP checksum of the remote desktop and the path isolation of the Linux layer have harnesses without a conclusive result. They should not be treated as verified.
 - **Hardware, compiler and assembly code are outside the scope of Kani.**
 
 ## 4. Correction

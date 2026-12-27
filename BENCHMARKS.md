@@ -157,7 +157,7 @@ When high-throughput telemetry streams (such as raw radar buffers, Ethernet fram
 * **Per-Message Overhead:** **~120–180 CPU cycles (~80–120 ns)** per message.
 * **One-Way Latency:** **~40–60 ns**.
 * **Peak Messaging Throughput:** **8.3 to 12.5 Million Messages/second**.
-* **Memory Protection Design:** Kani harnesses for this path exist but have no logged result yet (see [`VERIFICATION.md`](VERIFICATION.md)). By design, sender cannot write to receiver memory, receiver cannot overwrite sender state (Asymmetric Bijective Twin-Page Mapping).
+* **Memory Protection Design:** Kani harnesses for this path check a model of the design, and not all of them finish (see [`VERIFICATION.md`](VERIFICATION.md)). By design, sender cannot write to receiver memory, receiver cannot overwrite sender state (Asymmetric Bijective Twin-Page Mapping).
 
 ---
 
