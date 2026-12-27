@@ -25,7 +25,7 @@ This guide provides direct, empirical answers to the most rigorous architectural
 * **Root Cause of the Disaster:** Monolithic kernels (Windows, Linux) execute third-party drivers, endpoint sensors, and security agents inside supervisor mode (Ring 0 / EL1). A single invalid memory dereference crashes the entire OS (*Kernel Panic* / *BSOD*).
 * **The KALEOS Defense:**
   1. **EL0 Isolation:** File systems and the storage service, the Ethernet and Wi-Fi drivers with the network stack, audio, the GPU, the camera and Bluetooth run as unprivileged user-space processes (EL0). USB and the core platform drivers are still in the kernel, so a fault there is not contained this way.
-  2. **Micro-Reaper & Quiescence:** If an isolated driver experiences a segmentation fault or divide-by-zero, the ARM64 MMU traps the fault directly to the EL1 microkernel. The kernel revokes the process's tokens, reclaims its page tables, and re-spawns the service in microseconds without stopping the kernel or resetting other cores.
+  2. **Fault containment and clean-up:** If an isolated driver makes an invalid memory access, the MMU traps it into the kernel. The kernel ends that process, revokes its capabilities and takes its memory back, while the other processes and cores keep running. The service can then be started again. Restarting has not yet been tried on the device for every service.
 
 ---
 
