@@ -2,6 +2,8 @@
 name = "kaleos-ccsds"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.78"
+readme = "README.md"
 license = "Apache-2.0 OR MIT"
 description = "Zero-allocation no_std CCSDS 133.0-B-1, CRC-16-CCITT, ASM framing, and ECSS-E-ST-70-41C PUS-C packet engine"
 

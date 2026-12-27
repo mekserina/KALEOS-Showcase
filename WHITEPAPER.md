@@ -24,7 +24,7 @@ Modern computing infrastructure—from critical industrial facilities and autono
 * **Zero-Ambient-Authority (Sıfır-Ortam Yetkisi):** POSIX-style ambient file descriptors are eliminated. All resource access requires unforgeable, cryptographically derived `CapabilityToken` handles.
 * **Continuous Mathematical User Interface (`FonksiyonelLinear` Engine):** Replaces discrete multi-megabyte framebuffers and static textures with continuous coordinate basis functions ($C^\infty$), computing glassmorphism and drop shadows in **512 bytes** of closed-form Fourier & Lorentzian weights.
 * **Zero-Storage Real-Time Audio:** Synthesizes 48 kHz 16-bit stereo PCM audio directly on hardware PWM1 from **24 bytes of harmonic parameters**, completely eliminating `.wav` file storage.
-* **Isolated Linux Compatibility (`vlinux_service` - PID 11):** Runs unmodified Linux AArch64 binaries, command pipelines (`&&`, `||`, `;`), and Musl/Busybox applets in a sandboxed userland Pico Process with zero kernel bloat.
+* **Isolated Linux Compatibility (`vlinux_service` - PID 11):** Runs unmodified Linux AArch64 binaries, command pipelines (`&&`, `||`, `;`), and Musl/Busybox applets in a separate, sandboxed process. The Linux system calls themselves are implemented in the kernel.
 * **Human-Directed Agentic Systems Engineering (HDAE):** The system serves as living physical silicon proof that a single human architect directing autonomous AI agents with rigorous invariants and formal verification can construct an operating system exceeding the speed, safety, and compactness of decades-old monolithic platforms.
 
 ---

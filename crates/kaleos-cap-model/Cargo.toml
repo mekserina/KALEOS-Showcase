@@ -2,6 +2,8 @@
 name = "kaleos-cap-model"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.78"
+readme = "README.md"
 license = "Apache-2.0 OR MIT"
 description = "Zero-allocation no_std reference model of generation-guarded Handles, SipHash-2-4 capability tokens, and fixed-capacity CDT cascading revocation"
 

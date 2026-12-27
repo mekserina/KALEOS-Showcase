@@ -43,6 +43,8 @@ The pictures above show the full desktop system. The measurements below come fro
 | [`crates/kaleos-ccsds`](crates/kaleos-ccsds) | Zero-alloc CCSDS 133.0-B-1 Space Packet, CRC-16-CCITT, ASM `0x1ACFFC1D` framing, and ECSS-E-ST-70-41C PUS-C router | 0 | 0 (`forbid`) | 61 | 14 |
 | [`crates/kaleos-cap-model`](crates/kaleos-cap-model) | Reference model of KaleOS capability tokens (64-bit generation-guarded `Handle`, SipHash-2-4 mixer with constant-time compare, fixed-capacity LCRS CDT cascading revocation) | 0 | 0 (`forbid`) | 36 | 6 |
 
+Each crate has its own README and a runnable example: [`ping`](crates/kaleos-ccsds/examples/ping.rs) and [`revoke`](crates/kaleos-cap-model/examples/revoke.rs). Both build with Rust 1.78 or newer.
+
 ## Quick Verification (60 Seconds)
 
 ```bash
