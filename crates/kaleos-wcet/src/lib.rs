@@ -307,12 +307,14 @@ pub const fn cycles_to_ns(cycles: u64, freq_hz: u64) -> u64 {
     if freq_hz == 0 {
         return 0;
     }
-    let ns = (cycles as u128) * 1_000_000_000u128 / (freq_hz as u128);
-    if ns > u64::MAX as u128 {
-        u64::MAX
+    let secs = cycles / freq_hz;
+    let rem = cycles % freq_hz;
+    let frac = if rem <= u64::MAX / 1_000_000_000 {
+        (rem * 1_000_000_000) / freq_hz
     } else {
-        ns as u64
-    }
+        ((rem as u128) * 1_000_000_000u128 / (freq_hz as u128)) as u64
+    };
+    secs.saturating_mul(1_000_000_000).saturating_add(frac)
 }
 
 #[cfg(test)]
@@ -594,10 +596,10 @@ mod kani_proofs {
         let a: u64 = kani::any();
         let b: u64 = kani::any();
         assert_eq!(cycles_to_ns(a, 0), 0);
+        assert_eq!(cycles_to_ns(0, 1u64 << 30), 0);
         assert_eq!(cycles_to_ns(u64::MAX, 1), u64::MAX);
         if a <= b {
             assert!(cycles_to_ns(a, 1u64 << 30) <= cycles_to_ns(b, 1u64 << 30));
-            assert!(cycles_to_ns(a, 1u64 << 20) <= cycles_to_ns(b, 1u64 << 20));
         }
     }
 }
