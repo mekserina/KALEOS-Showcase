@@ -1,15 +1,47 @@
-# KALEOS Showcase — Open Avionics Crates & RPi4 BCM2711 Evidence
+![KaleOS](assets/intro/banner.webp)
 
-This repository publishes two standalone, zero-dependency, `#![no_std]`, `#![forbid(unsafe_code)]` Rust crates extracted from the KALEOS AArch64 microkernel R&D prototype, alongside unedited Raspberry Pi 4 Model B (BCM2711) UART telemetry logs and legacy architecture documents.
+# KaleOS
 
-The microkernel itself remains closed-source while the embedded/avionics scope stabilizes. The crates here are dual-licensed under `Apache-2.0 OR MIT` so engineers can inspect real code, conformance tests, and bounded model-checking harnesses directly.
+**A capability-based microkernel operating system for the Raspberry Pi 4, written from scratch in Rust.**
+
+[![CI](https://github.com/mekserina/KALEOS-Showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/mekserina/KALEOS-Showcase/actions/workflows/ci.yml)
+
+[Open crates](#open-crates) · [Hardware evidence](#hardware-evidence--review-docs) · [Review guide](docs/EXTERNAL_REVIEW_GUIDE.md) · [Known limitations](#known-limitations)
+
+KaleOS boots directly on the Raspberry Pi 4, with no Linux underneath. The kernel handles scheduling, memory, capabilities and message passing. Storage, networking, sound, graphics and the desktop run as separate user-space processes. A process can map hardware only with a signed capability; the [published UART log](evidence/rpi4_bcm2711_avionics_hil.log) shows the kernel refusing requests that lack one.
+
+![The Şafak desktop](assets/intro/desktop.webp)
+
+*Şafak ("dawn"), the KaleOS desktop. Apart from the title image, the pictures on this page are frames, some of them enlarged, from a screen recording of a physical Raspberry Pi 4. The interface is in Turkish.*
+
+## What It Does Today
+
+- **Drivers outside the kernel.** Wi-Fi, Bluetooth, sound, the V3D GPU, the camera and hardware video decoding run in user space (EL0). USB, the SD card controller and the core platform drivers are still in the kernel.
+- **Memory protection.** Writable pages are never executable, `fork` shares memory copy-on-write, and Linux programs load at randomised addresses.
+- **WebAssembly sandbox.** Modules are validated before they run and can call only what they were granted. An out-of-bounds access stops the module, not the system.
+- **Linux programs.** AArch64 builds of Bash, Python 3 and Node.js run through a compatibility layer, isolated from native processes.
+- **Networking.** The built-in TLS client checks the server's certificate chain, host name and validity dates, and closes the connection if any of them fails.
+- **A complete desktop.** Window manager, file manager, browser, terminal, code editor, paint, calculator, music and video players, and an installer that shows the permissions an app asks for.
+
+| | |
+|:---:|:---:|
+| ![Application launcher](assets/intro/launcher.webp)<br>Application launcher | ![Dark theme and settings](assets/intro/dark_theme.webp)<br>Settings, dark theme |
+| ![Notepad running a script](assets/intro/notepad.webp)<br>Notepad running KaleScript, the built-in scripting language | ![Calculator plotting a function and its derivative](assets/intro/calculator.webp)<br>Calculator plotting a function and its derivative |
+| ![3D Studio](assets/intro/studio_3d.webp)<br>3D Studio, drawn by the VideoCore VI GPU | ![Paint with a 3D scene](assets/intro/paint.webp)<br>Paint with a 3D scene |
+| ![Sandbox security test](assets/intro/wasm_trap.webp)<br>A module with 64 KiB of memory tries to read address 4 MiB and is stopped | ![Python 3 and Node.js in the terminal](assets/intro/terminal.webp)<br>Python 3 and Node.js in the terminal |
+
+## What Is in This Repository
+
+The KaleOS kernel and services are closed source for now. This repository publishes two standalone crates taken from the project, which you can build, test and model-check yourself, together with an unedited UART log from the board.
+
+The pictures above show the full desktop system. The measurements below come from the `avionics` profile, a reduced build without a display.
 
 ## Open Crates
 
 | Crate | Purpose | Dependencies | `unsafe` | Tests | Kani Harnesses |
 |---|---|---:|---:|---:|---:|
 | [`crates/kaleos-ccsds`](crates/kaleos-ccsds) | Zero-alloc CCSDS 133.0-B-1 Space Packet, CRC-16-CCITT, ASM `0x1ACFFC1D` framing, and ECSS-E-ST-70-41C PUS-C router | 0 | 0 (`forbid`) | 61 | 14 |
-| [`crates/kaleos-cap-model`](crates/kaleos-cap-model) | Reference model of KALEOS capability tokens (64-bit generation-guarded `Handle`, SipHash-2-4 mixer with constant-time compare, fixed-capacity LCRS CDT cascading revocation) | 0 | 0 (`forbid`) | 36 | 6 |
+| [`crates/kaleos-cap-model`](crates/kaleos-cap-model) | Reference model of KaleOS capability tokens (64-bit generation-guarded `Handle`, SipHash-2-4 mixer with constant-time compare, fixed-capacity LCRS CDT cascading revocation) | 0 | 0 (`forbid`) | 36 | 6 |
 
 ## Quick Verification (60 Seconds)
 
@@ -52,3 +84,9 @@ Earlier showcase documentation is retained for reference (note: some documents r
 ## License
 
 The crates under `crates/` and CI/review docs added with them are dual-licensed under [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT) at your option.
+
+All other documents and images: © 2026 Mekserina Karaosmanoğlu.
+
+## Author
+
+KaleOS is designed and developed by **Mekserina Karaosmanoğlu** ([@mekserina](https://github.com/mekserina)).
